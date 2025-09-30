@@ -1,0 +1,79 @@
+import { useId, useState, useEffect } from "react";
+import { DataRow, CategoryDataRow } from "./utils/Items&Rows.jsx";
+import { FilterLanguage, FilterStatus } from "./utils/Inputs.jsx";
+import Loading from "./utils/Loading.jsx";
+import PaginatedItems from "./pagination/PaginatedItems.jsx";
+import useItems from "../hooks/useItems.js";
+
+const AuthorComponent = ({ data }) => {
+  const { items, setFilterStatus, setLanguage, loading } = useItems({ author: data?.author });
+  const filtersId = useId();
+
+  // Responsive state
+  const [isDesktop, setIsDesktop] = useState(window.innerWidth >= 1024);
+
+  useEffect(() => {
+    const handleResize = () => setIsDesktop(window.innerWidth >= 1024);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  const filterSection = (
+    <div className="self-center sm:self-end m-2 p-2 bg-bland font-Manjari font-semibold text-sm md:text-base [&_div]:flex [&_div]:gap-10 ">
+      <FilterStatus filtersId={filtersId} handler={(e) => setFilterStatus(e.target.value)} />
+      <FilterLanguage filtersId={filtersId} handler={(e) => setLanguage(e.target.value)} />
+    </div>
+  );
+
+  return <article 
+    className="md:p-5 wrap" 
+    style={{ 
+      "display": "grid",
+      "gridTemplateColumns": "repeat(2, minmax(fit-content, 1fr))",
+      "gridTemplateRows": "repeat(2, minmax(fit-content, 1fr))",
+      "gap": "1rem"
+    }}
+  >
+    <img
+      src={data.picture}
+      alt={`Author: ${data.author}`}
+      className="lg:row-start-1 lg:col-start-1 justify-self-center my-5 lg:m-5 p-5 w-xs md:w-sm rounded-md"
+    />
+
+    <div className="lg:row-start-1 lg:col-start-2 lg:flex lg:items-center lg:size-full">
+      <div className="m-5 p-5 bg-bland dark:text-gray-300 rounded-md shadow-md shadow-bland-shadow/25">
+        <h1 className="my-2 py-2 font-Funnel text-center lg:text-start text-xl md:text-2xl lg:text-3xl text-bland-shadow">
+          {data.author}
+        </h1>
+        <p className="font-Montserrat lg:ml-5 text-sm">
+          {data.context}
+        </p>
+      </div>
+
+      {isDesktop && filterSection}
+    </div>
+
+    <div className="overflow-x-auto lg:row-start-2 lg:col-start-1 lg:col-span-1 m-2 h-fit">
+      <table className="lg:max-w-md dark:text-gray-300 bg-bland rounded-md shadow-md shadow-bland-shadow/25">
+        <tbody>
+          <DataRow headData="Born" data={data.born} />
+          <DataRow headData="Died" data={data.died} />
+          <DataRow headData="Nationality" data={data.nationality} />
+          <CategoryDataRow headData="Genres" data={data.genres} />
+        </tbody>
+      </table>
+
+      {!isDesktop && filterSection}
+    </div>
+
+    <section className="lg:row-start-2 lg:col-start-2 h-fit bg-bland">
+      {
+        loading 
+          ? <Loading /> 
+          : <PaginatedItems items={items} source="author"/>     
+      }
+    </section>
+  </article>
+}
+
+export default AuthorComponent;

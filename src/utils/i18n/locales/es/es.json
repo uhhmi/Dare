@@ -1,0 +1,100 @@
+{
+  "dareMoto": "Una coleccion de las historias que amamos.",
+  "registerAuth": "Registrate y disfruta de una simple experiencia. Crea librerias con tu contenido favorito y manten seguimiento de tus lecturas.",
+
+  "passwordLabel": "Contraseña",
+  "confirmPasswordLabel": "Confirmacion de contraseña",
+  "emailInput": "Introduzca su email personal.",
+  "passwordInput": "Introduzca su contraseña.",
+  "confirmPasswordInput": "Confirme su contraseña.",
+  "searchInput": "Busqueda . . .",
+  "loginSign": "Inicio de sesión",
+  "loginInput": "Iniciar sesión",
+  "registerSign": "Registrarse",
+  "registerInput": "Registrar",
+
+  "homeTitle": "Bienvenido a, <1>Dare</1>.",
+  "homeSubTitle": "Dare es un proyecto de pequeña escala dedicado al almacenamiento y accesibilidad a libros y contenido, centrado en ficcion y literatura.",
+  "homeParagraph": "esta pagina ha sido creada por uhmi, <1>ver más.</1>",
+
+  "homeInspired": "Este proyecto toma inspiracion de.",
+  "homeDedicatory": "especificamente de la sección Open Library de Internet Archive, cuyo Lector de libros inspira al de esta pagina.",
+  "homeRecomendation": "Si estas buscando libros, recomiendo encarecidamente visitar estas paginas y colaborar de cualquier forma disponible para su subsistencia.",
+  "homeGenres": "Navegue y encuentre libros nuevos de sus <1>generos</1> favoritos",
+
+  "homeFeatures": "Regístrese gratis para desbloquear todas las herramientas y características.",
+  "featureCollectTitle": "Añada sus libros favoritos a su colección personal.",
+  "featureCollectParagraph": "Colecciona tus libros favoritos para tener acceso fácil a ellos cuando lo desees. Busca por tus géneros favoritos y descubre nuevos libros, o usa la barra de búsqueda para encontrar un libro específico.",
+  "featureRecordTitle": "Acceda a su colección de libros para hacer anotaciones.",
+  "featureRecordParagraph": "Realice un seguimiento de su progreso de lectura y anote sus pensamientos y reflexiones sobre los libros que ha leído. Mantenga un registro de los libros que ha leído y los que desea leer en el futuro.",
+
+  "footerExcerpt1": "Dare es un proyecto orientado al almacenamiento y consumo de libros de forma digital.",
+  "footerExcerpt2": "Parte de este proyecto lleva detrás la intencion de probar y testear las capacidades de react framework",
+  "footerExcerpt3": "No hay ninún animo de lucro detrás de este proyecto. ",
+
+  "footerExcerpt4": "A pesar de que Dare tenga un sistema de registro su uso no es obligatorio ni necesario",
+  "footerExcerpt5": "su información personal no es requerida para acceder, solo un campo llamado mail el cual usa este formato",
+  "footerExcerpt6": "puede incluso usar un email que no este registrado en ninguno de los proveedores convencionales Gmail, Yahoo, Outlook, etc . . .",
+  "footerExcerpt7": "El proposito de las credenciales del sitio son unicamente para propositos recreativos.",
+  "footerExcerpt8": "Dare no utiliza programas third-party para acceder a sus datos.",
+
+  "footerExcerpt9": "Pagina Creada por Dibran Briceño.",
+  "footerExcerpt10": "La mejor forma de contactarme es por email: ",
+  "footerExcerpt11": "uhmi080808@gmail.com",
+
+  "404BookParagraph": "No se encontro el libro.",
+  "404AuthorParagraph": "No se encontro al autor.",
+
+  "404Page": "404 - Pagina no encontrada",
+  "404PageParagraph": "Parece ser que la pagina no existe",
+  "404PageReturn": "Vuelve a la pagina de inicio.",
+
+  "msgServerFailure": "Error del server. Hacemos lo posible para repararlo, visitenos más tarde.",
+
+  "msgLSuccess": "Bienvenido, explore cuanto quiera.",
+  "msgLFailure": "Sesión no iniciada, intentelo más tarde.",
+  "msgLEmailFailure": "No existe usuario con este email, Intente probar con otro.",
+  "msgLPasswordFailure": "Contraseña incorrecta pruebe con otra.",
+
+  "msgRSuccess": "Registrado correctamente, ahora puedes iniciar sesión.",
+  "msgRFailure": "Oops! hubo un error al registrarte, intentalo más tarde.",
+  "msgREmailFailure": "Un usuario con este email ya existe, intente con una direccion diferente.",
+
+  "msgRecordSuccess": "Anotado correctamente.",
+  "msgRecordFailure": "No se pudo guardar la anotación, por favor intente de nuevo.",
+  "msgRecordTitleFailure": "El titulo no debe estar vacío.",
+  "msgRecordDeleteFailure": "Hubo un error al borrar la nota.",
+
+  "collectNoItems": "No se encontraron libros . . .",
+  
+  "categories": "Categorias",
+  "search": "Buscar",
+  "collect": "Añadir",
+  "collection": "Colección",
+  "collectBooks": "Colecciona Libros.",
+
+  "records": "Notas",
+  "addRecord": "Anotar",
+  "seeRecords": "Agregar Notas",
+
+  "title": "Titulo",
+  "author": "Autor",
+  "release": "Publicación",
+  "edition": "Edición",
+  "language": "Idioma",
+
+  "order": "Orden",
+  "alphabetically": "Alfabeticamente",
+
+  "all": "Todos",
+  "spanish": "Español",
+  "english": "Ingles",
+
+  "oldest": "Antiguo",
+  "newest": "Reciente",
+
+  "save": "Guardar",
+  "cancel": "Cancelar",
+  "delete": "Eliminar",
+  "edit": "Editar"
+}

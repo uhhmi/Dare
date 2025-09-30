@@ -1,0 +1,36 @@
+import axiosInstance from "./axios/axios.js";
+
+async function getBook ({ book }) {
+  if (!book) throw new Error("not slug passed")
+
+  try {
+    const res = await axiosInstance.get(`book/book/${book}/`);
+    const bookData = res?.data
+      return {
+      book: {
+        id: bookData.id,
+        cover: bookData.cover,
+        title: bookData.title,
+        slug: bookData.slug,
+        excerpt: bookData.excerpt,
+        book: bookData.book,
+        edition: bookData.edition,
+        release: bookData.release,
+        is_collected: bookData.is_collected
+      },
+      author : {
+        author: bookData.author.author,
+        slug: bookData.author.slug
+      },
+      language : {
+        language: bookData.language.language,
+        slug: bookData.language.slug
+      },
+      categories: bookData.categories
+    }
+  } catch (err) {
+    throw new Error("Something went wrong with fetching", err.message);
+  }
+}
+
+export default getBook;

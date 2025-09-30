@@ -1,0 +1,100 @@
+{
+  "dareMoto": "A collection of the stories we love.",
+  "registerAuth": "Register and enjoy a simple experience. Create libraries with your favorite content and keep track of your readings.",
+  
+  "passwordLabel": "Password",
+  "confirmPasswordLabel": "Confirm Password",
+  "emailInput": "Enter your email address.",
+  "passwordInput": "Enter your password.",
+  "confirmPasswordInput": "Confirm your password.",
+  "searchInput": "Search . . .",
+  "loginSign": "Go to log in",
+  "loginInput": "Log in",
+  "registerSign": "Go to register",
+  "registerInput": "Register",
+
+  "homeTitle": "Welcome to, <1>Dare</1>.",
+  "homeSubTitle": "Dare is a small-scale project dedicated to storing and displaying digitized books and content, focused on literature and fiction.",
+  "homeParagraph": "this page was created by uhmi, <1>see more.</1>",
+
+  "homeInspired": "This project is inspired by",
+  "homeDedicatory": "specifically the Open Library section of Internet Archive, whose BookReader inspired this page's Reader.",
+  "homeRecomendation": "If you're looking for books, I highly recommend visiting those sites and supporting the creators in any way you can.",
+  "homeGenres": "Browse and find new books from your favorite <1>genres</1>",
+
+  "homeFeatures": "Sign up for free to access all tools and features.",
+
+  "featureCollectTitle": "Add your favorite books to your personal collection.",
+  "featureCollectParagraph": "Collect your favorite books for easy access whenever you want. Search by your favorite genres and discover new books, or use the search bar to find a specific book.",
+  "featureRecordTitle": "Access your book collection to make notes.",
+  "featureRecordParagraph": "Track your reading progress and jot down your thoughts and reflections on the books you've read. Keep a record of the books you've read and those you want to read in the future.",
+
+  "footerExcerpt1": "Dare is a project focused on the storage and consumption of books in digital format.",
+  "footerExcerpt2": "Part of this project aims to test and explore the capabilities of React framework.",
+  "footerExcerpt3": "There is no profit motive behind this project.",
+  "footerExcerpt4": "Although Dare has a registration system, its use is not mandatory or necessary.",
+  "footerExcerpt5": "Your personal information is not required to access the site, only an email field which uses this format",
+  "footerExcerpt6": "You can even use an email that is not registered with any conventional providers like Gmail, Yahoo, Outlook, etc...",
+  "footerExcerpt7": "The purpose of the site credentials is solely for recreational purposes.",
+  "footerExcerpt8": "Dare does not use third-party programs to access your data.",
+  "footerExcerpt9": "Page Created by Dibran Briceño.",
+  "footerExcerpt10": "The best way to contact me is by email:",
+  "footerExcerpt11": "uhmi080808@gmail.com",
+
+  "404BookParagraph": "Book not found.",
+  "404AuthorParagraph": "Author not found.",
+
+  "404Page": "404 - Page Not Found",
+  "404PageParagraph": "It seems like this page doesn't exist",
+  "404PageReturn": "Go back to homepage.",
+
+  "msgServerFailure": "Server error. We're fixing it—please check back soon.",
+
+  "msgLSuccess": "Welcome, explore as much as you want.",
+  "msgLFailure": "Login didn't go as expected. Try again later.",
+  "msgLEmailFailure": "A user with this email doesn't exist. Please try another email address.",
+  "msgLPasswordFailure": "Incorrect password. Try another one.",
+
+  "msgRSuccess": "Registered successfully! You can now log in.",
+  "msgRFailure": "Oops! Registration didn't go through. Try again later.",
+  "msgREmailFailure": "A user with this email already exists. Please try another email address.",
+
+  "msgRecordSuccess": "The record was saved successfully.",
+  "msgRecordFailure": "The record could not be saved. Please try again.",
+  "msgRecordTitleFailure": "The record title must not be empty.",
+  "msgRecordDeleteFailure": "An error occurred when deleting record.",
+
+  "collectNoItems": "No books were found . . .",
+
+  "categories": "Categories",
+  "search": "Search",
+
+  "collect": "Collect",
+  "collection": "Collection",
+  "collectBooks": "Collect books.",
+
+  "records": "Records",
+  "addRecord": "Add Record",
+  "seeRecords": "View records",
+
+  "title": "Title",
+  "author": "Author",
+  "release": "Release",
+  "edition": "Edition",
+  "language": "Language",
+
+  "order": "Sort by",
+  "alphabetically": "Alphabetically",
+  
+  "all": "All",
+  "spanish": "Spanish",
+  "english": "English",
+
+  "oldest": "Oldest",
+  "newest": "Newest",
+
+  "save": "Save",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "edit": "Edit"
+}

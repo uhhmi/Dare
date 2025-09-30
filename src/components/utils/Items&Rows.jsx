@@ -1,0 +1,325 @@
+import { Link } from "react-router-dom";
+import { useState, memo } from "react";
+import { CollectIcon } from "./icons/UIcons.jsx";
+import axios from "axios";
+import axiosInstance from "../../services/axios/axios.js"
+import PropTypes from "prop-types";
+import { useRef } from "react";
+import { useEffect } from "react";
+
+export const SimpleItem = memo(({ item }) => {
+  return <li className="p-2 w-40 h-64 bg-blando-300 
+    font-Manjari text-center lg:text-left rounded-md 
+    hover:scale-105 transition-transform duration-300 ease-in-out"
+  >
+    <div className="flex flex-col gap-2">
+      <img 
+        src={item.cover} 
+        alt={`Book cover for ${item.title}`} 
+        className="self-center size-36 object-fill"
+        loading="lazy"
+      />
+      <div className="flex flex-col">
+        <h3 className="font-Funnel text-xs md:text-base text-bland-shadow leading-5 line-clamp-2 ">{item.title}</h3>
+        <div className="m-2 font-semibold text-xs md:text-sm text-bland-shadow/70">
+          <span className="block line-clamp-2">{item.author}</span>
+          <em className="block truncate">{item.release}</em>
+        </div>
+      </div>
+    </div>
+  </li>
+});
+
+export const RecordItem = ({ item, selected, onSelect, recording }) => {
+  const handleClick = () => {
+    if (!recording && onSelect) {
+      onSelect();
+    }
+  };
+
+  return  <li 
+    onClick={handleClick}
+    className={`flex-1 p-2 min-w-36 max-w-44 max-h-64 bg-blando-300 font-Manjari text-center md:text-left rounded-md 
+      ${selected && "scale-105 bg-morpho-100 dark:bg-emerald-600"} 
+      ${!recording ? "hover:bg-morpho-100 dark:hover:bg-emerald-600 hover:cursor-pointer" : ""} transition-colors duration-300 ease-in-out base_border`}
+    aria-disabled={recording}
+    aria-selected={selected}
+  >
+    <div className="flex flex-col gap-2 ">
+      <img 
+        src={item.cover}
+        alt={`Book cover for ${item.title}`} 
+        className="self-center size-36 object-fill"
+        loading="lazy"
+      />
+      <div className="flex flex-col">
+        <h3 className="font-Funnel text-xs md:text-base text-bland-shadow leading-5 line-clamp-2 ">{item.title}</h3>
+        <div className="m-2 font-semibold text-xs md:text-sm text-bland-shadow/70">
+          <span className="block line-clamp-2">{item.author}</span>
+          <em className="block truncate">{item.release}</em>
+        </div>
+      </div>
+    </div>
+  </li>
+};
+
+export const CollectItem = ({ item, isCollected, onToggleCollect }) => {
+  const [ isLoading, setIsLoading ] = useState(false);
+
+  const toggleCollect = async () => {
+
+    const controller = new AbortController();
+    setIsLoading(true);
+
+    try {
+      if (!isCollected) {
+        const res = await axiosInstance.post(
+          "book/collect/",
+          { book_id: item.id },
+          { signal: controller.signal }
+        );
+        if (res.status === 201) onToggleCollect(item.id);
+      } else {
+        const res = await axiosInstance.delete(
+          `book/collect/${item.id}/delete/`,
+          { signal: controller.signal }
+        );
+        if (res.status === 204) onToggleCollect(item.id);
+      }
+    } catch (err) {
+      if (!axios.isCancel(err)) {
+        console.error("Collection toggle failed:", err);
+        onToggleCollect(item.id);
+      }
+    } finally {
+      if (!controller.signal.aborted) {
+        setIsLoading(false);
+      }
+    };
+
+    return () => controller.abort();
+  };
+
+  return <li className="md:relative flex flex-col gap-1 p-1 w-40 max-h-[360px] 
+    bg-blando-300 text-center md:text-left rounded base_border"
+  >
+    <Link to={`/book/${item.slug}`} className="">
+      <img 
+        src={item.cover} 
+        alt={`Cover of ${item.title}`} 
+        className="self-center w-full h-48 object-fit"
+        onError={(e) => {
+          e.currentTarget.src = '/default-book-cover.png';
+          e.currentTarget.alt = 'Default book cover';
+        }}
+      />
+
+      <h3 className="p-1 font-Funnel text-bland-shadow leading-5 line-clamp-2 hover:scale-105 transition-transform duration-300 ease-in-out">
+        {item.title}
+      </h3>
+    </Link>
+    
+    <div className="p-1 font-Manjari font-semibold text-sm text-bland-shadow/70">
+      <Link 
+        to={`/author/${item.author.slug}`} 
+        className="line-clamp-2 underline underline-offset-2 hover:scale-105 transition-transform duration-300 ease-in-out"
+      >
+        {item.author.author}
+      </Link>
+      <em className="block truncate">{item.release}</em>
+    </div>
+
+    <button
+      onClick={toggleCollect}
+      disabled={isLoading}
+      aria-label={isCollected ? "Remove from collection" : "Add to collection"}
+      className="self-end mt-auto md:absolute md:bottom-0 md:right-0 md:p-2
+        md:hover:cursor-pointer md:hover:scale-105 transition-transform duration-300 ease-in-out"
+    >
+      <CollectIcon isCollected={isCollected} isLoading={isLoading} />
+    </button>
+  </li>
+};
+
+export const GenreItem = ({ picture, name, slug }) => {
+  return <Link 
+    to={`/genre/${slug}`} 
+    className="relative shrink-0 p-2 size-fit hover:bg-bland-shadow/10 hover:scale-105 transition-all duration-300 ease-in-out rounded"
+  >
+    <img src={picture} alt={`${name}`} className="size-40 rounded-md" />
+    <h4 className="absolute bottom-2 p-2 w-[92%] bg-blando-300 font-bold font-Manjari text-center text-bland-shadow/80 shadow-lg rounded rounded-tl-3xl">{name}</h4>
+  </Link>  
+};
+
+export const GenreBanner = ({ banner, name, slug }) => {
+  const bannerGroup = useRef(null);
+  const [isTouched, setIsTouched] = useState(false);
+
+  useEffect(() => {
+    const element = bannerGroup.current;
+    if (!element) return;
+
+    const handleTouchStart = () => {
+      setIsTouched(true);
+    };
+
+    const handleTouchEnd = () => {
+      setIsTouched(false);
+    };
+
+    element.addEventListener('touchstart', handleTouchStart);
+    element.addEventListener('touchend', handleTouchEnd);
+    element.addEventListener('touchcancel', handleTouchEnd);
+
+    return () => {
+      element.removeEventListener('touchstart', handleTouchStart);
+      element.removeEventListener('touchend', handleTouchEnd);
+      element.removeEventListener('touchcancel', handleTouchEnd);
+    };
+
+  }, []);
+
+  return <Link 
+    to={`/genre/${slug}`}
+    className="relative w-full lg:w-md xl:w-xl max-h-96 group"
+    ref={bannerGroup}
+  >
+    <img 
+      src={banner || "/images/Terra.jpg"} 
+      alt={`Banner for ${name}`} 
+      className={`w-full h-60 rounded transition-transform duration-300 ease-in-out ${
+        isTouched ? 'grayscale-0' : "grayscale-[30%] hover:grayscale-0"
+      }`}
+    />
+    <div className={`absolute m-1 p-2 bg-blando-300 w-[95%] rounded shadow-md 
+      -translate-y-20 transition-transform duration-300 ease-in-out group-hover:scale-105 ${
+        isTouched && 'scale-105'
+      }`}
+    >
+      <h2 className="p-1 font-Funnel text-xl text-bland-shadow">
+        {name}
+      </h2>
+      <p className="font-Manjari text-sm text-bland-shadow/60">
+        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis tristique enim odio, eget varius lacus venenatis in. Maecenas feugiat diam  
+      </p>
+    </div>
+  </Link>
+};
+
+export const Category = ({ cat, catsId, handler, selectedCats, disabled }) => {
+  return <li>
+    <input
+      disabled={disabled}
+      type="checkbox"
+      hidden
+      value={cat.slug}
+      checked={selectedCats.includes(cat.slug)}
+      id={`${catsId}-${cat.id}-${cat.name}`}
+      className="peer"
+      onChange={handler}
+    /> 
+    <label
+    htmlFor={`${catsId}-${cat.id}-${cat.name}`}
+    className={`block size-full my-2 p-4
+      bg-bland-shadow/15 font-Manjari font-semibold text-bland-shadow/80 rounded-md
+      hover:bg-morpho-100 dark:hover:dark:bg-emerald-600 hover:cursor-pointer
+      peer-checked:bg-morpho-100 peer-checked:dark:bg-emerald-600 transition-colors duration-300 ease-in-out`}
+    >
+      {cat.name}
+    </label>
+  </li>
+};
+
+// export const Author = ({ author }) => {
+//   return <li className="max-w-60 h-fit m-2 rounded-md shadow shadow-neutral-500">
+//     <Link to={`/author/${author.slug}`} className="flex p-2 gap-5 rounded-md hover:bg-bland-shadow/15">
+//       <img src={author.picture} alt={`author picture ${author.author}`} className="h-12 w-10"/>
+//       <h3 className="size-full mx-2 font-Funnel">{author.author}</h3>
+//     </Link>
+//   </li>
+// };
+
+export const DataRow = ({ headData, data, slug }) => {
+  return <tr>
+    <th className="w-1/12 p-4 font-Tangerine text-2xl lg:text-3xl border-r border-b border-neutral-300">{headData}</th>
+    <td className="px-4 font-Manjari font-semibold text-sm md:text-md border-b border-neutral-300">
+      { slug
+          ? <Link to={`/author/${slug}`} className="text-blue-400 hover:text-blue-600">{data}</Link>
+          : data
+      }
+    </td>
+  </tr>
+};
+
+export const CategoryDataRow = ({ headData, data }) => {
+  return <tr>
+    <th className="w-1/12 p-4 font-Tangerine text-2xl lg:text-3xl border-r border-b border-neutral-300">
+      {headData}
+    </th>
+    <td className="px-5 font-Manjari font-semibold whitespace-nowrap border-b border-neutral-300 overflow-x-auto">
+      <div className="flex flex-wrap gap-2 py-2">
+        {data.map((i) => (
+          <Link
+            to={`/genre/${i.slug}`}
+            key={i.id}
+            className="text-blue-400 hover:text-blue-600"
+          >
+            {i.name}
+          </Link>
+        ))}
+      </div>
+    </td>
+  </tr>
+};
+
+
+SimpleItem.propTypes = {
+  item: PropTypes.object,
+};
+
+RecordItem.propTypes = {
+  item: PropTypes.object,
+  selected: PropTypes.bool, 
+  onSelect: PropTypes.func, 
+  recording: PropTypes.bool
+};
+
+CollectItem.propTypes = {
+  item: PropTypes.object, 
+  isCollected: PropTypes.bool, 
+  onToggleCollect: PropTypes.func
+};
+
+GenreItem.propTypes = {
+  picture: PropTypes.string,
+  name: PropTypes.string,
+  slug: PropTypes.string
+};
+
+GenreBanner.propTypes = {
+  banner: PropTypes.string,
+  name: PropTypes.string,
+  slug: PropTypes.string
+};
+
+Category.propTypes = {
+  cat: PropTypes.object,
+  catsId: PropTypes.string,
+  handler: PropTypes.func,
+  selectedCats: PropTypes.array
+};
+
+// Author.propTypes = {
+//   author: PropTypes.object,
+// };
+
+DataRow.propTypes = {
+  headData: PropTypes.string,
+  data: PropTypes.string,
+  slug: PropTypes.string
+};
+
+CategoryDataRow.propTypes = {
+  headData: PropTypes.string,
+  data: PropTypes.array,
+};
