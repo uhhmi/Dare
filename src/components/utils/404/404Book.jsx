@@ -1,7 +1,8 @@
 import { useTranslation } from "react-i18next";
+
 import { NotFound } from "../icons/UxIcons.jsx";
 
-function Sign404 ({ type }) {
+function Sign404 () {
   const { t } = useTranslation()
   return (
     <div className="mx-auto my-10 p-5 size-fit bg-bland font-Monserrat text-bland-shadow rounded-md base_border">

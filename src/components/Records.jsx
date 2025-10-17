@@ -1,7 +1,10 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+
 import { Pin, DropdownPinSelector } from "./utils/Pin&Button.jsx";
 import { useContentEditable } from "../hooks/useRecords.js";
+
+import PropTypes from "prop-types";
 
 const PIN_TYPE_BACKGROUND = {
   home: "gradient--sunset",
@@ -17,9 +20,9 @@ const PIN_TYPE_BACKGROUND = {
   male: "gradient--blush",
 };
 
-export const ModalRecord = ({ record, handleRecordSelect }) => {
-  console.log(record.paragraph)
-  return <li onClick={() => handleRecordSelect(record.id)} className="group relative overflow-hidden flex flex-col w-56 h-48 font-Montserrat hover:cursor-pointer">
+export const ModalRecord = ({ record, handle }) => {
+  
+  return <li onClick={() => handle(record.id)} className="group relative overflow-hidden flex flex-col w-56 h-48 font-Montserrat hover:cursor-pointer">
     <span 
       className={`absolute bottom-18 right-5 z-20 p-1 w-15 h-12 rounded-t-xl
         translate-x-3 translate-y-2 group-hover:translate-y-0 ${PIN_TYPE_BACKGROUND[record.pin]}
@@ -193,14 +196,14 @@ export const ModalRecording = ({ initialRecord, cancelRecording, saveRecord, del
 
       { confirmStage === "cancel" &&
         <p className="absolute bottom-15 right-0 m-2 p-2 w-sm bg-bland font-Manjari rounded base_border">
-          You have unsaved changes. Are you sure you want to cancel?
+          {t("changes")}
           <br/>
           <strong 
             onClick={() => {
               setConfirmStage(null)
             }} 
             className="float-start m-2 p-2 shadow-inner shadow-indigo-500 rounded hover:text-indigo-500
-              hover:cursor-pointer transition-colors">no, take me back.</strong>
+              hover:cursor-pointer transition-colors">{t("back")}</strong>
 
           <strong 
             onClick={() => {
@@ -208,28 +211,29 @@ export const ModalRecording = ({ initialRecord, cancelRecording, saveRecord, del
               cancelRecording();
             }} 
             className="float-end m-2 p-2 shadow shadow-rose-800 rounded hover:text-rose-800 
-              hover:cursor-pointer transition-colors">yeah, Im sure.</strong>
+              hover:cursor-pointer transition-colors">{t("continue")}</strong>
         </p>
       }
 
       { confirmStage === "delete" &&
         <p className="absolute bottom-15 m-2 p-2 w-sm bg-bland font-Manjari rounded base_border">
-          Are you sure you want to delete this record? This action cannot be undone.
+          {t("deletion")}
           <br/>
           <strong 
             onClick={() => {
               setConfirmStage(null);
             }} 
             className="float-start m-2 p-2 shadow-inner shadow-indigo-500 rounded hover:text-indigo-500
-              hover:cursor-pointer transition-colors">no, take me back.</strong>
+              hover:cursor-pointer transition-colors">{t("back")}</strong>
           <strong
             onClick={() => deleteRecord(initialRecord?.id)}
             className="float-end m-2 p-2 shadow shadow-rose-800 rounded hover:text-rose-800 
-              hover:cursor-pointer transition-colors">yeah, Im sure.</strong>
+              hover:cursor-pointer transition-colors">{t("continue")}</strong>
         </p>
       }
         
       <div className={`flex m-2 font-Manjari font-semibold ${ initialRecord && initialRecord.id ? "justify-between" : "justify-end" }`}>
+
         { initialRecord && initialRecord.id &&
           <button 
             type="button"
@@ -238,13 +242,14 @@ export const ModalRecording = ({ initialRecord, cancelRecording, saveRecord, del
               e.preventDefault();
               setConfirmStage("delete");
             }}
-            className={`justify-self-start m-2 px-4 py-2 rounded shadow-inner shadow-rose-700
+            className={`justify-self-start m-2 px-4 py-2 size-fit rounded shadow-inner shadow-rose-700
             ${ confirmStage ? "" : "hover:text-rose-700 hover:cursor-pointer"} transition-colors`}
           >
             {t("delete")}
           </button>
         }
-        <div>
+
+        <div className="flex flex-col-reverse sm:flex-row">
           <button 
             type="button"
             disabled={!!confirmStage}
@@ -282,7 +287,20 @@ export const ModalRecording = ({ initialRecord, cancelRecording, saveRecord, del
             </button>
           }
         </div>
+
       </div>
     </form>
   </div>
+};
+
+ModalRecord.propTypes = {
+  record: PropTypes.object.isRequired,
+  handle: PropTypes.func
+};
+
+ModalRecording.propTypes = {
+  initialRecord: PropTypes.object,
+  cancelRecording: PropTypes.func,
+  saveRecord: PropTypes.func,
+  deleteRecord: PropTypes.func
 };

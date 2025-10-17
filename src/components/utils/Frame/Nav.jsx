@@ -1,10 +1,17 @@
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+
 import { MenuIcon, LoginIcon } from "../icons/UIcons.jsx";
+
 import useAuth from "../../../hooks/useAuth.js";
 import useVisible from "../../../hooks/ui/useVisible.js";
 
+import PropTypes from "prop-types";
+
 function Nav ({ toggleAside }) {
   const { isAuthenticated, revokeAuth } = useAuth();
+
+  const { t } = useTranslation();
   const visible = useVisible();
 
   const clickRegister = () => {
@@ -56,23 +63,23 @@ function Nav ({ toggleAside }) {
                   <Link 
                     to="/authentication/management" 
                     onClick={clickRegister} 
-                    className="m-2 p-1 gap-2 leading-10 rounded-md
+                    className="m-2 p-1 gap-2 leading-10 truncate rounded-md
                       shadow-inner shadow-emerald-500 hover:shadow-emerald-600
                       dark:shadow-green-500 dark:hover:shadow-green-400
       
                       transition-shadow duration-500"
                     >
-                    <i className="self-center pr-2 font-Tangerine font-bold text-2xl md:text-3xl dark:text-gray-300 tracking-wide">Register</i>
+                    <i className="self-center pr-2 font-Tangerine font-bold text-2xl md:text-3xl dark:text-gray-300 tracking-wide">{t("registerSign")}</i>
                   </Link>
                   <Link 
                     to="/authentication/management" 
                     onClick={clickLogin} 
-                    className="flex m-2 p-1 items-center gap-2 rounded-md 
+                    className="flex m-2 p-1 items-center gap-2 truncate rounded-md 
                       shadow shadow-indigo-500 hover:shadow-indigo-600
                       dark:shadow-sky-500 dark:hover:shadow-sky-400 
                       transition-shadow duration-500"
                   >
-                    <i className="font-Tangerine font-bold text-2xl md:text-3xl dark:text-gray-300 tracking-wide">Login</i> <LoginIcon />
+                    <i className="font-Tangerine font-bold text-2xl md:text-3xl dark:text-gray-300 tracking-wide">{t("loginSign")}</i> <LoginIcon />
                   </Link>
                 </>
             } 
@@ -83,3 +90,7 @@ function Nav ({ toggleAside }) {
 }
 
 export default Nav;
+
+Nav.propTypes = {
+  toggleAside: PropTypes.func.isRequired
+};

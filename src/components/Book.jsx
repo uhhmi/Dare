@@ -1,13 +1,16 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { DataRow, CategoryDataRow } from "./utils/Items&Rows.jsx";
+
+import { DataRow, GenreDataRow } from "./utils/Items&Rows.jsx";
 import { PdfIcon, BookIcon, CollectIcon } from "../components/utils/icons/UIcons.jsx";
 
 import axiosInstance from "../services/axios/axios.js";
+
 import PropTypes from "prop-types";
 
 const BookComponent = ({ data, isAuthenticated }) => {
+
   const { t } = useTranslation();
   const [ isCollected, setIsCollected ] = useState(data.book.is_collected);
 
@@ -77,15 +80,16 @@ const BookComponent = ({ data, isAuthenticated }) => {
           <DataRow headData={t("release")} data={data.book.release} />
           <DataRow headData={t("edition")} data={data.book.edition} />
           <DataRow headData={t("language")} data={data.language.language} />
-          <CategoryDataRow headData={t("categories")} data={data.categories} />
+          <GenreDataRow headData={t("genres")} main_genre={data.main_genre} data={data.genres} />
         </tbody>
       </table>
     </div>
   </article>
 };
 
-BookComponent.propTypes = {
-  data: PropTypes.object
-};
-
 export default BookComponent;
+
+BookComponent.propTypes = {
+  data: PropTypes.object.isRequired,
+  isAuthenticated: PropTypes.bool
+};

@@ -55,16 +55,6 @@ export function useRecords({ bookId = null } = {}) {
     return axiosInstance.delete(`comments/${id}/`);
   }, []);
 
-  // const filteredCats = useMemo(() => {
-  //   if (!records) return;
-  //   return recordSearch
-  //     ? records.filter(rec =>
-  //         rec.book_title.toLowerCase().includes(recordSearch.toLowerCase()) || selectedRecords.includes(rec.book_title)
-  //       )
-  //     : records;
-  // }, [recordSearch, records, selectedRecords]);
-
-
   const modalRecords = useMemo(() => {
     return bookId
       ? records.filter(record => record.collected_book_id === bookId)

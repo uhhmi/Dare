@@ -4,7 +4,7 @@ import qs from "qs";
 
 const paramBuilders = {
   title: (search) => ({ title: search }),
-  category: (search) => ({ category: Array.isArray(search) ? search : [search] }),
+  genre: (search) => ({ genre: Array.isArray(search) ? search : [search] }),
   author: (search) => ({ author: search }),
   // Add more queryName options here as needed
 };
@@ -29,7 +29,7 @@ const getItems = async ({ search, queryName = "title" } = {}) => {
       release: item.release,
       slug: item.slug,
       language: item.language.language,
-      categories: item.categories,
+      genres: item.genres,
       author: item.author,
       is_collected: item.is_collected
     }));

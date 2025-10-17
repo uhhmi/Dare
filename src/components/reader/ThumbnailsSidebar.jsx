@@ -1,10 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 
+import PropTypes from "prop-types";
+
 const ThumbnailsSidebar = ({ pages, currentPage, onPageSelect, isOpen, toggleOpen }) => {
   const containerRef = useRef(null);
   const [thumbnails, setThumbnails] = useState([]);
 
-  // Load all thumbnails once when pages change
   useEffect(() => {
     if (!pages || !pages.length) return;
 
@@ -24,7 +25,7 @@ const ThumbnailsSidebar = ({ pages, currentPage, onPageSelect, isOpen, toggleOpe
           return {
             pageNumber: page.pageNumber,
             canvas,
-            imgSrc: canvas.toDataURL() // Store as image URL
+            imgSrc: canvas.toDataURL()
           };
         })
       );
@@ -35,32 +36,32 @@ const ThumbnailsSidebar = ({ pages, currentPage, onPageSelect, isOpen, toggleOpe
     loadAllThumbnails();
   }, [pages]);
 
-  // Update the sidebar content
   useEffect(() => {
     if (!isOpen || !thumbnails.length || !containerRef.current) {
       containerRef.current?.replaceChildren();
       return;
     }
 
-    containerRef.current.innerHTML = ''; // Clear existing content
+    containerRef.current.innerHTML = '';
 
     thumbnails.forEach(({ pageNumber, imgSrc }) => {
       const thumbnailContainer = document.createElement("div");
-      thumbnailContainer.className = `flex flex-col items-center ${
-        currentPage === pageNumber ? "outline outline-2 outline-blue-500" : ""
-      }`;
+      thumbnailContainer.className = "flex flex-col items-center";
       thumbnailContainer.dataset.pageNumber = pageNumber;
       thumbnailContainer.onclick = () => onPageSelect(pageNumber);
 
-      // Create image element instead of canvas
       const img = document.createElement("img");
       img.src = imgSrc;
       img.alt = `Page ${pageNumber}`;
-      img.className = "thumbnail-image";
+      img.className = `shadow thumbnail-image 
+        ${ currentPage === pageNumber 
+            ? "outline outline-2 outline-blue-500"
+            : ""
+          }`;
 
       const pageNumberLabel = document.createElement("span");
       pageNumberLabel.textContent = pageNumber;
-      pageNumberLabel.className = "text-center text-bland-shadow m-2";
+      pageNumberLabel.className = "font-Manjari font-semibold text-center text-bland-shadow m-2";
 
       thumbnailContainer.appendChild(img);
       thumbnailContainer.appendChild(pageNumberLabel);
@@ -89,3 +90,11 @@ const ThumbnailsSidebar = ({ pages, currentPage, onPageSelect, isOpen, toggleOpe
 };
 
 export default React.memo(ThumbnailsSidebar);
+
+ThumbnailsSidebar.propTypes = {
+  pages: PropTypes.array.isRequired,
+  currentPage: PropTypes.number.isRequired,
+  onPageSelect: PropTypes.func.isRequired,
+  isOpen: PropTypes.bool.isRequired,
+  toggleOpen: PropTypes.func.isRequired
+}

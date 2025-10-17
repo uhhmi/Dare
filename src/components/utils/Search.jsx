@@ -1,8 +1,11 @@
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
+
 import { SearchIcon } from "./icons/UIcons.jsx";
-import useItems from "../../hooks/useItems";
+
+import useItems from "../../hooks/useItems.js";
+
 import PropTypes from "prop-types";
 
 function List ({ items }) {

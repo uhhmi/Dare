@@ -26,7 +26,8 @@ async function getBook ({ book }) {
         language: bookData.language.language,
         slug: bookData.language.slug
       },
-      categories: bookData.categories
+      main_genre: bookData.main_genre,
+      genres: bookData.genres
     }
   } catch (err) {
     throw new Error("Something went wrong with fetching", err.message);

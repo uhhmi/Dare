@@ -6,7 +6,7 @@ const STATIC_CATEGORIES = {
   UNCATEGORIZED: "uncategorized"
 };
 
-async function getBooksByCategory () {
+async function getBooksByGenre () {
   try {
     const responses = await Promise.all([
       axiosInstance.get(`book/list/${STATIC_CATEGORIES.SCI_FI}/`),
@@ -30,9 +30,9 @@ async function getBooksByCategory () {
     }
   } catch (err) {
       if (err.code === "ERR_NETWORK") window.location.reload;
-      console.error('Error fetching category lists:');
+      console.error('Error fetching genre lists:');
       throw err;
   };
 };
 
-export default getBooksByCategory;
+export default getBooksByGenre;

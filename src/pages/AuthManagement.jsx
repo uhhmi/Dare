@@ -1,9 +1,10 @@
 import { useEffect } from "react"
-import useManagement from "../hooks/useManagement.js"
+
 import AuthType from "../components/auth/AuthType.jsx"
+
 // import axiosInstance from "../services/axios.js"
 
-import PropTypes from "prop-types"
+import useManagement from "../hooks/useManagement.js"
 
 function AuthManagement () {
   const { management } = useManagement();
@@ -45,8 +46,3 @@ function AuthManagement () {
 };
 
 export default AuthManagement;
-
-AuthType.propTypes = {
-  type: PropTypes.string,
-  inputs: PropTypes.array
-};

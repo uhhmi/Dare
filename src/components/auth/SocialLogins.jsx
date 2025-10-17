@@ -1,4 +1,5 @@
 import { LoginSocialFacebook, LoginSocialGithub, LoginSocialGoogle } from "reactjs-social-login"
+
 import { GoogleIcon, GithubIcon, FacebookIcon } from "../utils/icons/UxIcons.jsx"
 
 function SocialLogins () {

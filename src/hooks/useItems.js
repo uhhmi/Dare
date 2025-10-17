@@ -13,9 +13,9 @@ const useStableArray = (array) => {
 
 function useItems(params = {}) {
   
-  const { selectedCats: incomingCats = [], author: incomingAuthor = null } = params;
+  const { selectedGenres: incomingGenres = [], author: incomingAuthor = null } = params;
 
-  const selectedCats = useStableArray(incomingCats);
+  const selectedGenres = useStableArray(incomingGenres);
   const author = useStableValue(incomingAuthor);
 
   const [ items, setItems] = useState([]);
@@ -30,7 +30,7 @@ function useItems(params = {}) {
 
     if (!author) return;
 
-    const fetchByCategory = async () => {
+    const fetchByAuthor = async () => {
       try {
         setLoading(true);
         setSource("author");
@@ -42,54 +42,55 @@ function useItems(params = {}) {
 
         setItems(authorItems || []);
       } catch (err) {
-        console.error("Category fetch failed:", err);
+        console.error("Author books fetch failed:", err);
         setSource("idle");
       } finally {
         setLoading(false);
       }
     }
 
-    fetchByCategory();
+    fetchByAuthor();
   }, [author]);
 
   useEffect(() => {
 
     if (
       source === "author" ||
-      (source === "idle" && selectedCats.length === 0) ||
+      (source === "idle" && selectedGenres.length === 0) ||
       (source === "search" && items.length > 0) ||
       loading
     ) return;
-    if (selectedCats.length === 0) {
-      if (source === "category") {
+
+    if (selectedGenres.length === 0) {
+      if (source === "genre") {
         setItems([]);
         setSource("idle");
         return;
       }
     }
 
-    const fetchByCategory = async () => {
+    const fetchByGenre = async () => {
       try {
         setLoading(true);
-        setSource("category");
+        setSource("genre");
 
-        const categoryItems = await getItems({ 
-          search: selectedCats, 
-          queryName: "category" 
+        const genreItems = await getItems({ 
+          search: selectedGenres, 
+          queryName: "genre" 
         });
 
-        setItems(categoryItems || []);
+        setItems(genreItems || []);
       } catch (err) {
-        console.error("Category fetch failed:", err);
+        console.error("Fetch by genre failed:", err);
       } finally {
         setLoading(false);
       }
     }
 
-    fetchByCategory();
+    fetchByGenre();
 
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedCats]);
+  }, [selectedGenres]);
 
   const searchItems = useCallback(async ({ search }) => {
     if (search === previousSearch.current) return;
@@ -112,17 +113,17 @@ function useItems(params = {}) {
 
   const filterByCategory = useCallback(
     (items) => {
-      if (source === "category") return items;
+      if (source === "genre") return items;
 
-      return selectedCats && selectedCats.length > 0
+      return selectedGenres && selectedGenres.length > 0
         ? items.filter(item =>
-            item.categories.some(cat =>
-              selectedCats.includes(cat.slug)
+            item.genres.some(g =>
+              selectedGenres.includes(g.slug)
             )
           )
         : items;
     },
-    [selectedCats, source]
+    [selectedGenres, source]
   );
 
   const filterByLanguage = useCallback(

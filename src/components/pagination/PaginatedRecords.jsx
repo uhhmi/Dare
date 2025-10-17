@@ -1,11 +1,14 @@
 import { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { ArrowIcon, RecordIcon } from "../utils/icons/UIcons";
+
+import { ArrowIcon, RecordIcon } from "../utils/icons/UIcons.jsx";
 import { ModalRecord } from "../Records.jsx";
-import useDevice from "../../hooks/ui/useDevice";
+
+import useDevice from "../../hooks/ui/useDevice.js";
+
 import PropTypes from "prop-types";
 
-export const PaginatedModalRecords = ({ records, toggleRecording, handleRecordSelect }) => {
+export const PaginatedModalRecords = ({ records, toggleOpen, handle }) => {
   const { t } = useTranslation();
   const { recordsPerPage } = useDevice();
   const totalPages = Math.ceil(records.length / recordsPerPage);
@@ -28,12 +31,12 @@ export const PaginatedModalRecords = ({ records, toggleRecording, handleRecordSe
           <ModalRecord
             key={record.id}
             record={record}
-            handleRecordSelect={handleRecordSelect}
+            handle={handle}
           />
         ))}
         <li 
           className={`md:size-fit self-end ${ records?.length > 0 ? "size-fit" : "size-full"}`}
-          onClick={toggleRecording}
+          onClick={toggleOpen}
         >
           <div className="flex flex-col justify-center items-center py-10 px-20 size-full
             bg-bland-shadow/15 hover:bg-bland-shadow/20 text-center rounded hover:cursor-pointer"
@@ -118,4 +121,6 @@ export const PaginatedModalRecords = ({ records, toggleRecording, handleRecordSe
 
 PaginatedModalRecords.propTypes = {
   records: PropTypes.array.isRequired,
+  toggleOpen: PropTypes.func.isRequired,
+  handle: PropTypes.func.isRequired
 };

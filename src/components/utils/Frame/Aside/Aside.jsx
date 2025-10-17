@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+
 import { CollectIcon, RecordIcon, SearchIcon, ArrowIcon } from "../../icons/UIcons.jsx";
 import { SearchBar } from "../../Search.jsx";
 import AsideIcon from "./AsideIcons.jsx";
+
 import PropTypes from "prop-types";
 
 function Aside ({ asideState }) {
@@ -77,5 +79,5 @@ function Aside ({ asideState }) {
 export default Aside;
 
 Aside.propTypes = {
-  asideState: PropTypes.bool
+  asideState: PropTypes.bool.isRequired
 };

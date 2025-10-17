@@ -4,12 +4,11 @@ import { useTranslation } from "react-i18next";
 
 import { AddIcon, ArrowIcon, RecordIcon } from "../components/utils/icons/UIcons.jsx";
 import { SimpleSearch } from "../components/utils/Search.jsx";
-import MessageContainer from "../components/utils/Message.jsx";
-import Loading from "../components/utils/Loading.jsx";
-
 import { PaginatedModalRecords } from "../components/pagination/PaginatedRecords.jsx";
 import { ModalRecording } from "../components/Records.jsx";
 import { RecordItem } from "../components/utils/Items&Rows.jsx";
+import MessageContainer from "../components/utils/Message.jsx";
+import Loading from "../components/utils/Loading.jsx";
 
 import { useRecords } from "../hooks/useRecords.js";
 import useCollection from "../hooks/useCollection.js";
@@ -258,7 +257,7 @@ function Records () {
               }
               {
                 !recording && !loading && modalRecords?.length > 0
-                  ? <PaginatedModalRecords records={modalRecords} toggleRecording={() => setRecording(true)} handleRecordSelect={handleRecordSelect}/>
+                  ? <PaginatedModalRecords records={modalRecords} toggle={() => setRecording(true)} handle={handleRecordSelect}/>
                   : !recording && <div
                       className={`m-auto md:size-fit ${ modalRecords?.length > 0 ? "size-fit" : "size-full"}`}
                       onClick={() => setRecording(true)}

@@ -1,11 +1,13 @@
 import { Link } from "react-router-dom";
-import { useState, memo } from "react";
-import { CollectIcon } from "./icons/UIcons.jsx";
+import { useState, memo, useRef, useEffect } from "react";
 import axios from "axios";
+
+import { CollectIcon } from "./icons/UIcons.jsx";
+
 import axiosInstance from "../../services/axios/axios.js"
+
 import PropTypes from "prop-types";
-import { useRef } from "react";
-import { useEffect } from "react";
+
 
 export const SimpleItem = memo(({ item }) => {
   return <li className="p-2 w-40 h-64 bg-blando-300 
@@ -30,7 +32,7 @@ export const SimpleItem = memo(({ item }) => {
   </li>
 });
 
-export const RecordItem = ({ item, selected, onSelect, recording }) => {
+export const RecordItem = ({ item, onSelect, selected, recording }) => {
   const handleClick = () => {
     if (!recording && onSelect) {
       onSelect();
@@ -206,26 +208,27 @@ export const GenreBanner = ({ banner, name, slug }) => {
   </Link>
 };
 
-export const Category = ({ cat, catsId, handler, selectedCats, disabled }) => {
+export const Genre = ({ genre, genresId, handler, selectedGenres, disabled }) => {
+  
   return <li>
     <input
       disabled={disabled}
       type="checkbox"
       hidden
-      value={cat.slug}
-      checked={selectedCats.includes(cat.slug)}
-      id={`${catsId}-${cat.id}-${cat.name}`}
+      value={genre.slug}
+      checked={selectedGenres.includes(genre.slug)}
+      id={`${genresId}-${genre.id}-${genre.name}`}
       className="peer"
       onChange={handler}
     /> 
     <label
-    htmlFor={`${catsId}-${cat.id}-${cat.name}`}
+    htmlFor={`${genresId}-${genre.id}-${genre.name}`}
     className={`block size-full my-2 p-4
       bg-bland-shadow/15 font-Manjari font-semibold text-bland-shadow/80 rounded-md
       hover:bg-morpho-100 dark:hover:dark:bg-emerald-600 hover:cursor-pointer
       peer-checked:bg-morpho-100 peer-checked:dark:bg-emerald-600 transition-colors duration-300 ease-in-out`}
     >
-      {cat.name}
+      {genre.name}
     </label>
   </li>
 };
@@ -251,21 +254,23 @@ export const DataRow = ({ headData, data, slug }) => {
   </tr>
 };
 
-export const CategoryDataRow = ({ headData, data }) => {
+export const GenreDataRow = ({ headData, main_genre, data }) => {
+  
   return <tr>
     <th className="w-1/12 p-4 font-Tangerine text-2xl lg:text-3xl border-r border-b border-neutral-300">
       {headData}
     </th>
     <td className="px-5 font-Manjari font-semibold whitespace-nowrap border-b border-neutral-300 overflow-x-auto">
       <div className="flex flex-wrap gap-2 py-2">
+        { !main_genre ? "" : <Link to={`/genre/${main_genre.slug}`} className="text-blue-400 hover:text-blue-600">{main_genre.name}</Link>}
         {data.map((i) => (
           <Link
-            to={`/genre/${i.slug}`}
             key={i.id}
+            to={`/genre/${i.slug}`}
             className="text-blue-400 hover:text-blue-600"
           >
             {i.name}
-          </Link>
+          </Link> 
         ))}
       </div>
     </td>
@@ -274,20 +279,20 @@ export const CategoryDataRow = ({ headData, data }) => {
 
 
 SimpleItem.propTypes = {
-  item: PropTypes.object,
+  item: PropTypes.object.isRequired,
 };
 
 RecordItem.propTypes = {
-  item: PropTypes.object,
+  item: PropTypes.object.isRequired, 
+  onSelect: PropTypes.func.isRequired,
   selected: PropTypes.bool, 
-  onSelect: PropTypes.func, 
   recording: PropTypes.bool
 };
 
 CollectItem.propTypes = {
-  item: PropTypes.object, 
-  isCollected: PropTypes.bool, 
-  onToggleCollect: PropTypes.func
+  item: PropTypes.object.isRequired, 
+  isCollected: PropTypes.bool.isRequired, 
+  onToggleCollect: PropTypes.func.isRequired
 };
 
 GenreItem.propTypes = {
@@ -302,11 +307,12 @@ GenreBanner.propTypes = {
   slug: PropTypes.string
 };
 
-Category.propTypes = {
-  cat: PropTypes.object,
-  catsId: PropTypes.string,
-  handler: PropTypes.func,
-  selectedCats: PropTypes.array
+Genre.propTypes = {
+  genre: PropTypes.object.isRequired,
+  genresId: PropTypes.string.isRequired,
+  handler: PropTypes.func.isRequired,
+  selectedGenres: PropTypes.array,
+  disabled: PropTypes.bool
 };
 
 // Author.propTypes = {
@@ -319,7 +325,7 @@ DataRow.propTypes = {
   slug: PropTypes.string
 };
 
-CategoryDataRow.propTypes = {
+GenreDataRow.propTypes = {
   headData: PropTypes.string,
   data: PropTypes.array,
 };

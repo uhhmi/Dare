@@ -54,7 +54,7 @@ const Header = ({ type }) => {
   </>
 };
 
-const FormFields = ({ inputs, type }) => {
+const FormFields = ({ type, inputs }) => {
   const { t } = useTranslation();
   const { management } = useManagement();
   const { updateFormData, formData, errors } = useFormValid();
@@ -129,9 +129,14 @@ const AuthType = ({ type, inputs }) => {
   </section>
 };
 
+export default AuthType;
+
 AuthType.propTypes = {
-  type: PropTypes.string,
-  inputs: PropTypes.array
+  type: PropTypes.string.isRequired,
+  inputs: PropTypes.array.isRequired
 };
 
-export default AuthType;
+FormFields.propTypes = {
+  type: PropTypes.string.isRequired,
+  inputs: PropTypes.array.isRequired
+};

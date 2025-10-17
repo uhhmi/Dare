@@ -67,8 +67,13 @@
 
   "collectNoItems": "No se encontraron libros . . .",
   
-  "categories": "Categorias",
+  "born": "Nacimiento",
+  "died": "Fallecimiento",
+  "nationality": "Nacionalidad",
+  "genres": "Genres",
+
   "search": "Buscar",
+  
   "collect": "Añadir",
   "collection": "Colección",
   "collectBooks": "Colecciona Libros.",
@@ -96,5 +101,11 @@
   "save": "Guardar",
   "cancel": "Cancelar",
   "delete": "Eliminar",
-  "edit": "Editar"
+  "edit": "Editar",
+
+  "back": "No. Regresa",
+  "continue": "Si, estoy seguro.",
+
+  "changes": "Tiene cambios sin guardar. Estás seguro que quieres cancelar.?",
+  "deletion": "Estás seguro de querer borrar esta nota?. Esta acción no puede ser revertida"
 }

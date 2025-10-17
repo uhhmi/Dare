@@ -9,20 +9,20 @@ import { SearchBar } from "../components/utils/Search.jsx";
 import { HomeBooks, NotFound } from "../components/utils/icons/UxIcons.jsx";
 import MessageContainer from "../components/utils/Message.jsx";
 
-import { getCategories } from "../services/getCategory.js";
-import getBooksByCategory from "../services/getList.js";
+import { getGenres } from "../services/getGenre.js";
+import getBooksByGenre from "../services/getList.js";
 
 import useMessages from "../hooks/ui/useMessages.js"
 import useVisible from "../hooks/ui/useVisible.js";
 
 import PropTypes from "prop-types";
 
-const BooksByCategory = ({ books, category }) => {
+const BooksByGenre = ({ books, genre }) => {
   return <article className={`overflow-y-auto sm:overflow-y-auto scroll-smooth py-2
     max-w-full sm:max-w-[80%] md:max-w-[512px] xl:max-w-[600px] sm:max-h-[900px]  
-    rounded background--${category === "Science Fiction" ? "scifi" : category.toLowerCase()}`}
+    rounded background--${genre === "Science Fiction" ? "scifi" : genre.toLowerCase()}`}
   >
-    <h3 className="mx-auto my-2 px-4 py-2 size-fit bg-blando-100 font-Ballet text-center text-bland-shadow text-3xl rounded">{category}</h3>
+    <h3 className="mx-auto my-2 px-4 py-2 size-fit bg-blando-100 font-Ballet text-center text-bland-shadow text-3xl rounded">{genre}</h3>
     <ul className="overflow-x-auto scroll-smooth flex sm:flex-wrap sm:justify-evenly
       gap-1.5 xl:gap-4 p-2 bg-transparent backdrop-blur-xs rounded shadow-md">
       { books.map(book => (
@@ -72,7 +72,7 @@ function Home () {
   useEffect(() => {
     const fetchItemsList = async () => {
       try {
-        const data = await getBooksByCategory();
+        const data = await getBooksByGenre();
         setBooks(data || {
           sciFi: [],
           fable: [],
@@ -90,7 +90,7 @@ function Home () {
   useEffect(() => {
     const fetchItemsList = async () => {
       try {
-        const data = await getCategories({ limit: 15 });
+        const data = await getGenres({ limit: 15 });
         setGenres(data || []);
       } catch (err) {
         console.log(err)
@@ -150,9 +150,9 @@ function Home () {
     </article>
 
     <section className="flex flex-wrap flex-col lg:flex-row items-center md:justify-center gap-10 lg:gap-1 xl:gap-4 my-10 py-4 wrap">
-      <BooksByCategory books={books.sciFi} category="Science Fiction"/>
-      <BooksByCategory books={books.fable} category="Fable"/>
-      <BooksByCategory books={books.uncategorized} category="Uncategorized"/>
+      <BooksByGenre books={books.sciFi} genre="Science Fiction"/>
+      <BooksByGenre books={books.fable} genre="Fable"/>
+      <BooksByGenre books={books.uncategorized} genre="Uncategorized"/>
     </section>
 
     <article className="my-10 md:p-4 max-w-full lg:max-w-[940px] xl:max-w-[1140px] 2xl:max-w-[1510px] bg-bland rounded shadow-md wrap">
@@ -242,7 +242,7 @@ function Home () {
 
 export default Home;
 
-BooksByCategory.propTypes = {
-  items: PropTypes.array.isRequired,
+BooksByGenre.propTypes = {
+  books: PropTypes.array.isRequired,
   title: PropTypes.string.isRequired,
 };

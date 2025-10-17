@@ -1,4 +1,5 @@
-import { useDarkMode } from "../../context/DarkModeContext";
+import { useDarkMode } from "../../context/DarkModeContext.jsx";
+
 import { CloudsIcon, SunIcon, StarsIcon, MoonIcon } from "./icons/UxIcons.jsx";
 
 const DarkModeToggle = () => {

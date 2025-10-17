@@ -1,8 +1,9 @@
 import { memo } from "react";
 import { useTranslation } from "react-i18next";
+
 import PropTypes from "prop-types";
 
-export const AuthInput = memo(({ type, id, errors, onChange }) => {
+export const AuthInput = memo(({ type, id, onChange, errors }) => {
   const { t } = useTranslation();
 
   const inputTypes = {
@@ -51,14 +52,14 @@ export const AuthInput = memo(({ type, id, errors, onChange }) => {
     </div>
 });
 
-export const FilterStatus = ({ filtersId, handler }) => {
+export const FilterStatus = ({ filtersId, handle }) => {
   const { t } = useTranslation();
 
   return <div className="m-2 p-2 text-bland-shadow">
     <label htmlFor={`${filtersId}-order`}>{t("order")}</label>
     <select 
       id={`${filtersId}-order`}
-      onChange={handler}
+      onChange={handle}
       className="outline-none float-right p-1.5 bg-blando-300 text-bland-shadow rounded base_border">
       <option value="Newest">{t("newest")}</option>
       <option value="Oldest">{t("oldest")}</option>
@@ -85,7 +86,18 @@ export const FilterLanguage = ({ filtersId, handler }) => {
 };
 
 AuthInput.propTypes = {
-  type: PropTypes.string,
-  id: PropTypes.string,
-  onChange: PropTypes.func
+  type: PropTypes.string.isRequired,
+  id: PropTypes.string.isRequired,
+  onChange: PropTypes.func.isRequired,
+  errors: PropTypes.object
+};
+
+FilterStatus.propTypes = {
+  filtersId: PropTypes.string.isRequired,
+  handle: PropTypes.func.isRequired
+};
+
+FilterLanguage.propTypes = {
+  filtersId: PropTypes.string.isRequired,
+  handle: PropTypes.func.isRequired
 };

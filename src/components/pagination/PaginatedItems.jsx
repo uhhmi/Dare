@@ -1,8 +1,11 @@
 import { useState, useEffect, memo } from "react";
 import { useTranslation } from "react-i18next";
-import { ArrowIcon, BookIcon } from "../utils/icons/UIcons";
-import { CollectItem, SimpleItem } from "../utils/Items&Rows";
-import useDevice from "../../hooks/ui/useDevice";
+
+import { ArrowIcon, BookIcon } from "../utils/icons/UIcons.jsx";
+import { CollectItem } from "../utils/Items&Rows.jsx";
+
+import useDevice from "../../hooks/ui/useDevice.js";
+
 import PropTypes from "prop-types";
 
 const PaginatedItems = memo(({ items, source }) => {
@@ -147,5 +150,6 @@ const PaginatedItems = memo(({ items, source }) => {
 export default PaginatedItems;
 
 PaginatedItems.propTypes = {
-  items: PropTypes.array.isRequired
+  items: PropTypes.array.isRequired,
+  source: PropTypes.string.isRequired
 };

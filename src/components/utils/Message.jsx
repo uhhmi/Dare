@@ -1,5 +1,7 @@
 import { memo } from "react";
 
+import PropTypes from "prop-types";
+
 const Message = ({ message, type = 'info', isVisible }) => {
 
   const typeClasses = {
@@ -71,3 +73,21 @@ const MessageContainer = memo(({ messages }) => {
 });
 
 export default MessageContainer;
+
+Message.propTypes = {
+  message: PropTypes.string.isRequired,
+  info: PropTypes.string.isRequired,
+  isVisible: PropTypes.bool
+};
+
+SuccessMessage.propTypes = {
+  message: PropTypes.string.isRequired,
+  isVisible: PropTypes.bool,
+  duration: PropTypes.any
+};
+
+ErrorMessage.propTypes = {
+  message: PropTypes.string.isRequired,
+  isVisible: PropTypes.bool,
+  duration: PropTypes.any
+};

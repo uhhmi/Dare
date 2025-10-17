@@ -1,10 +1,10 @@
 import axiosInstance from "./axios/axios.js"
 
-export const getCategories = ({ limit = 0 } = {}) => {
-  return axiosInstance.get(`book/categories/${limit}/`)
+export const getGenres = ({ limit = 0 } = {}) => {
+  return axiosInstance.get(`book/genres/${limit}/`)
     .then(response => {
       if (!Array.isArray(response.data)) {
-        throw new Error("Expected an array of categories");
+        throw new Error("Expected an array of genres");
       }
       return response.data;
     })
@@ -23,11 +23,11 @@ export const getCategories = ({ limit = 0 } = {}) => {
     });
 };
 
-export const getCategory = ({ category }) => {
-  return axiosInstance.get(`book/category/${category}`)
+export const getGenre = ({ genre }) => {
+  return axiosInstance.get(`book/genre/${genre}`)
     .then(response => {
       if (!response.data || typeof response.data !== 'object') {
-        throw new Error("Expected a single category object");
+        throw new Error("Expected a single genre object");
       }
       return response.data;
     }).then(data => {

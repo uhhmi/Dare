@@ -1,14 +1,20 @@
 import { useId, useState, useEffect } from "react";
-import { DataRow, CategoryDataRow } from "./utils/Items&Rows.jsx";
+import { useTranslation } from "react-i18next";
+
+import { DataRow, GenreDataRow } from "./utils/Items&Rows.jsx";
 import { FilterLanguage, FilterStatus } from "./utils/Inputs.jsx";
 import Loading from "./utils/Loading.jsx";
 import PaginatedItems from "./pagination/PaginatedItems.jsx";
+
 import useItems from "../hooks/useItems.js";
+
+import PropTypes from "prop-types";
 
 const AuthorComponent = ({ data }) => {
   const { items, setFilterStatus, setLanguage, loading } = useItems({ author: data?.author });
   const filtersId = useId();
 
+  const { t } = useTranslation();
   // Responsive state
   const [isDesktop, setIsDesktop] = useState(window.innerWidth >= 1024);
 
@@ -56,10 +62,10 @@ const AuthorComponent = ({ data }) => {
     <div className="overflow-x-auto lg:row-start-2 lg:col-start-1 lg:col-span-1 m-2 h-fit">
       <table className="lg:max-w-md dark:text-gray-300 bg-bland rounded-md shadow-md shadow-bland-shadow/25">
         <tbody>
-          <DataRow headData="Born" data={data.born} />
-          <DataRow headData="Died" data={data.died} />
-          <DataRow headData="Nationality" data={data.nationality} />
-          <CategoryDataRow headData="Genres" data={data.genres} />
+          <DataRow headData={t("born")} data={data.born} />
+          <DataRow headData={t("died")} data={data.died} />
+          <DataRow headData={t("nationality")} data={data.nationality} />
+          <GenreDataRow headData={t("genres")} data={data.genres} />
         </tbody>
       </table>
 
@@ -77,3 +83,7 @@ const AuthorComponent = ({ data }) => {
 }
 
 export default AuthorComponent;
+
+AuthorComponent.propTypes = {
+  data: PropTypes.object.isRequired
+}

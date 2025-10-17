@@ -1,7 +1,10 @@
 import { useId } from "react";
-import PaginatedItems from "./pagination/PaginatedItems.jsx";
+
 import { GenreBanner } from "./utils/Items&Rows.jsx";
 import { FilterLanguage, FilterStatus } from "./utils/Inputs.jsx";
+import PaginatedItems from "./pagination/PaginatedItems.jsx";
+
+import PropTypes from "prop-types";
 
 export const GenreComponent = ({ genre, data, handleStatus, handleLanguage }) => {
   const filtersId = useId();
@@ -15,7 +18,7 @@ export const GenreComponent = ({ genre, data, handleStatus, handleLanguage }) =>
         <FilterStatus filtersId={filtersId} handler={handleStatus} />
         <FilterLanguage filtersId={filtersId} handler={handleLanguage} />
       </div>
-      <PaginatedItems items={data}/>
+      <PaginatedItems items={data} source="genres"/>
     </div>
     
   </section>
@@ -28,4 +31,15 @@ export const GenresList = ({ genres }) => {
     ))
     }
   </ul>
-}
+};
+
+GenreComponent.propTypes = {
+  genre: PropTypes.object.isRequired,
+  data: PropTypes.array,
+  handleStatus: PropTypes.func,
+  handleLanguage: PropTypes.func
+};
+
+GenresList.propTypes = {
+  genres: PropTypes.array
+};
