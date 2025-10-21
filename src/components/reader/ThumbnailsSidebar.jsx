@@ -97,4 +97,4 @@ ThumbnailsSidebar.propTypes = {
   onPageSelect: PropTypes.func.isRequired,
   isOpen: PropTypes.bool.isRequired,
   toggleOpen: PropTypes.func.isRequired
-}
+};

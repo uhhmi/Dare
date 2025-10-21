@@ -16,7 +16,7 @@ function Reader () {
     loading 
       ? <Loading />
       : data 
-        ? <BookReader pdfUrl={data.book.book} />
+        ? <BookReader pdfUrl={data.book.book} slugID={data.book.slug}/>
         : <Book404 />
    }
   </>

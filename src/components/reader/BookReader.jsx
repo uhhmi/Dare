@@ -13,10 +13,9 @@ GlobalWorkerOptions.workerSrc = new URL(
   import.meta.url
 ).toString();
 
-function BookReader({ pdfUrl }) {
+function BookReader({ pdfUrl, slugID }) {
   // Responsive state
-  const [isMobile, setIsMobile] = useState(window.innerWidth < 1024);
-  const [baseScale, setBaseScale] = useState(1);
+  const [ isMobile, setIsMobile ] = useState(window.innerWidth < 1024);
   
   // Book state
   const [ pdf, setPdf ] = useState(null);
@@ -31,10 +30,21 @@ function BookReader({ pdfUrl }) {
   const [ isSidebarOpen, setSidebarOpen ] = useState(false);
   const [ doublePageMode, setDoublePageMode ] = useState(!isMobile);
   const [ arrowActive, setArrowActive ] = useState(true);
+
+  const [ hasLoaded, setHasLoaded ] = useState(false);
   
   // Refs
   const mainContainerRef = useRef(null);
+  const isRenderingRef = useRef(false);
 
+  // Drag refs
+  const isDraggingRef = useRef(false);
+  const startXRef = useRef(0);
+  const startYRef = useRef(0);
+  const scrollLeftRef = useRef(0);
+  const scrollTopRef = useRef(0);
+
+  // isMobile flag
   useEffect(() => {
     const handleResize = () => {
       const mobile = window.innerWidth < 1024;
@@ -43,8 +53,6 @@ function BookReader({ pdfUrl }) {
       if (mobile && doublePageMode) {
         setDoublePageMode(false);
       }
-      
-      setScale(mobile ? 0.8 : 1);
     };
 
     window.addEventListener("resize", handleResize);
@@ -53,6 +61,31 @@ function BookReader({ pdfUrl }) {
     return () => window.removeEventListener("resize", handleResize);
   }, [doublePageMode]);
 
+  // Restore Memory
+  useEffect(() => {
+    const saved = localStorage.getItem(`book-progress:${slugID}`);
+    if (saved) {
+      try {
+        const { currentPage, doublePageMode, scale } = JSON.parse(saved);
+        if (currentPage) setCurrentPage(currentPage);
+        if (typeof doublePageMode === "boolean") setDoublePageMode(doublePageMode);
+        if (scale) setScale(scale);
+      } catch {
+        console.warn("Invalid progress data")
+      }
+    }
+    setHasLoaded(true);
+  }, [slugID])
+
+  // Page Memory
+  useEffect(() => {
+    if (!hasLoaded) return;
+    localStorage.setItem(`book-progress:${slugID}`, JSON.stringify({
+      currentPage,
+      doublePageMode,
+      scale
+    }));
+  }, [slugID, currentPage, doublePageMode, scale, hasLoaded]);
 
   // Load PDF document
   useEffect(() => {
@@ -68,7 +101,7 @@ function BookReader({ pdfUrl }) {
         }
       } catch (err) {
         console.error("Error rendering PDF: ", err);
-      }
+      };
     };
     
     renderPdf();
@@ -89,104 +122,89 @@ function BookReader({ pdfUrl }) {
         setAllPages(pages);
       } catch (error) {
         console.error("Error loading pages:", error);
-      }
+      };
     };
     
     loadAllPages();
   }, [pdf, totalPages]);
 
   useEffect(() => {
-    const calculateBaseScale = async () => {
-      if (!pdf || currentPage < 1 || currentPage > totalPages) return;
-
-      const container = mainContainerRef.current;
-      if (!container) return;
-
-      const containerWidth = container.clientWidth;
-      const containerHeight = container.clientHeight;
-      const page = allPages[currentPage - 1] || await pdf.getPage(currentPage);
-      const viewport = page.getViewport({ scale: 1 });
-
-      // Calculate scale to fit both width and height
-      const widthScale = (containerWidth * 0.95) / viewport.width; // 95% to add some margin
-      const heightScale = (containerHeight * 0.95) / viewport.height;
-      const newBaseScale = Math.min(widthScale, heightScale);
-
-      setBaseScale(newBaseScale);
-      setScale(1); // Reset user zoom to base scale
-    };
-
-    calculateBaseScale();
-    window.addEventListener('resize', calculateBaseScale);
-    return () => window.removeEventListener('resize', calculateBaseScale);
-
-  }, [pdf, currentPage, totalPages, allPages]);
-
-  useEffect(() => {
-    if (!pdf || currentPage < 1 || currentPage > totalPages) return;
+    if (
+      !pdf ||
+      !totalPages ||
+      allPages.length !== totalPages ||
+      currentPage < 1 ||
+      currentPage > totalPages ||
+      isRenderingRef.current
+    ) {
+      return;
+    }
 
     let isMounted = true;
+    isRenderingRef.current = true;
     setIsRendering(true);
 
     const renderPages = async () => {
       try {
         const container = mainContainerRef.current;
         if (!container) return;
-        
+
         container.innerHTML = "";
         const wrapper = document.createElement("div");
-        wrapper.className = `flex items-center justify-center ${doublePageMode ? "gap-4" : ""}`;
-        wrapper.style.minHeight = "100%";
+        wrapper.className = `relative flex justify-center items-start min-w-fit min-h-fit ${doublePageMode ? "gap-2" : ""}`;
         container.appendChild(wrapper);
 
-        const outputScale = window.devicePixelRatio || 1;
-        const effectiveScale = baseScale * scale * outputScale;
+        const renderScale = 2;
 
-        // Render first page
         const page1 = allPages[currentPage - 1] || await pdf.getPage(currentPage);
-        const viewport1 = page1.getViewport({ scale: effectiveScale });
+        const viewport1 = page1.getViewport({ scale: renderScale });
 
-        const canvas1 = document.createElement('canvas');
-        const context1 = canvas1.getContext('2d');
-        canvas1.className = "max-w-full max-h-full object-contain";
+        const containerWidth = container.clientWidth;
+        const containerHeight = container.clientHeight;
+
+        const canvas1 = document.createElement("canvas");
+        const context1 = canvas1.getContext("2d");
 
         canvas1.width = Math.floor(viewport1.width);
         canvas1.height = Math.floor(viewport1.height);
-        canvas1.style.width = `${viewport1.width / outputScale}px`;
-        canvas1.style.height = `${viewport1.height / outputScale}px`;
+
+        canvas1.style.width = isMobile ? `${containerWidth * scale}px` : `${(containerWidth / 1.5) * scale}`;
+        canvas1.style.height = `${containerHeight * scale}px`;
 
         wrapper.appendChild(canvas1);
+
         await page1.render({
           canvasContext: context1,
-          viewport: viewport1
+          viewport: viewport1,
         }).promise;
 
-        // Render second page if in double page mode
+        // 🔹 Render second page if in double-page mode
         if (doublePageMode && currentPage + 1 <= totalPages) {
           const page2 = allPages[currentPage] || await pdf.getPage(currentPage + 1);
-          const viewport2 = page2.getViewport({ scale: effectiveScale });
+          const viewport2 = page2.getViewport({ scale: renderScale });
 
-          const canvas2 = document.createElement('canvas');
-          const context2 = canvas2.getContext('2d');
-          canvas2.className = "max-w-full max-h-full object-contain";
-          
+          const canvas2 = document.createElement("canvas");
+          const context2 = canvas2.getContext("2d");
+
           canvas2.width = Math.floor(viewport2.width);
           canvas2.height = Math.floor(viewport2.height);
-          canvas2.style.width = `${viewport2.width / outputScale}px`;
-          canvas2.style.height = `${viewport2.height / outputScale}px`; 
+
+          canvas2.style.width = isMobile ? `${containerWidth * scale}px` : `${(containerWidth / 1.5) * scale}`;
+          canvas2.style.height = `${containerHeight * scale}px`;
 
           wrapper.appendChild(canvas2);
+
           await page2.render({
             canvasContext: context2,
-            viewport: viewport2
+            viewport: viewport2,
           }).promise;
         }
-
       } catch (error) {
-        console.error('Error rendering pages:', error);
+        console.error("Error rendering pages:", error);
       } finally {
         if (isMounted) {
           setIsRendering(false);
+          isRenderingRef.current = false;
         }
       }
     };
@@ -196,7 +214,7 @@ function BookReader({ pdfUrl }) {
     return () => {
       isMounted = false;
     };
-  }, [pdf, currentPage, scale, totalPages, doublePageMode, allPages, baseScale]);
+  }, [pdf, currentPage, scale, totalPages, doublePageMode, allPages, isMobile]);
 
   const goToPreviousPage = useCallback(() => {
     setCurrentPage(prev => Math.max(1, prev - (doublePageMode ? 2 : 1)));
@@ -243,8 +261,42 @@ function BookReader({ pdfUrl }) {
     setScale(1);
   }, [doublePageMode]);
 
-  const zoomIn = useCallback(() => setScale(prev => Math.min(prev + 0.15, 3)), []);
-  const zoomOut = useCallback(() => setScale(prev => Math.max(prev - 0.15, 0.5)), []);
+  const zoomIn = useCallback(() => setScale(prev => Math.min(prev + 0.10, 1.5)), []);
+  const zoomOut = useCallback(() => setScale(prev => Math.max(prev - 0.10, 0.8)), []);
+
+  // Drag Handlers
+
+  const handlePointerDown = (e) => {
+    const container = mainContainerRef.current;
+    if (!container) return;
+
+    isDraggingRef.current = true;
+    container.style.cursor = "grabbing";
+    startXRef.current = e.clientX;
+    startYRef.current = e.clientY;
+    scrollLeftRef.current = container.scrollLeft;
+    scrollTopRef.current = container.scrollTop;
+  };
+
+  const handlePointerMove = (e) => {
+    const container = mainContainerRef.current;
+    if (!container || !isDraggingRef.current) return;
+
+    const dx = e.clientX - startXRef.current;
+    const dy = e.clientY - startYRef.current;
+
+    // Move the scroll proportionally — simple and direct
+    container.scrollLeft = scrollLeftRef.current - dx;
+    container.scrollTop = scrollTopRef.current - dy;
+  };
+
+  const handlePointerUp = () => {
+    const container = mainContainerRef.current;
+    if (!container) return;
+
+    isDraggingRef.current = false;
+    container.style.cursor = "grab";
+  };
 
   return <>
 
@@ -259,7 +311,7 @@ function BookReader({ pdfUrl }) {
     />
 
     {/* Mobile controls */}
-
+  
     {isMobile && (
       <div className="fixed top-0 z-10 flex justify-between items-center p-2 w-full bg-blando-300 dark:bg-bland shadow-md">
         <Button
@@ -287,22 +339,35 @@ function BookReader({ pdfUrl }) {
         type="left"
         onClick={goToPreviousPage}
         disabled={currentPage <= 1}
-        className="fixed top-1/2 left-2 -translate-y-1/2 lg:h-1/3"
+        className="fixed z-10 top-1/2 left-2 -translate-y-1/2 lg:h-1/3"
       />
     )}
 
     {/* Displayed canvas */}
 
-    <main 
-      ref={mainContainerRef}
-      className={`w-screen ${isMobile ? 'h-[calc(100vh)]' : 'h-screen'} overflow-auto bg-bland flex items-center justify-center`}
+    <div 
+      className={`absolute top-2/4 left-2/4 flex justify-center items-center bg-bland overflow-hidden -translate-2/4
+        ${ !isMobile ? "w-[calc(100dvw-200px)] h-[calc(100dvh-100px)]" : "w-screen h-[calc(100dvh-150px)]"}
+      `}
       style={{
         overscrollBehavior: 'contain',
         touchAction: 'manipulation',
       }}
     >
-      {!pdf && <Loading />}
-    </main>
+      <main 
+        ref={mainContainerRef} 
+        className="overflow-auto scrollbar-hidden w-full h-full"
+        style={{
+          touchAction: 'none',
+          overscrollBehavior: 'none',
+          cursor: 'grab',
+        }}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerUp}
+        onPointerLeave={handlePointerUp}
+      />
+    </div>
 
     {isRendering && <Loading />}
 
@@ -408,7 +473,7 @@ function BookReader({ pdfUrl }) {
         type="right"
         onClick={goToNextPage}
         disabled={currentPage + (doublePageMode ? 1 : 0) >= totalPages}
-        className="fixed top-1/2 -translate-y-1/2 right-2 lg:h-1/3"
+        className="fixed z-10 top-1/2 -translate-y-1/2 right-2 lg:h-1/3"
       />
     )} 
   </>
@@ -417,5 +482,6 @@ function BookReader({ pdfUrl }) {
 export default BookReader;
 
 BookReader.propTypes = {
-  pdfUrl: PropTypes.string.isRequired
+  pdfUrl: PropTypes.string.isRequired,
+  slugID: PropTypes.string.isRequired
 };
