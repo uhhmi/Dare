@@ -141,8 +141,9 @@ function BookReader({ pdfUrl, slugID }) {
     }
 
     let isMounted = true;
+    let renderTimer;
     isRenderingRef.current = true;
-    setIsRendering(true);
+    renderTimer = setTimeout(() => setIsRendering(true), 250);
 
     const renderPages = async () => {
       try {
@@ -203,8 +204,9 @@ function BookReader({ pdfUrl, slugID }) {
         console.error("Error rendering pages:", error);
       } finally {
         if (isMounted) {
-          setIsRendering(false);
+          clearTimeout(renderTimer);
           isRenderingRef.current = false;
+          setIsRendering(false);
         }
       }
     };
@@ -213,6 +215,7 @@ function BookReader({ pdfUrl, slugID }) {
 
     return () => {
       isMounted = false;
+      clearTimeout(renderTimer);
     };
   }, [pdf, currentPage, scale, totalPages, doublePageMode, allPages, isMobile]);
 

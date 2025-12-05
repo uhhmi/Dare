@@ -18,8 +18,7 @@ export const getGenres = ({ limit = 0 } = {}) => {
       }));
     })
     .catch(err => {
-      console.error("Error fetching data", err);
-      return Promise.reject(err)
+      return Promise.reject(err);
     });
 };
 
@@ -40,7 +39,6 @@ export const getGenre = ({ genre }) => {
       }
     })
     .catch(err => {
-      console.error("Error fetching data", err);
-      return Promise.reject(err)
+      return Promise.reject(err);
     });
 };

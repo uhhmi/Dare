@@ -25,7 +25,7 @@ const BookComponent = ({ data, isAuthenticated }) => {
       }).then(() => {
         setIsCollected(true);
       }).catch(err => {
-        console.err(err);
+        console.error(err);
         setIsCollected(currentStatus);
       });
     } else {

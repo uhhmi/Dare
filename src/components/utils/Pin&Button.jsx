@@ -37,7 +37,7 @@ export const Pin = ({ type }) => {
   </Suspense>
 };
 
-export const DropdownPinSelector = ({ selectedPin, onSelect, backgroundGradient }) => {
+export const DropdownPinSelector = ({ selectedPin, select, backgroundGradient }) => {
   const [isOpen, setIsOpen] = useState(false);
 
   return <div className="relative">
@@ -61,7 +61,7 @@ export const DropdownPinSelector = ({ selectedPin, onSelect, backgroundGradient 
           <button
             type="button"
             onClick={() => {
-              onSelect(pinType);
+              select(pinType);
               setIsOpen(false);
             }}
             className={`rounded-full hover:cursor-pointer py-1 px-2

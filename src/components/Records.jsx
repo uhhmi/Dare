@@ -20,9 +20,9 @@ const PIN_TYPE_BACKGROUND = {
   male: "gradient--blush",
 };
 
-export const ModalRecord = ({ record, handle }) => {
+export const ModalRecord = ({ record, onUpdate }) => {
   
-  return <li onClick={() => handle(record.id)} className="group relative overflow-hidden flex flex-col w-56 h-48 font-Montserrat hover:cursor-pointer">
+  return <li onClick={() => onUpdate(record.id)} className="group relative overflow-hidden flex flex-col w-56 h-48 font-Montserrat hover:cursor-pointer">
     <span 
       className={`absolute bottom-18 right-5 z-20 p-1 w-15 h-12 rounded-t-xl
         translate-x-3 translate-y-2 group-hover:translate-y-0 ${PIN_TYPE_BACKGROUND[record.pin]}
@@ -74,7 +74,7 @@ export const ModalRecording = ({ initialRecord, cancelRecording, saveRecord, del
     editableRef: paragraphEditableRef,
     handleInput: handleParagraphInput,
     handlePaste: handleParagraphPaste
-  } = useContentEditable({ initialValue: initialRecord?.paragraph, maxLength: 4500});
+  } = useContentEditable({ initialValue: initialRecord?.paragraph, maxLength: 3000});
 
   const handleKeyDown = (e) => {
     // Handle Enter key
@@ -118,7 +118,6 @@ export const ModalRecording = ({ initialRecord, cancelRecording, saveRecord, del
   };
 
   const handleStageCancel = () => {
-    console.log("initial", initialRecord, paragraph, title ,subtitle)
     if (initialRecord?.id) {
       const isUnchanged = initialRecord.paragraph === paragraph && 
                         initialRecord.title === title && 
@@ -154,7 +153,7 @@ export const ModalRecording = ({ initialRecord, cancelRecording, saveRecord, del
       }}
       className="relative"
     >
-      <DropdownPinSelector pin={pin} onSelect={setPin} backgroundGradient={PIN_TYPE_BACKGROUND[pin]}/>
+      <DropdownPinSelector selectedPin={pin} select={setPin} backgroundGradient={PIN_TYPE_BACKGROUND[pin]}/>
       <div className="flex flex-col gap-1 my-1 md:m-2">
         <h4
           ref={titleEditableRef}
@@ -191,7 +190,7 @@ export const ModalRecording = ({ initialRecord, cancelRecording, saveRecord, del
       </div>
 
       <div className="p-2 font-Manjari font-semibold text-sm text-end text-bland-shadow/60">
-        {t("characters")}: {paragraphCharCount}/4500
+        {t("characters")}: {paragraphCharCount}/3000
       </div>
 
       { confirmStage === "cancel" &&

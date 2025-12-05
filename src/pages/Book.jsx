@@ -1,7 +1,7 @@
 import { useParams } from "react-router-dom";
 
 import BookComponent from "../components/Book.jsx";
-import Book404 from "../components/utils/404/404Book.jsx";
+import Book404 from "../components/utils/404/Book404.jsx";
 import Loading from "../components/utils/Loading.jsx";
 
 import useAuth from "../hooks/useAuth.js";

@@ -9,25 +9,36 @@ import useItems from "../../hooks/useItems.js";
 import PropTypes from "prop-types";
 
 function List ({ items }) {
+  const isEmpty = !items || Object.values(items).every(arr => arr.length === 0);
+  
   return <ul 
     className="overflow-auto min-w-[90vw] md:min-w-lg max-h-[450px] m-2 p-2 
       font-Funnel bg-blando-300 rounded-lg asd-bordering">
 
-      { items === null || items.length === 0 ? (
-        <li className="m-2 text-neutral-500">No results found</li>
-        ) : (
-          items.map(item => (
-            <li key={item.id}>
-              <Link to={`/book/${item.slug}`} className="flex gap-2 m-2 p-2 rounded-md hover:bg-bland-shadow/10">
-                <img src={item.cover} alt={`cover image for ${item.title}`} className="h-12 w-10"/>
-                <div className="flex flex-col items-start">
-                  <h4>{item.title}</h4>
-                  <em className="text-neutral-500">{item.author.author}</em>
-                </div>
-              </Link>
-            </li>
-          ))
-        )                 
+      { isEmpty 
+      
+          ? <li className="m-2 text-neutral-500">No results found</li>
+          
+          : Object.entries(items)?.map(([key, value = []]) => (
+              <li key={key}>
+                <h3 className="p-4 m-2 font-Ballet text-start text-5xl indent-5 underline decoration-1">{key}</h3>
+                <ul>
+                  { value?.map(i => (
+                      <li key={i.id}>
+                        <Link to={`/${key.slice(0, -1)}/${i.slug}`} className="flex gap-2 m-2 p-2 rounded-md hover:bg-bland-shadow/10">
+                          <img src={i.picture || i.cover} alt={`Image for ${i.title || i.name || "Image"}`} className="h-16 w-14"/>
+                          <div className="flex flex-col items-start">
+                            <h4>{i.title || i.name}</h4>
+                            { key === "authors" && <em>{`${i.birth_date} - ${i.death_date}`}</em>}
+                            { key === "books" && <em className="text-neutral-500">{i.author.author}</em>}
+                          </div>
+                        </Link>
+                      </li>
+                    ))
+                  }
+                </ul>
+              </li>
+          ))                
       }
   </ul>
 };
@@ -46,7 +57,6 @@ export const SimpleSearch = ({ withSubmit = false, onChange, onSubmit, disabled 
       focus:bg-blando-100 font-Montserrat text-bland-shadow indent-2 tracking-tighter
       rounded-md base_border"
       onChange={onChange}
-      
     />
  
   { withSubmit === true &&
@@ -91,12 +101,12 @@ export const SearchBar = ({ className, isOpen = true} = {}) => {
   const handleChange = (e) => {
     const data = e.target.value;
     updateSearch(data)
-    searchDebouncedItems({search:data})
+    searchDebouncedItems({ search: data, simple: false })
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    searchItems({search: search});
+    searchItems({ search: search, simple: false });
   };
 
   return<form 

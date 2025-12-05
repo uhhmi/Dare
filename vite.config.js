@@ -5,6 +5,11 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   plugins: [react(), mkcert(), tailwindcss()],
+  test: {
+    environment: "happy-dom",
+    globals: true,
+    setupFiles: ['./test/setup.js'],
+  },
   server: {
     https: true,
     proxy: {
@@ -15,5 +20,4 @@ export default defineConfig({
       },
     },
   },
-
-})
+});

@@ -4,10 +4,11 @@ import { Trans } from "react-i18next/TransWithoutContext";
 import { useTranslation } from "react-i18next";
 
 import { AddIcon, ArrowIcon, CollectIcon, RecordIcon } from "../components/utils/icons/UIcons.jsx";
-import { SimpleItem, GenreItem } from "../components/utils/Items&Rows.jsx"
+import { SimpleBook, GenreItem } from "../components/utils/Items&Rows.jsx"
 import { SearchBar } from "../components/utils/Search.jsx";
 import { HomeBooks, NotFound } from "../components/utils/icons/UxIcons.jsx";
 import MessageContainer from "../components/utils/Message.jsx";
+import Loading from "../components/utils/Loading.jsx";
 
 import { getGenres } from "../services/getGenre.js";
 import getBooksByGenre from "../services/getList.js";
@@ -17,21 +18,23 @@ import useVisible from "../hooks/ui/useVisible.js";
 
 import PropTypes from "prop-types";
 
-const BooksByGenre = ({ books, genre }) => {
+const BooksByGenre = ({ books, genre, loading }) => {
   return <article className={`overflow-y-auto sm:overflow-y-auto scroll-smooth py-2
-    max-w-full sm:max-w-[80%] md:max-w-[512px] xl:max-w-[600px] sm:max-h-[900px]  
+    min-w-sm min-h-96 max-w-full sm:max-w-[80%] md:max-w-[512px] xl:max-w-[600px] sm:max-h-[900px]
     rounded background--${genre === "Science Fiction" ? "scifi" : genre.toLowerCase()}`}
   >
     <h3 className="mx-auto my-2 px-4 py-2 size-fit bg-blando-100 font-Ballet text-center text-bland-shadow text-3xl rounded">{genre}</h3>
-    <ul className="overflow-x-auto scroll-smooth flex sm:flex-wrap sm:justify-evenly
-      gap-1.5 xl:gap-4 p-2 bg-transparent backdrop-blur-xs rounded shadow-md">
-      { books.map(book => (
-          <Link key={book.id} to={`/book/${book.slug}`}>
-            <SimpleItem item={book} />
-          </Link>
-        ))
+    <ul className={`relative overflow-x-auto scroll-smooth flex sm:flex-wrap sm:justify-evenly items-center
+      gap-2 m-2 p-2 min-h-80 bg-transparent ${ !Loading && books?.length > 0 ? "backdrop-blur-xs rounded shadow-md" : ""}`}>
+      { loading
+          ? <Loading />
+          : books.map(book => (
+              <Link key={book.id} to={`/book/${book.slug}`}>
+                <SimpleBook book={book} />
+              </Link>
+          ))
       }
-    </ul>  
+    </ul>
   </article>
 };
 
@@ -45,6 +48,7 @@ function Home () {
     uncategorized: []
   });
   const [ genres, setGenres ] = useState([]);
+  const [ isLoading, setIsLoading ] = useState(false);
 
   const visible = useVisible();
   const { messages } = useMessages();
@@ -70,35 +74,42 @@ function Home () {
   }, [])
 
   useEffect(() => {
-    const fetchItemsList = async () => {
+    let isMounted = true;
+
+    const axiosItems = async () => {
       try {
-        const data = await getBooksByGenre();
-        setBooks(data || {
-          sciFi: [],
-          fable: [],
-          uncategorized: []
+        setIsLoading(true);
+        const books = await getBooksByGenre();
+        const genres = await getGenres({ limit: 15 });
+
+        if (!isMounted) return;
+
+        setBooks(books || { sciFi: [], fable: [], uncategorized: [] });
+        setGenres(genres || []);
+      } catch (err) {
+        let error;
+        const status = err.response?.status;
+        if (err.message === "Network Error" && err.code === "ERR_NETWORK")
+          error = t("ERR_NETWORK");
+        else {
+          switch (status) {
+            case 401: error = t("ERR_401"); break;
+            case 403: error = t("ERR_403"); break;
+            case 404: error = t("ERR_404"); break;
+            default: error = t("ERR_DEFAULT");
           }
-        );
-      } catch (err) {
-        console.log(err)
+        }
+        console.error(error);
+      } finally {
+        if (isMounted) setIsLoading(false);
       }
     };
 
-    fetchItemsList();
-  }, [])
+    axiosItems();
 
-  useEffect(() => {
-    const fetchItemsList = async () => {
-      try {
-        const data = await getGenres({ limit: 15 });
-        setGenres(data || []);
-      } catch (err) {
-        console.log(err)
-      }
-    };
-
-    fetchItemsList();
-  }, [])
+    return () => { isMounted = false; };
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const darkMode = localStorage.getItem("darkMode") === "true";
 
@@ -124,7 +135,7 @@ function Home () {
               this page was created by uhmi , <a href="#footer" className="text-blue-400 hover:text-blue-600 visited:text-purple-500">see more.</a>
             </Trans>
           </p>
-          <SearchBar className="top-14 -right-10 md:left-0"/>
+          <SearchBar className="top-14 -right-0 md:left-0"/>
         </div>
         <div className="m-auto md:m-0">
           <HomeBooks/>
@@ -150,9 +161,9 @@ function Home () {
     </article>
 
     <section className="flex flex-wrap flex-col lg:flex-row items-center md:justify-center gap-10 lg:gap-1 xl:gap-4 my-10 py-4 wrap">
-      <BooksByGenre books={books.sciFi} genre="Science Fiction"/>
-      <BooksByGenre books={books.fable} genre="Fable"/>
-      <BooksByGenre books={books.uncategorized} genre="Uncategorized"/>
+      <BooksByGenre books={books.sciFi} genre="Science Fiction" loading={isLoading}/>
+      <BooksByGenre books={books.fable} genre="Fable" loading={isLoading}/>
+      <BooksByGenre books={books.uncategorized} genre="Uncategorized" loading={isLoading}/>
     </section>
 
     <article className="my-10 md:p-4 max-w-full lg:max-w-[940px] xl:max-w-[1140px] 2xl:max-w-[1510px] bg-bland rounded shadow-md wrap">
@@ -179,19 +190,25 @@ function Home () {
       }
       <ul
         ref={genreListRef}
-        className={`flex flex-nowrap overflow-x-auto gap-2 p-2 ${ !isDevice && "scrollbar-hidden"}`}
+        className={`relative flex flex-nowrap overflow-x-auto gap-2 p-2 min-h-40 ${ !isDevice && "scrollbar-hidden"}`}
       >
-        { genres.map((genre) => (
-            <GenreItem key={genre.id} picture={genre.picture} name={genre.name} slug={genre.slug} />
-          ))
+        { isLoading
+            ? <Loading />
+            : genres.map((genre) => (
+                <GenreItem key={genre.id} picture={genre.picture} name={genre.name} slug={genre.slug} />
+            ))
         }
-        <Link 
-          to="/genres" 
-          className="self-center flex place-items-center px-16 h-36 bg-bland-shadow/10 hover:bg-bland-shadow/20
-            rounded shadow-md hover:shadow-lg transition-all duration-300 ease-in-out"
-        >
-          <AddIcon />
-        </Link>
+
+        { !isLoading && genres?.length > 0 
+            && <Link 
+                to="/genres" 
+                className="self-center flex place-items-center px-16 h-36 bg-bland-shadow/10 hover:bg-bland-shadow/20
+                  rounded shadow-md hover:shadow-lg transition-all duration-300 ease-in-out"
+              >
+                <AddIcon />
+              </Link>
+        }
+          
       </ul>
     </article>
 
@@ -245,4 +262,5 @@ export default Home;
 BooksByGenre.propTypes = {
   books: PropTypes.array.isRequired,
   title: PropTypes.string.isRequired,
+  loading: PropTypes.bool
 };

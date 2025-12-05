@@ -30,8 +30,7 @@ async function getBooksByGenre () {
     }
   } catch (err) {
       if (err.code === "ERR_NETWORK") window.location.reload;
-      console.error('Error fetching genre lists:');
-      throw err;
+      throw new Error("Home Error", err);
   };
 };
 

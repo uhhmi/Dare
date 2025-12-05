@@ -23,7 +23,7 @@ const getRecords = () => {
       }));
     })
     .catch(err => {
-      console.log(err, "Something happens, at bottom level.")
+      throw new Error("Record Error", err);
     });
 };
 

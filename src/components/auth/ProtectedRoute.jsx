@@ -19,4 +19,3 @@ export default ProtectedRoute;
 ProtectedRoute.propTypes = {
   children: PropTypes.node
 };
-

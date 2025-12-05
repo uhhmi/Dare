@@ -8,7 +8,7 @@ import useDevice from "../../hooks/ui/useDevice.js";
 
 import PropTypes from "prop-types";
 
-export const PaginatedModalRecords = ({ records, toggleOpen, handle }) => {
+export const PaginatedModalRecords = ({ records, onRecord, onUpdate }) => {
   const { t } = useTranslation();
   const { recordsPerPage } = useDevice();
   const totalPages = Math.ceil(records.length / recordsPerPage);
@@ -26,17 +26,17 @@ export const PaginatedModalRecords = ({ records, toggleOpen, handle }) => {
   return <>
     {/* Records Container */}
     {records && records?.length && (
-      <ul className="grid grid-auto-rows-auto md:grid-rows-3 xs:grid-cols-2 lg:grid-cols-3 place-items-center gap-4 p-2">
+      <ul className="grid grid-auto-rows-auto md:grid-rows-3 xs:grid-cols-2 lg:grid-cols-3 place-items-center gap-2 p-2">
         {currentRecords.map((record) => (
           <ModalRecord
             key={record.id}
             record={record}
-            handle={handle}
+            onUpdate={onUpdate}
           />
         ))}
         <li 
           className={`md:size-fit self-end ${ records?.length > 0 ? "size-fit" : "size-full"}`}
-          onClick={toggleOpen}
+          onClick={onRecord}
         >
           <div className="flex flex-col justify-center items-center py-10 px-20 size-full
             bg-bland-shadow/15 hover:bg-bland-shadow/20 text-center rounded hover:cursor-pointer"

@@ -1,7 +1,7 @@
 import { useParams } from "react-router-dom";
 
 import AuthorComponent from "../components/Author.jsx";
-import Book404 from "../components/utils/404/404Book.jsx";
+import Author404 from "../components/utils/404/Author404.jsx";
 import Loading from "../components/utils/Loading.jsx";
 
 import useAuthor from "../hooks/useAuthor.js";
@@ -15,7 +15,7 @@ function Author() {
         ? <Loading />
         : data 
           ? <AuthorComponent data={data} />
-          : <Book404 />
+          : <Author404 />
     }
   </>
 };

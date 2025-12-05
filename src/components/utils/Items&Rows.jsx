@@ -8,31 +8,30 @@ import axiosInstance from "../../services/axios/axios.js"
 
 import PropTypes from "prop-types";
 
-
-export const SimpleItem = memo(({ item }) => {
+export const SimpleBook = memo(({ book }) => {
   return <li className="p-2 w-40 h-64 bg-blando-300 
     font-Manjari text-center lg:text-left rounded-md 
     hover:scale-105 transition-transform duration-300 ease-in-out"
   >
     <div className="flex flex-col gap-2">
       <img 
-        src={item.cover} 
-        alt={`Book cover for ${item.title}`} 
+        src={book.cover} 
+        alt={`Book cover for ${book.title}`} 
         className="self-center size-36 object-fill"
         loading="lazy"
       />
       <div className="flex flex-col">
-        <h3 className="font-Funnel text-xs md:text-base text-bland-shadow leading-5 line-clamp-2 ">{item.title}</h3>
+        <h3 className="font-Funnel text-xs md:text-base text-bland-shadow leading-5 line-clamp-2 ">{book.title}</h3>
         <div className="m-2 font-semibold text-xs md:text-sm text-bland-shadow/70">
-          <span className="block line-clamp-2">{item.author}</span>
-          <em className="block truncate">{item.release}</em>
+          <span className="block line-clamp-2">{book.author}</span>
+          <em className="block truncate">{book.release}</em>
         </div>
       </div>
     </div>
   </li>
 });
 
-export const RecordItem = ({ item, onSelect, selected, recording }) => {
+export const RecordBook = ({ book, onSelect, selected, recording }) => {
   const handleClick = () => {
     if (!recording && onSelect) {
       onSelect();
@@ -49,23 +48,23 @@ export const RecordItem = ({ item, onSelect, selected, recording }) => {
   >
     <div className="flex flex-col gap-2 ">
       <img 
-        src={item.cover}
-        alt={`Book cover for ${item.title}`} 
+        src={book.cover}
+        alt={`Book cover for ${book.title}`} 
         className="self-center size-36 object-fill"
         loading="lazy"
       />
       <div className="flex flex-col">
-        <h3 className="font-Funnel text-xs md:text-base text-bland-shadow leading-5 line-clamp-2 ">{item.title}</h3>
+        <h3 className="font-Funnel text-xs md:text-base text-bland-shadow leading-5 line-clamp-2 ">{book.title}</h3>
         <div className="m-2 font-semibold text-xs md:text-sm text-bland-shadow/70">
-          <span className="block line-clamp-2">{item.author}</span>
-          <em className="block truncate">{item.release}</em>
+          <span className="block line-clamp-2">{book.author}</span>
+          <em className="block truncate">{book.release}</em>
         </div>
       </div>
     </div>
   </li>
 };
 
-export const CollectItem = ({ item, isCollected, onToggleCollect }) => {
+export const CollectBook = ({ book, isCollected, onToggleCollect }) => {
   const [ isLoading, setIsLoading ] = useState(false);
 
   const toggleCollect = async () => {
@@ -77,21 +76,21 @@ export const CollectItem = ({ item, isCollected, onToggleCollect }) => {
       if (!isCollected) {
         const res = await axiosInstance.post(
           "book/collect/",
-          { book_id: item.id },
+          { book_id: book.id },
           { signal: controller.signal }
         );
-        if (res.status === 201) onToggleCollect(item.id);
+        if (res.status === 201) onToggleCollect(book.id);
       } else {
         const res = await axiosInstance.delete(
-          `book/collect/${item.id}/delete/`,
+          `book/collect/${book.id}/delete/`,
           { signal: controller.signal }
         );
-        if (res.status === 204) onToggleCollect(item.id);
+        if (res.status === 204) onToggleCollect(book.id);
       }
     } catch (err) {
       if (!axios.isCancel(err)) {
         console.error("Collection toggle failed:", err);
-        onToggleCollect(item.id);
+        onToggleCollect(book.id);
       }
     } finally {
       if (!controller.signal.aborted) {
@@ -105,10 +104,10 @@ export const CollectItem = ({ item, isCollected, onToggleCollect }) => {
   return <li className="md:relative flex flex-col gap-1 p-1 w-40 max-h-[360px] 
     bg-blando-300 text-center md:text-left rounded base_border"
   >
-    <Link to={`/book/${item.slug}`} className="">
+    <Link to={`/book/${book.slug}`} className="">
       <img 
-        src={item.cover} 
-        alt={`Cover of ${item.title}`} 
+        src={book.cover} 
+        alt={`Cover of ${book.title}`} 
         className="self-center w-full h-48 object-fit"
         onError={(e) => {
           e.currentTarget.src = '/default-book-cover.png';
@@ -117,18 +116,18 @@ export const CollectItem = ({ item, isCollected, onToggleCollect }) => {
       />
 
       <h3 className="p-1 font-Funnel text-bland-shadow leading-5 line-clamp-2 hover:scale-105 transition-transform duration-300 ease-in-out">
-        {item.title}
+        {book.title}
       </h3>
     </Link>
     
     <div className="p-1 font-Manjari font-semibold text-sm text-bland-shadow/70">
       <Link 
-        to={`/author/${item.author.slug}`} 
+        to={`/author/${book.author.slug}`} 
         className="line-clamp-2 underline underline-offset-2 hover:scale-105 transition-transform duration-300 ease-in-out"
       >
-        {item.author.author}
+        {book.author.author}
       </Link>
-      <em className="block truncate">{item.release}</em>
+      <em className="block truncate">{book.release}</em>
     </div>
 
     <button
@@ -278,19 +277,19 @@ export const GenreDataRow = ({ headData, main_genre, data }) => {
 };
 
 
-SimpleItem.propTypes = {
-  item: PropTypes.object.isRequired,
+SimpleBook.propTypes = {
+  book: PropTypes.object.isRequired,
 };
 
-RecordItem.propTypes = {
-  item: PropTypes.object.isRequired, 
+RecordBook.propTypes = {
+  book: PropTypes.object.isRequired,
   onSelect: PropTypes.func.isRequired,
   selected: PropTypes.bool, 
   recording: PropTypes.bool
 };
 
-CollectItem.propTypes = {
-  item: PropTypes.object.isRequired, 
+CollectBook.propTypes = {
+  book: PropTypes.object.isRequired, 
   isCollected: PropTypes.bool.isRequired, 
   onToggleCollect: PropTypes.func.isRequired
 };

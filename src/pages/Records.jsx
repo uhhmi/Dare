@@ -6,7 +6,7 @@ import { AddIcon, ArrowIcon, RecordIcon } from "../components/utils/icons/UIcons
 import { SimpleSearch } from "../components/utils/Search.jsx";
 import { PaginatedModalRecords } from "../components/pagination/PaginatedRecords.jsx";
 import { ModalRecording } from "../components/Records.jsx";
-import { RecordItem } from "../components/utils/Items&Rows.jsx";
+import { RecordBook } from "../components/utils/Items&Rows.jsx";
 import MessageContainer from "../components/utils/Message.jsx";
 import Loading from "../components/utils/Loading.jsx";
 
@@ -113,10 +113,8 @@ function Records () {
   }, []);
 
   const handleSave = ({ id, title, subtitle, paragraph, pin }) => {
-    console.log(paragraph)
     saveRecord({ id, title, subtitle, paragraph, pin, book_id: selectedBook })
       .then(res => {
-        console.log("Save response:", res);
         if (res.status === 200 || res.status === 201) {
           getRecordsUser();
           setRecording(false);
@@ -158,6 +156,9 @@ function Records () {
     { messages && <MessageContainer messages={messages}/>}
     {/* Modal window */}
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="records-modal"
       onMouseDown={handleMouseDown}
       onMouseMove={handleMouseMove}
       onMouseUp={handleMouseUp}
@@ -205,13 +206,13 @@ function Records () {
               transition-[max-height] duration-500 ease-in-out`}
             >
               {collection && collection?.length > 0 ? (
-                collection?.map(item => (
-                  <RecordItem
-                    key={item.id} 
-                    item={item}
+                collection?.map(book => (
+                  <RecordBook
+                    key={book.id} 
+                    book={book}
                     recording={recording}
-                    selected={selectedBook === item.id}
-                    onSelect={() => setSelectedBook(prev => prev !== item.id ? item.id : null)}
+                    selected={selectedBook === book.id}
+                    onSelect={() => setSelectedBook(prev => prev !== book.id ? book.id : null)}
                   />
                 ))
               ) : (
@@ -257,7 +258,7 @@ function Records () {
               }
               {
                 !recording && !loading && modalRecords?.length > 0
-                  ? <PaginatedModalRecords records={modalRecords} toggle={() => setRecording(true)} handle={handleRecordSelect}/>
+                  ? <PaginatedModalRecords records={modalRecords} onRecord={() => setRecording(true)} onUpdate={handleRecordSelect}/>
                   : !recording && <div
                       className={`m-auto md:size-fit ${ modalRecords?.length > 0 ? "size-fit" : "size-full"}`}
                       onClick={() => setRecording(true)}
@@ -279,7 +280,7 @@ function Records () {
       </section>
     </div>
     
-    <div
+    <button
       onClick={() => setModalOpen(prevState => !prevState)}
       className="absolute top-2/4 left-2/4 -translate-y-1/2 -translate-x-2/4 p-5
       bg-bland text-center dark:text-gray-300 font-Manjari
@@ -288,7 +289,7 @@ function Records () {
     >
       <AddIcon style={{ "margin": "auto" }} />
       <p>{t("seeRecords")}</p>
-    </div>      
+    </button>      
   </>
 }
 

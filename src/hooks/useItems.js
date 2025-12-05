@@ -18,7 +18,7 @@ function useItems(params = {}) {
   const selectedGenres = useStableArray(incomingGenres);
   const author = useStableValue(incomingAuthor);
 
-  const [ items, setItems] = useState([]);
+  const [ items, setItems] = useState({ books: [], authors: [], genres: [] });
   const [ loading, setLoading] = useState(false);
   const [ source, setSource ] = useState("idle");
   const [ sortStatus, setFilterStatus ] = useState("Newest");
@@ -40,7 +40,7 @@ function useItems(params = {}) {
           queryName: "author" 
         });
 
-        setItems(authorItems || []);
+        setItems(authorItems);
       } catch (err) {
         console.error("Author books fetch failed:", err);
         setSource("idle");
@@ -57,7 +57,7 @@ function useItems(params = {}) {
     if (
       source === "author" ||
       (source === "idle" && selectedGenres.length === 0) ||
-      (source === "search" && items.length > 0) ||
+      (source === "search" && items.books?.length > 0) ||
       loading
     ) return;
 
@@ -79,7 +79,7 @@ function useItems(params = {}) {
           queryName: "genre" 
         });
 
-        setItems(genreItems || []);
+        setItems(genreItems);
       } catch (err) {
         console.error("Fetch by genre failed:", err);
       } finally {
@@ -92,15 +92,15 @@ function useItems(params = {}) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedGenres]);
 
-  const searchItems = useCallback(async ({ search }) => {
+  const searchItems = useCallback(async ({ search, simple }) => {
     if (search === previousSearch.current) return;
 
     try {
       setLoading(true);
       setSource("search");
       previousSearch.current = search;
-      const newItems = await getItems({ search });
-      setItems(newItems || []);
+      const newItems = await getItems({ search, simple });
+      setItems(newItems);
     } catch (e) {
       setSource("idle");
       throw new Error("something seems to be wrong: " + e.message);
@@ -156,7 +156,10 @@ function useItems(params = {}) {
   );
 
   const filteredItems = useMemo(() => {
-    let filtered = [...items];
+
+    const books = items.books ?? [];
+
+    let filtered = [...books];
     filtered = filterByCategory(filtered);
     filtered = filterByLanguage(filtered);
     filtered = sortByStatus(filtered);

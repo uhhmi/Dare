@@ -52,14 +52,14 @@ export const AuthInput = memo(({ type, id, onChange, errors }) => {
     </div>
 });
 
-export const FilterStatus = ({ filtersId, handle }) => {
+export const FilterStatus = ({ filtersId, onChange }) => {
   const { t } = useTranslation();
 
   return <div className="m-2 p-2 text-bland-shadow">
     <label htmlFor={`${filtersId}-order`}>{t("order")}</label>
     <select 
       id={`${filtersId}-order`}
-      onChange={handle}
+      onChange={onChange}
       className="outline-none float-right p-1.5 bg-blando-300 text-bland-shadow rounded base_border">
       <option value="Newest">{t("newest")}</option>
       <option value="Oldest">{t("oldest")}</option>
@@ -69,14 +69,14 @@ export const FilterStatus = ({ filtersId, handle }) => {
   </div>
 };
 
-export const FilterLanguage = ({ filtersId, handler }) => {
+export const FilterLanguage = ({ filtersId, onChange }) => {
   const { t } = useTranslation();
 
   return <div className="m-2 p-2 text-bland-shadow">
     <label htmlFor={`${filtersId}-language`}>{t("language")}</label>
     <select 
       id={`${filtersId}-language`}
-      onChange={handler}
+      onChange={onChange}
       className="outline-none float-right p-1.5 bg-blando-300 text-bland-shadow rounded base_border">
       <option value="all">{t("all")}</option>
       <option value="español">{t("spanish")}</option>
@@ -94,10 +94,10 @@ AuthInput.propTypes = {
 
 FilterStatus.propTypes = {
   filtersId: PropTypes.string.isRequired,
-  handle: PropTypes.func.isRequired
+  onChange: PropTypes.func.isRequired
 };
 
 FilterLanguage.propTypes = {
   filtersId: PropTypes.string.isRequired,
-  handle: PropTypes.func.isRequired
+  onChange: PropTypes.func.isRequired
 };

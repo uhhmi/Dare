@@ -8,7 +8,7 @@
   "passwordInput": "Introduzca su contraseña.",
   "confirmPasswordInput": "Confirme su contraseña.",
   "searchInput": "Busqueda . . .",
-  "loginSign": "Inicio de sesión",
+  "loginSign": "Inicia sesión",
   "loginInput": "Iniciar sesión",
   "registerSign": "Registrarse",
   "registerInput": "Registrar",
@@ -42,12 +42,13 @@
   "footerExcerpt10": "La mejor forma de contactarme es por email: ",
   "footerExcerpt11": "uhmi080808@gmail.com",
 
-  "404BookParagraph": "No se encontro el libro.",
-  "404AuthorParagraph": "No se encontro al autor.",
+  "book404": "No se encontro el libro.",
+  "author404": "No se encontro al autor.",
+  "genre404": "No se encontro al genero literario.",
 
-  "404Page": "404 - Pagina no encontrada",
-  "404PageParagraph": "Parece ser que la pagina no existe",
-  "404PageReturn": "Vuelve a la pagina de inicio.",
+  "page404": "404 - Pagina no encontrada",
+  "pageParagraph404": "Parece ser que la pagina no existe",
+  "pageReturn404": "Vuelve a la pagina de inicio.",
 
   "msgServerFailure": "Error del server. Hacemos lo posible para repararlo, visitenos más tarde.",
 
@@ -107,5 +108,11 @@
   "continue": "Si, estoy seguro.",
 
   "changes": "Tiene cambios sin guardar. Estás seguro que quieres cancelar.?",
-  "deletion": "Estás seguro de querer borrar esta nota?. Esta acción no puede ser revertida"
+  "deletion": "Estás seguro de querer borrar esta nota?. Esta acción no puede ser revertida",
+
+  "ERR_NETWORK": "Error de conexión. Verifica tu conexión a internet e inténtalo de nuevo.",
+  "ERR_401": "Acceso no autorizado. Por favor, inicia sesión para continuar.",
+  "ERR_403": "Acceso denegado. No tienes permiso para realizar esta acción.",
+  "ERR_404": "Recurso no encontrado. La página o el elemento que buscas no existe.",
+  "ERR_DEFAULT": "Ocurrió un error inesperado. Inténtalo nuevamente más tarde."
 }

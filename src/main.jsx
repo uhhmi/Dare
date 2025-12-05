@@ -3,8 +3,8 @@ import { createBrowserRouter, RouterProvider} from 'react-router-dom';
 
 import { MessageProvider } from './context/MessageContext.jsx';
 import { AuthProvider } from './context/AuthContext.jsx';
-import { ManagementProvider } from './context/ManagementContext.jsx';
 import { DarkModeProvider } from './context/DarkModeContext.jsx';
+import { ManagementProvider } from './context/ManagementContext.jsx';
 
 import AuthManagement from './pages/AuthManagement.jsx';
 import Home from './pages/Home.jsx';
@@ -16,13 +16,14 @@ import Collect from './pages/Collect.jsx';
 import Records from './pages/Records.jsx';
 import Reader from './pages/Reader.jsx';
 import Thanks from './pages/Thanks.jsx';
+import PopUpCloser from './pages/PopUpCloser.jsx';
 
-import Page404 from './components/utils/404/404Page.jsx';
+import Page404 from './components/utils/404/Page404.jsx';
 import ProtectedRoute from './components/auth/ProtectedRoute.jsx';
 import AuthRedirect from './components/auth/AuthRedirect.jsx';
 import Frame from './components/utils/Frame/Frame.jsx';
 
-import "./utils/i18n/i18n.js";
+import './utils/i18n/i18n.js';
 import './index.css';
 
 const router = createBrowserRouter([
@@ -112,6 +113,12 @@ const router = createBrowserRouter([
     path: "*",
     element: (
       <Page404/>
+    )
+  },
+  {
+    path: "/auth/closer",
+    element: (
+      <PopUpCloser />
     )
   }
 ])

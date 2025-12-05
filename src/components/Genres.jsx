@@ -6,7 +6,7 @@ import PaginatedItems from "./pagination/PaginatedItems.jsx";
 
 import PropTypes from "prop-types";
 
-export const GenreComponent = ({ genre, data, handleStatus, handleLanguage }) => {
+export const GenreComponent = ({ genre, data, onChangeStatus, onChangeLanguage }) => {
   const filtersId = useId();
 
   if (!genre || !data) return null;
@@ -15,8 +15,8 @@ export const GenreComponent = ({ genre, data, handleStatus, handleLanguage }) =>
     <h1 className="bg-blando-300 font-Tangerine text-bland-shadow text-center text-5xl rounded">{genre.name}</h1>
     <div className="flex flex-col wrap">
       <div className="self-center sm:self-end m-2 p-2 font-Manjari font-semibold text-sm md:text-base [&_div]:flex [&_div]:gap-10 ">
-        <FilterStatus filtersId={filtersId} handler={handleStatus} />
-        <FilterLanguage filtersId={filtersId} handler={handleLanguage} />
+        <FilterStatus filtersId={filtersId} onChange={onChangeStatus} />
+        <FilterLanguage filtersId={filtersId} onChange={onChangeLanguage} />
       </div>
       <PaginatedItems items={data} source="genres"/>
     </div>
@@ -36,8 +36,8 @@ export const GenresList = ({ genres }) => {
 GenreComponent.propTypes = {
   genre: PropTypes.object.isRequired,
   data: PropTypes.array,
-  handleStatus: PropTypes.func,
-  handleLanguage: PropTypes.func
+  onChangeStatus: PropTypes.func,
+  onChangeLanguage: PropTypes.func
 };
 
 GenresList.propTypes = {

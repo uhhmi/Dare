@@ -44,7 +44,6 @@ function Collect () {
   }, [hideGenres]);
 
   const handleSelectedGenres = (e) => {
-    console.log(selectedGenres) // remove
     const data = e.target.value;
     if (selectedGenres.includes(data)) {
       setSelectedCats(prevState => {
@@ -73,8 +72,8 @@ function Collect () {
           <div className="p-2 m-2 font-Monserrat rounded base_border">
             <SimpleSearch withSubmit={true} onChange={(e) => updateSearch(e.target.value)} onSubmit={handleSearch} />
             <div className="font-Manjari font-semibold text-sm md:text-base">
-              <FilterStatus filtersId={filtersId} handler={(e) => setFilterStatus(e.target.value)} />
-              <FilterLanguage filtersId={filtersId} handler={(e) => setLanguage(e.target.value)} />
+              <FilterStatus filtersId={filtersId} onChange={(e) => setFilterStatus(e.target.value)} />
+              <FilterLanguage filtersId={filtersId} onChange={(e) => setLanguage(e.target.value)} />
             </div>
           </div>
           

@@ -2,7 +2,7 @@ import { useState, useEffect, memo } from "react";
 import { useTranslation } from "react-i18next";
 
 import { ArrowIcon, BookIcon } from "../utils/icons/UIcons.jsx";
-import { CollectItem } from "../utils/Items&Rows.jsx";
+import { CollectBook } from "../utils/Items&Rows.jsx";
 
 import useDevice from "../../hooks/ui/useDevice.js";
 
@@ -57,11 +57,11 @@ const PaginatedItems = memo(({ items, source }) => {
             gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`
           }}
         >
-          { currentItems.map((item) => (
-              <CollectItem
-                key={item.id}
-                item={item}
-                isCollected={collectedIds.has(item.id)}
+          { currentItems.map((book) => (
+              <CollectBook
+                key={book.id}
+                book={book}
+                isCollected={collectedIds.has(book.id)}
                 onToggleCollect={handleCollectIds}
               /> 
             ))

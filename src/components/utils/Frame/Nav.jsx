@@ -43,7 +43,7 @@ function Nav ({ toggleAside }) {
       } 
       
 
-      <div className="wrap flex items-end justify-evenly gap-10">
+      <div className="wrap flex items-end justify-evenly sm:gap-10">
         <h1 className="m-1 p-1 font-Ballet text-4xl text-bland-shadow md:text-5xl"><Link to="/">Dare</Link></h1>
           
         <div className={`${ !isAuthenticated && "flex"}`}>

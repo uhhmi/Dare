@@ -18,7 +18,7 @@ const getCollection = () => {
       }));
     })
     .catch(err => {
-      console.log(err, "Something happens in collection")
+      return Promise.reject(err);
     });
 };
 
