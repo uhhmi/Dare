@@ -8,8 +8,6 @@ function PopUpCloser() {
     const code = params.get("code");
     const provider = params.get("state");
 
-    console.log(code);
-
     if (code) {
       window.opener.postMessage(
         { provider, code },

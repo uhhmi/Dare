@@ -48,33 +48,54 @@ function useAuth() {
     });
   }, []);
 
-  const login = useCallback(({ data, showMessage }) => {
-    axiosInstance.post("authentication/token/", {
-      grant_type: "password",
-      client_id: import.meta.env.VITE_CLIENT_ID,
-      client_secret: import.meta.env.VITE_CLIENT_SECRET,
-      username: data.login_email,
-      password: data.login_password,
-    })
-    .then(res => {
-      console.log(res)
-      if (res.status === 200 && res.statusText === "OK") {
-        setIsAuthenticated(true);
-        localStorage.setItem("isAuthenticated", JSON.stringify(true));
-        navigate("/");
-        showMessage({ type: "success", message: t("msgLSuccess")});
+  const login = useCallback(async ({ provider, data, showMessage }) => {
+    try {
+      let loginCredentials = {
+        client_id: import.meta.env.VITE_CLIENT_ID,
+      };
+
+      if (provider) {
+        loginCredentials = {
+          ...loginCredentials,
+          grant_type: "convert_token",
+          backend: provider,
+          token: data,
+        };
+      } else {
+        loginCredentials = {
+          ...loginCredentials,
+          grant_type: "password",
+          username: data.login_email,
+          password: data.login_password,
+        };
       }
-    }).catch(err => {
-      console.log(err)
-      if (err.response.status === 404 && err.response.data.description === "Invalid email, doesn't exists") 
-        showMessage({ type: "error", message: t("msgLEmailFailure")});
 
-      else if (err.response.status === 400 && err.response.data.description === "Invalid credentials given.")
-        showMessage({ type: "error", message: t("msgLEmailFailure")});
+      const endpoint = provider
+        ? "authentication/convert-token/"
+        : "authentication/token/";
 
-      else
-        showMessage({ type: "error", message: t("msgLPasswordFailure")});
-    });
+      const res = await axiosInstance.post(endpoint, loginCredentials);
+
+      if (res.status === 200) {
+        setIsAuthenticated(true);
+        localStorage.setItem("isAuthenticated", "true");
+        navigate("/");
+        showMessage({ type: "success", message: t("msgLSuccess") });
+      }
+
+    } catch (err) {
+      console.log("hello" , err);
+
+      const status = err.response?.status;
+      const desc = err.response?.data?.error_escription; 
+
+      if (status === 404 && desc === "Invalid email, doesn't exists") {
+        showMessage({ type: "error", message: t("msgLEmailFailure") });
+      } 
+      else if (status === 400 && desc === "Invalid credentials given.") {
+        showMessage({ type: "error", message: t("msgLPasswordFailure") });
+      }
+    }
   }, []);
 
   const clientLogout = useCallback(() => {

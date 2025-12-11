@@ -18,10 +18,15 @@ const Header = ({ type }) => {
   const { t } = useTranslation();
   const { management, setManagement } = useManagement();
 
+  const toggleAuthState = () => {
+    window.localStorage.setItem("authState", type === "register" ? "login" : "register");
+    setManagement(type === "register" ? "login" : "register");
+  };
+
   return <>
     <div className={`m-2 ${type === "register" ? "self-center lg:self-end" : "self-stretch"}`}>
       <button
-        onClick={() => setManagement(type === "register" ? "login" : "register")}
+        onClick={toggleAuthState}
         disabled={management !== type}
         className={`flex items-center lg:gap-2 m-auto lg:m-0 p-2 
           text-bland-shadow rounded-lg hover:cursor-pointer 

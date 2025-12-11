@@ -1,5 +1,3 @@
-import { useEffect } from "react"
-
 import AuthType from "../components/auth/AuthType.jsx"
 
 // import axiosInstance from "../services/axios.js"
@@ -8,10 +6,6 @@ import useManagement from "../hooks/useManagement.js"
 
 function AuthManagement () {
   const { management } = useManagement();
-
-  useEffect(() => {
-    window.localStorage.removeItem("authState");
-  }, []);
 
   return <main className="relative lg:overflow-hidden lg:flex h-dvh">
     <AuthType 
