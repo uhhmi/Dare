@@ -16,7 +16,6 @@ import Collect from './pages/Collect.jsx';
 import Records from './pages/Records.jsx';
 import Reader from './pages/Reader.jsx';
 import Thanks from './pages/Thanks.jsx';
-import PopUpCloser from './pages/PopUpCloser.jsx';
 
 import Page404 from './components/utils/404/Page404.jsx';
 import ProtectedRoute from './components/auth/ProtectedRoute.jsx';
@@ -113,12 +112,6 @@ const router = createBrowserRouter([
     path: "*",
     element: (
       <Page404/>
-    )
-  },
-  {
-    path: "/auth/closer",
-    element: (
-      <PopUpCloser />
     )
   }
 ])

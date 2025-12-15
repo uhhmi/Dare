@@ -87,14 +87,15 @@ function useAuth() {
       console.log("hello" , err);
 
       const status = err.response?.status;
+      const error = err.response?.data?.error;
       const desc = err.response?.data?.error_escription; 
 
-      if (status === 404 && desc === "Invalid email, doesn't exists") {
-        showMessage({ type: "error", message: t("msgLEmailFailure") });
-      } 
-      else if (status === 400 && desc === "Invalid credentials given.") {
+      if (status === 404 && desc === "Invalid email, doesn't exists")
+        showMessage({ type: "error", message: t("msgLEmailFailure") }); 
+      else if (status === 400 && desc === "Invalid credentials given.") 
         showMessage({ type: "error", message: t("msgLPasswordFailure") });
-      }
+      else if (status === 400 && error === "access_denied")
+        showMessage({ type: "error", message: t("msgLDenied")})
     }
   }, []);
 
