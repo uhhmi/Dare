@@ -76,7 +76,7 @@ function useAuth() {
 
       else if (status === 429)
         showMessage({ type: "warning", message: t("msgLThrottled")});
-
+      
       else {
         showMessage({ type: "info", message: t("msgLFailure")});
       }

@@ -7,7 +7,6 @@ import { SimpleSearch } from "../components/utils/Search.jsx";
 import { PaginatedModalRecords } from "../components/pagination/PaginatedRecords.jsx";
 import { ModalRecording } from "../components/Records.jsx";
 import { RecordBook } from "../components/utils/Items&Rows.jsx";
-import MessageContainer from "../components/utils/Message.jsx";
 import Loading from "../components/utils/Loading.jsx";
 
 import { useRecords } from "../hooks/useRecords.js";
@@ -24,7 +23,7 @@ function Records () {
   
   const modalRef = useRef(null);
 
-  const { messages, showMessage } = useMessages();
+  const { showMessage } = useMessages();
 
   const [ selectedBook, setSelectedBook ] = useState(null);
   const { modalRecords, loading, getRecordsUser, saveRecord, deleteRecord } = useRecords({ bookId: selectedBook });
@@ -153,7 +152,6 @@ function Records () {
   }, []);
 
   return <>
-    { messages && <MessageContainer messages={messages}/>}
     {/* Modal window */}
     <div
       role="dialog"

@@ -7,13 +7,11 @@ import { AddIcon, ArrowIcon, CollectIcon, RecordIcon } from "../components/utils
 import { SimpleBook, GenreItem } from "../components/utils/Items&Rows.jsx"
 import { SearchBar } from "../components/utils/Search.jsx";
 import { HomeBooks, NotFound } from "../components/utils/icons/UxIcons.jsx";
-import MessageContainer from "../components/utils/Message.jsx";
 import Loading from "../components/utils/Loading.jsx";
 
 import { getGenres } from "../services/getGenre.js";
 import getBooksByGenre from "../services/getList.js";
 
-import useMessages from "../hooks/ui/useMessages.js"
 import useVisible from "../hooks/ui/useVisible.js";
 
 import PropTypes from "prop-types";
@@ -51,7 +49,6 @@ function Home () {
   const [ isLoading, setIsLoading ] = useState(false);
 
   const visible = useVisible();
-  const { messages } = useMessages();
 
   const genreListRef = useRef(null);
 
@@ -120,7 +117,6 @@ function Home () {
   };
 
   return <>
-    { messages && <MessageContainer messages={messages}/>}
     <div className="bg-bland shadow">
       <section className="flex flex-col md:flex-row md:gap-5 p-5 justify-center dark:text-gray-300 wrap">
         <div className="h-fit md:w-96 mt-2 pt-2 font-Montserrat text-center md:text-right">
