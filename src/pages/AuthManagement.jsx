@@ -11,7 +11,7 @@ function AuthManagement () {
   const { messages } = useMessages();
 
   return <main className="relative lg:overflow-hidden lg:flex h-dvh">
-    { messages?.length > 0 && <MessageContainer messages={messages}/>}
+    { messages?.length > 0 && <MessageContainer messages={messages} />}
 
     <AuthType 
       type="register" 

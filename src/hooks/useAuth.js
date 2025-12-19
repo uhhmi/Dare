@@ -24,31 +24,7 @@ function useAuth() {
 
   }, []);
 
-  const register = useCallback(({ data, showMessage }) => {
-    axiosInstance.post("authentication/create/", {
-      email: data.register_email,
-      password: data.register_password
-    }).then(res => {
-      if (res.status === 201) {
-        showMessage({ type: "success", message: t("msgRSuccess")});
-      }
-    }).catch(err => {
-
-      if (err.response.status === 400 ) {
-        if (err.response.data.email[0] === "dare user with this email already exists.") {
-          showMessage({ type: "error", message: t("msgREmailFailure")});
-        } else {
-          showMessage({ type: "error", message: t("msgRFailure")});
-        }
-      }
-
-      if (err.response.status === 500) {
-        showMessage({ type: "error", message: t("msgRServerFailure")});
-      }
-    });
-  }, []);
-
-  const login = useCallback(async ({ provider, data, showMessage }) => {
+  const login = useCallback(async ({ provider = null, data, showMessage }) => {
     try {
       let loginCredentials = {
         client_id: import.meta.env.VITE_CLIENT_ID,
@@ -60,7 +36,7 @@ function useAuth() {
           grant_type: "convert_token",
           backend: provider,
           token: data,
-        };
+        };  
       } else {
         loginCredentials = {
           ...loginCredentials,
@@ -83,18 +59,51 @@ function useAuth() {
         showMessage({ type: "success", message: t("msgLSuccess") });
       }
 
-    } catch (err) {
+    } catch (err) { 
+
       const status = err.response?.status;
       const error = err.response?.data?.error;
-      const desc = err.response?.data?.error_escription; 
+      const desc = err.response?.data?.error_description; 
 
       if (status === 404 && desc === "Invalid email, doesn't exists")
-        showMessage({ type: "error", message: t("msgLEmailFailure") }); 
+        showMessage({ type: "error", message: t("msgLEmailFailure") });
+
       else if (status === 400 && desc === "Invalid credentials given.") 
-        showMessage({ type: "error", message: t("msgLPasswordFailure") });
+        showMessage({ type: "error", message: t("msgLPasswordFailure")});
+
       else if (status === 400 && error === "access_denied")
-        showMessage({ type: "error", message: t("msgLDenied")})
+        showMessage({ type: "error", message: t("msgLDenied")});
+
+      else if (status === 429)
+        showMessage({ type: "warning", message: t("msgLThrottled")});
+      else {
+        showMessage({ type: "info", message: t("msgLFailure")});
+      }
     }
+  }, []);
+
+  const register = useCallback(({ data, showMessage }) => {
+    axiosInstance.post("authentication/create/", {
+      email: data.register_email,
+      password: data.register_password
+    }).then(res => {
+      if (res.status === 201) {
+        login({ data: { login_email: data.register_email, login_password: data.register_password }, showMessage});
+      }
+    }).catch(err => {
+
+      if (err.response.status === 400 ) {
+        if (err.response.data.email[0] === "dare user with this email already exists.") {
+          showMessage({ type: "error", message: t("msgREmailFailure")});
+        } else {
+          showMessage({ type: "error", message: t("msgRFailure")});
+        }
+      }
+
+      if (err.response.status === 500) {
+        showMessage({ type: "error", message: t("msgRServerFailure")});
+      }
+    });
   }, []);
 
   const clientLogout = useCallback(() => {
@@ -102,7 +111,7 @@ function useAuth() {
     localStorage.removeItem("isAuthenticated");
     navigate("/", { replace: true });
   },[]);
-
+  
   const revokeAuth = useCallback(async () => {
     try {
       const res = await axiosInstance.post("authentication/revoke/", {
