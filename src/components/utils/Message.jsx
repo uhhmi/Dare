@@ -24,7 +24,7 @@ const Message = ({ message, type = 'info', isVisible }) => {
         isVisible ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'
       }`}
     >
-      <div className={`${typeClasses[type]} text-white px-6 py-3 rounded-md shadow-lg mt-4 flex items-center gap-2`}>
+      <div className={`flex items-center gap-2 m-4 p-4 font-semibold text-white rounded-md shadow-lg ${typeClasses[type]}`}>
         <span>{icon[type]}</span>
         <span>{message}</span>
       </div>
@@ -32,42 +32,15 @@ const Message = ({ message, type = 'info', isVisible }) => {
   );
 };
 
-const SuccessMessage = ({ message, isVisible, duration }) => {
-  return <Message 
-      type="success" 
-      message={message} 
-      duration={duration}
-      isVisible={isVisible}
-    />
-};
-
-const ErrorMessage = ({ message, isVisible, duration }) => {
-  return <Message 
-      type="error" 
-      message={message} 
-      duration={duration}
-      isVisible={isVisible}
-  />
-};
-
 const MessageContainer = memo(({ messages }) => {
   return <>
       {messages.map((msg) => (
-        msg.type === 'success' ? (
-          <SuccessMessage
+          <Message
             key={msg.id}
+            type={msg.type}
             message={msg.message}
             isVisible={msg.isVisible}
-            duration={3000}
           />
-        ) : (
-          <ErrorMessage
-            key={msg.id}
-            message={msg.message}
-            isVisible={msg.isVisible}
-            duration={3000} 
-          />
-        )
       ))}
     </>
 });
@@ -78,16 +51,4 @@ Message.propTypes = {
   message: PropTypes.string.isRequired,
   info: PropTypes.string.isRequired,
   isVisible: PropTypes.bool
-};
-
-SuccessMessage.propTypes = {
-  message: PropTypes.string.isRequired,
-  isVisible: PropTypes.bool,
-  duration: PropTypes.any
-};
-
-ErrorMessage.propTypes = {
-  message: PropTypes.string.isRequired,
-  isVisible: PropTypes.bool,
-  duration: PropTypes.any
 };

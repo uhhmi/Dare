@@ -17,8 +17,10 @@ function SocialLogins () {
     const ignoredErrors = ["popup_closed", "popup_failed_to_open"];
     const type = err.data?.type;
 
-    if (!ignoredErrors.includes(type))
-      showMessage({ type: "error", message: t("msgLFailure")});
+    if (!ignoredErrors.includes(type)) 
+      showMessage({ type: "error", message: t("msgLDenied")});
+    else if (type === "popup_failed_to_open") 
+      showMessage({ type: "warning", message: t("msgLPopupDenied")})
   };
 
   return (
@@ -28,7 +30,6 @@ function SocialLogins () {
           client_id={import.meta.env.VITE_GOOGLE_OAUTH2_ID}
           scope='https://www.googleapis.com/auth/userinfo.email'
           onResolve={(data) => {
-            console.log("adsasdas", data)
             login({ provider: data?.provider, data: data.data?.access_token, showMessage})}}
           onReject={(err) => googleReject({ err })}
         >

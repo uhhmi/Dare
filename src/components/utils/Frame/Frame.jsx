@@ -28,7 +28,7 @@ const toggleAside = useCallback(() => setAside(prevState => !prevState), []);
   </div>
 };
 
-export default Frame
+export default Frame;
 
 Frame.propTypes = {
   children: PropTypes.node

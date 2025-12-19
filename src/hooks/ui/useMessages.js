@@ -57,8 +57,6 @@ const useMessages = () => {
     timers.current[id] = { removeTimer };
   }, [clearMessageTimers, setMessages, timers]);
 
-  
-
   return { messages, showMessage, removeMessage };
 };
 

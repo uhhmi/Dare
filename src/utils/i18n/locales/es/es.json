@@ -60,6 +60,9 @@
   "msgRSuccess": "Registrado correctamente, ahora puedes iniciar sesión.",
   "msgRFailure": "Oops! hubo un error al registrarte, intentalo más tarde.",
   "msgREmailFailure": "Un usuario con este email ya existe, intente con una direccion diferente.",
+  "msgLDenied": "Tu solicitud de autenticación fue denegada. Inténtalo nuevamente.",
+  "msgLPopupDenied": "Tu navegador parece estar bloqueando las ventana emergente de google.",
+  "msgLThrottled": "Has excedido el limite de peticiones, Espere un minuto.",
 
   "msgRecordSuccess": "Anotado correctamente.",
   "msgRecordFailure": "No se pudo guardar la anotación, por favor intente de nuevo.",

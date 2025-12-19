@@ -55,7 +55,10 @@
   "msgLFailure": "Login didn't go as expected. Try again later.",
   "msgLEmailFailure": "A user with this email doesn't exist. Please try another email address.",
   "msgLPasswordFailure": "Incorrect password. Try another one.",
-
+  "msgLDenied": "Your authentication request was denied. Please try again.",
+  "msgLPopupDenied": "Your browser seems to be blocking google's popup window.",
+  "msgLThrottled": "You have exceeded the number of available requests, Wait a minute.",
+  
   "msgRSuccess": "Registered successfully! You can now log in.",
   "msgRFailure": "Oops! Registration didn't go through. Try again later.",
   "msgREmailFailure": "A user with this email already exists. Please try another email address.",
