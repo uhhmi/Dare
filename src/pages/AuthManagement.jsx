@@ -1,13 +1,18 @@
-import AuthType from "../components/auth/AuthType.jsx"
+import AuthType from "../components/auth/AuthType.jsx";
 
 // import axiosInstance from "../services/axios.js"
+import MessageContainer from "../components/utils/Message.jsx";
 
-import useManagement from "../hooks/useManagement.js"
+import useManagement from "../hooks/useManagement.js";
+import useMessages from "../hooks/ui/useMessages.js";
 
 function AuthManagement () {
   const { management } = useManagement();
+  const { messages } = useMessages();
 
   return <main className="relative lg:overflow-hidden lg:flex h-dvh">
+    { messages?.length > 0 && <MessageContainer messages={messages}/>}
+
     <AuthType 
       type="register" 
       inputs={[

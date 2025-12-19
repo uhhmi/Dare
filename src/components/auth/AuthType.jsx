@@ -4,7 +4,6 @@ import { useTranslation } from "react-i18next";
 
 import { ArrowIcon } from "../utils/icons/UIcons.jsx";
 import { AuthInput } from "../utils/Inputs.jsx";
-import MessageContainer from "../utils/Message.jsx";
 import SocialLogins from "../auth/SocialLogins.jsx";
 
 import useFormValid from "../../hooks/useFormValid.js";
@@ -61,9 +60,11 @@ const Header = ({ type }) => {
 
 const FormFields = ({ type, inputs }) => {
   const { t } = useTranslation();
-  const { management } = useManagement();
+
   const { updateFormData, formData, errors } = useFormValid();
   const { register, login } = useAuth();
+
+  const { management } = useManagement();
   const { showMessage } = useMessages();
 
   const handleChange = useCallback((e) => {
@@ -117,12 +118,8 @@ const FormFields = ({ type, inputs }) => {
 
 const AuthType = ({ type, inputs }) => {
   const { management } = useManagement();
-  const { messages } = useMessages();
 
   return <section className={`relative flex-col items-center gap-4 m-5 lg:w-full ${ management !== type ? "hidden lg:flex" : "flex"}`}>
-
-    { management === type && <MessageContainer messages={messages} /> }
-
     <Header type={type}/>
     <FormFields inputs={inputs} type={type} />
         

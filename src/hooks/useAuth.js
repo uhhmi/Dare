@@ -84,8 +84,6 @@ function useAuth() {
       }
 
     } catch (err) {
-      console.log("hello" , err);
-
       const status = err.response?.status;
       const error = err.response?.data?.error;
       const desc = err.response?.data?.error_escription; 
