@@ -26,8 +26,8 @@ function Collect () {
 
   const [ search , updateSearch ] = useState("");
 
-  const filtersId = useId()
-  const genresId = useId()
+  const filtersId = useId();
+  const genresId = useId();
 
   useEffect(() => {
     const handleResize = () => {

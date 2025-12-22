@@ -24,16 +24,14 @@ const BookComponent = ({ data, isAuthenticated }) => {
         book_id: itemId,
       }).then(() => {
         setIsCollected(true);
-      }).catch(err => {
-        console.error(err);
+      }).catch(() => {
         setIsCollected(currentStatus);
       });
     } else {
       axiosInstance.delete(`book/collect/${itemId}/delete/`)
         .then(() => {
           setIsCollected(false);
-        }).catch(err => {
-          console.log(err);
+        }).catch(() => {
           setIsCollected(currentStatus);
         });
     }

@@ -122,10 +122,9 @@ function Records () {
       })
       .catch(err => {
         if (err.response.data.title[0] === "This field may not be blank.")
-          showMessage({ type: "error", message: t("msgRecordTitleFailure")})
+          showMessage({ type: "warning", message: t("msgRecordTitleFailure")})
         
-        else showMessage({ type: "error", message: t("msgRecordfailure")});
-        console.error("Save failed:", err);
+        else showMessage({ type: "warning", message: t("msgRecordfailure")});
       });
   };
 
@@ -139,9 +138,8 @@ function Records () {
           setRecording(false);
           showMessage({ type: "success", message: t("msgRecordDeleteSuccess")})
         }
-      }).catch(err => {
-        showMessage({ type: "error", message: t("msgRecordDeleteFailure")});
-        console.error("Delete failed:", err);
+      }).catch(() => {
+        showMessage({ type: "warning", message: t("msgRecordDeleteFailure")});
       });
   };
         

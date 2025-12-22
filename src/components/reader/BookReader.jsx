@@ -1,10 +1,16 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import { useState, useEffect, useRef, useCallback } from "react";
 import { getDocument, GlobalWorkerOptions } from "pdfjs-dist";
+import { useTranslation } from "react-i18next";
 
 import { Button } from "../utils/Pin&Button.jsx";
 import ThumbnailsSidebar from "./ThumbnailsSidebar.jsx";
 import Loading from "../utils/Loading.jsx";
 import DarkModeToggle from "../utils/DarkModeToggle.jsx";
+
+import MessageContainer from "../utils/Message.jsx";
+
+import useMessages from "../../hooks/ui/useMessages.js";
 
 import PropTypes from "prop-types";
 
@@ -16,6 +22,11 @@ GlobalWorkerOptions.workerSrc = new URL(
 function BookReader({ pdfUrl, slugID }) {
   // Responsive state
   const [ isMobile, setIsMobile ] = useState(window.innerWidth < 1024);
+
+  // Transalation
+  const { t } = useTranslation();
+  // Messages Hooks
+  const { messages, showMessages } = useMessages(); 
   
   // Book state
   const [ pdf, setPdf ] = useState(null);
@@ -99,8 +110,8 @@ function BookReader({ pdfUrl, slugID }) {
           setPdf(pdf);
           setTotalPages(pdf.numPages);
         }
-      } catch (err) {
-        console.error("Error rendering PDF: ", err);
+      } catch { 
+        showMessages({ type: "error", message: t("msgBookNotRender")})
       };
     };
     
@@ -120,8 +131,8 @@ function BookReader({ pdfUrl, slugID }) {
           Array.from({ length: totalPages }, (_, i) => pdf.getPage(i + 1))
         );
         setAllPages(pages);
-      } catch (error) {
-        console.error("Error loading pages:", error);
+      } catch {
+        showMessages({ type: "warning", message: t("msgBookPageNotLoaded")});
       };
     };
     
@@ -200,8 +211,8 @@ function BookReader({ pdfUrl, slugID }) {
             viewport: viewport2,
           }).promise;
         }
-      } catch (error) {
-        console.error("Error rendering pages:", error);
+      } catch {
+        showMessages({ type: "warning", message: t("msgBookPageNotReder")});
       } finally {
         if (isMounted) {
           clearTimeout(renderTimer);
@@ -302,6 +313,7 @@ function BookReader({ pdfUrl, slugID }) {
   };
 
   return <>
+    { messages?.length > 0 && <MessageContainer messages={messages} />}
 
     {/* Thumbnail menu */}
 

@@ -1,8 +1,12 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import { useState, useEffect, useCallback, useMemo, useRef} from "react";
 import DOMPurify from "dompurify";
+import { useTranslation } from "react-i18next";
+
+import useMessages from "./ui/useMessages.js";
+
 import getRecords from "../services/getRecords.js";
 import axiosInstance from "../services/axios/axios.js";
-
 
 export const sanitizeConfig = {
   ALLOWED_TAGS: ['b', 'i', 'u', 'em', 'strong', 'br', 'p'],
@@ -17,6 +21,9 @@ export const sanitizeConfig = {
 };
 
 export function useRecords({ bookId = null } = {}) {
+  const { t } = useTranslation();
+  const { showMessage } = useMessages();
+  
   const [ records, setRecords ] = useState([]);
   const [ loading, setLoading ] = useState(false);
 
@@ -26,7 +33,7 @@ export function useRecords({ bookId = null } = {}) {
       .then(data => {
         if (isMounted) setRecords(data || []);
       })
-      .catch(error => console.error("Error fetching records:", error));
+      .catch(() => showMessage({ type: "warning", message: t("msgRecordsError")}));
 
     return () => isMounted = false;
   }, []);
@@ -36,8 +43,8 @@ export function useRecords({ bookId = null } = {}) {
       setLoading(true);
       const newRecords = await getRecords();
       setRecords(newRecords || []);
-    } catch (err) {
-      console.log(err)
+    } catch {
+      showMessage({ type: "warning", message: t("msgRecordsError")})
     } finally {
       setLoading(false)
     }
@@ -81,7 +88,6 @@ export const useContentEditable = ({ initialValue = "", maxLength = 50 } = {}) =
     if (!content) return;
     editableRef.current.innerHTML = initialValue
     setCharCount(initialValue.length);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
   const placeCaretAtEnd = (el) => {

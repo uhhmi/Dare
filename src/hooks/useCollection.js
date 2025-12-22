@@ -1,8 +1,17 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import { useEffect, useState, useMemo } from "react";
-import getCollection from "../services/getCollection";
+import { useTranslation } from "react-i18next";
+
+import useMessages from "./ui/useMessages.js";
+
+import getCollection from "../services/getCollection.js";
 
 const useCollection = ({ collectionSearch, bookId }) => {
+  const { t } = useTranslation();
+
   const [ collection, setCollection ] = useState([]);
+
+  const { showMessage } = useMessages();
 
   useEffect(() => {
     let isMounted = true;
@@ -10,7 +19,7 @@ const useCollection = ({ collectionSearch, bookId }) => {
       .then(data => {
         if (isMounted) setCollection(data || []);
       })
-      .catch(error => console.error("Error fetching collection:", error));
+      .catch(() => showMessage({ type: "warning", message: t("msgCollectionError")}));
 
     return () => isMounted = false;
   }, [])

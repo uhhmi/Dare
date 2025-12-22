@@ -1,9 +1,13 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
+import { useTranslation } from "react-i18next";
+
+import useMessages from "./ui/useMessages.js";
+
 import getItems from "../services/getItems.js";
 import debounce from "../utils/debounce";
 
 const useStableArray = (array) => {
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     return useMemo(() => array, [JSON.stringify(array)]);
   };
 
@@ -12,7 +16,9 @@ const useStableArray = (array) => {
   };
 
 function useItems(params = {}) {
-  
+  const { t } = useTranslation();
+  const { showMessage } = useMessages();
+
   const { selectedGenres: incomingGenres = [], author: incomingAuthor = null } = params;
 
   const selectedGenres = useStableArray(incomingGenres);
@@ -41,8 +47,8 @@ function useItems(params = {}) {
         });
 
         setItems(authorItems);
-      } catch (err) {
-        console.error("Author books fetch failed:", err);
+      } catch {
+        showMessage({ type: "warning", message: t("msgBooksError")});
         setSource("idle");
       } finally {
         setLoading(false);
@@ -80,16 +86,14 @@ function useItems(params = {}) {
         });
 
         setItems(genreItems);
-      } catch (err) {
-        console.error("Fetch by genre failed:", err);
+      } catch {
+        showMessage({ type: "warning", message: t("msgBooksError")});
       } finally {
         setLoading(false);
       }
     }
 
     fetchByGenre();
-
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedGenres]);
 
   const searchItems = useCallback(async ({ search, simple }) => {
@@ -101,9 +105,8 @@ function useItems(params = {}) {
       previousSearch.current = search;
       const newItems = await getItems({ search, simple });
       setItems(newItems);
-    } catch (e) {
+    } catch {
       setSource("idle");
-      throw new Error("something seems to be wrong: " + e.message);
     } finally {
       setLoading(false);
     }

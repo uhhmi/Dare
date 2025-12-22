@@ -1,10 +1,18 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import { useState, useEffect, useMemo } from "react";
+import { useTranslation } from "react-i18next";
+
+import useMessages from "./ui/useMessages.js";
 import { getGenre, getGenres } from "../services/getGenre.js";
 
 function useGenre({ selectedGenres = [], genre = null, many = false } = {}) {
+  const { t } = useTranslation();
+
   const [ genres, setGenres ] = useState([]);
   const [ singleGenre, setSingleGenre ] = useState(null);
   const [ genreSearch, setGenreSearch ] = useState("");
+
+  const { showMessage } = useMessages();
 
   useEffect(() => {
     if (!many) return;
@@ -14,10 +22,9 @@ function useGenre({ selectedGenres = [], genre = null, many = false } = {}) {
       .then(data => {
         if (isMounted) setGenres(data);
       })
-      .catch(error => console.error("Error fetching genres:", error));
+      .catch(() => showMessage({ type: "warning", message: t("msgGenresError")}));
 
     return () => isMounted = false;
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   useEffect(() => {
@@ -28,10 +35,9 @@ function useGenre({ selectedGenres = [], genre = null, many = false } = {}) {
       .then(data => {
         if (isMounted) setSingleGenre(data);
       })
-      .catch(error => console.error("Error fetching genre:", error));
+      .catch(() => showMessage({ type: "warning", message: t("msgGenreError")}));
 
     return () => isMounted = false;
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [genre]);
 
   const filteredGenres = useMemo(() => {

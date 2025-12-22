@@ -9,7 +9,6 @@ import SocialLogins from "../auth/SocialLogins.jsx";
 import useFormValid from "../../hooks/useFormValid.js";
 import useManagement from "../../hooks/useManagement.js";
 import useAuth from "../../hooks/useAuth.js";
-import useMessages from "../../hooks/ui/useMessages.js";
 
 import PropTypes from "prop-types";
 
@@ -65,7 +64,6 @@ const FormFields = ({ type, inputs }) => {
   const { register, login } = useAuth();
 
   const { management } = useManagement();
-  const { showMessage } = useMessages();
 
   const handleChange = useCallback((e) => {
     updateFormData(prev => ({
@@ -77,8 +75,8 @@ const FormFields = ({ type, inputs }) => {
   const handleSubmit = useCallback((e) => {
     e.preventDefault();
     const action = type === "register" ? register : login;
-    action({ data: formData, showMessage });
-  }, [type, formData, register, login, showMessage]);
+    action({ data: formData });
+  }, [type, formData, register, login]);
 
   return <form 
     onSubmit={handleSubmit} 

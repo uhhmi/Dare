@@ -9,6 +9,8 @@ import { SearchBar } from "../components/utils/Search.jsx";
 import { HomeBooks, NotFound } from "../components/utils/icons/UxIcons.jsx";
 import Loading from "../components/utils/Loading.jsx";
 
+import useMessages from "../hooks/ui/useMessages.js";
+
 import { getGenres } from "../services/getGenre.js";
 import getBooksByGenre from "../services/getList.js";
 
@@ -38,6 +40,7 @@ const BooksByGenre = ({ books, genre, loading }) => {
 
 function Home () {
   const { t } = useTranslation();
+  const { showMessage } = useMessages();
 
   const [ isDevice, setIsDevice ] = useState(window.innerWidth < 1024);
   const [ books, setBooks ] = useState({
@@ -96,7 +99,7 @@ function Home () {
             default: error = t("ERR_DEFAULT");
           }
         }
-        console.error(error);
+        showMessage({ type: "error", message: error});
       } finally {
         if (isMounted) setIsLoading(false);
       }

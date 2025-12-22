@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { LoginSocialGoogle, LoginSocialGithub } from "reactjs-social-login";
+import { LoginSocialGoogle } from "reactjs-social-login";
 
-import { GoogleIcon, GithubIcon } from "../utils/icons/UxIcons.jsx";
+import { GoogleIcon } from "../utils/icons/UxIcons.jsx";
 
 import useAuth from "../../hooks/useAuth.js";
 import useMessages from "../../hooks/ui/useMessages.js";
@@ -30,7 +30,7 @@ function SocialLogins () {
           client_id={import.meta.env.VITE_GOOGLE_OAUTH2_ID}
           scope='https://www.googleapis.com/auth/userinfo.email'
           onResolve={(data) => {
-            login({ provider: data?.provider, data: data.data?.access_token, showMessage})}}
+            login({ provider: data?.provider, data: data.data?.access_token })}}
           onReject={(err) => googleReject({ err })}
         >
           <GoogleIcon />

@@ -13,7 +13,6 @@ function Genre () {
   const { genre } = useGenre({ genre: slug });
   const { items, setFilterStatus, setLanguage, loading } = useItems({ selectedGenres: slug });
 
-  console.log(items)
   return <>
     { loading
         ? <Loading />

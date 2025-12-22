@@ -3,19 +3,25 @@
 import { useNavigate } from "react-router-dom";
 import { useContext, useEffect, useCallback } from "react";
 import { t } from "i18next";
+
 import { AuthContext } from "../context/AuthContext.jsx"
+
+import useMessages from "../hooks/ui/useMessages.js";
 import axiosInstance from "../services/axios/axios";
 
 function useAuth() {
   const navigate = useNavigate();
+  
   const { isAuthenticated, setIsAuthenticated } = useContext(AuthContext);
+
+  const { showMessage } = useMessages();
 
   useEffect(() => {
     const responseInterceptor = axiosInstance.interceptors.response.use(
       (res) => { return res; },
       (err) => {
         if (err.response?.status === 403) {
-          clientLogout();
+          revokeAuth();
         }
         return Promise.reject(err);
       }
@@ -24,7 +30,7 @@ function useAuth() {
 
   }, []);
 
-  const login = useCallback(async ({ provider = null, data, showMessage }) => {
+  const login = useCallback(async ({ provider = null, data }) => {
     try {
       let loginCredentials = {
         client_id: import.meta.env.VITE_CLIENT_ID,
@@ -83,7 +89,7 @@ function useAuth() {
     }
   }, []);
 
-  const register = useCallback(({ data, showMessage }) => {
+  const register = useCallback(({ data }) => {
     axiosInstance.post("authentication/create/", {
       email: data.register_email,
       password: data.register_password
@@ -123,6 +129,7 @@ function useAuth() {
       if (res.status === 204)
         if (isAuthenticated) {
           clientLogout();
+          showMessage({ type: "info", message: t("msgLogout")});
         }
     } catch {
       clientLogout();

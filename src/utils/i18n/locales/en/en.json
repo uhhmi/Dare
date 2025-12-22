@@ -58,6 +58,7 @@
   "msgLDenied": "Your authentication request was denied. Please try again.",
   "msgLPopupDenied": "Your browser seems to be blocking google's popup window.",
   "msgLThrottled": "You have exceeded the number of available requests, Wait a minute.",
+  "msgLogout": "You've logout successfully.", 
   
   "msgRSuccess": "Registered successfully! You can now log in.",
   "msgRFailure": "Oops! Registration didn't go through. Try again later.",
@@ -67,6 +68,18 @@
   "msgRecordFailure": "The record could not be saved. Please try again.",
   "msgRecordTitleFailure": "The record title must not be empty.",
   "msgRecordDeleteFailure": "An error occurred when deleting record.",
+
+  "msgBookNotRender": "The book hasn't been able to load properly.",
+  "msgBookPageNotLoaded": "The preview of the book pages hasn't loaded correctly.",
+  "msgBookPageNotReder": "The page book hasn't render correctly.",
+
+  "msgAuthorError": "Author not loaded.",
+  "msgBookError": "Book not loaded.",
+  "msgBooksError": "Books not loaded",
+  "msgCollectionError": "Collection not loaded.",
+  "msgGenresError": "Genres not loaded.",
+  "msgGenreError": "Genre not loaded.",
+  "msgRecordsError": "Records not loaded",
 
   "collectNoItems": "No books were found . . .",
 

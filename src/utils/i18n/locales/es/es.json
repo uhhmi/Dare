@@ -63,11 +63,24 @@
   "msgLDenied": "Tu solicitud de autenticación fue denegada. Inténtalo nuevamente.",
   "msgLPopupDenied": "Tu navegador parece estar bloqueando las ventana emergente de google.",
   "msgLThrottled": "Has excedido el limite de peticiones, Espere un minuto.",
+  "msgLogout": "Has cerrado sesión correctamente.", 
 
   "msgRecordSuccess": "Anotado correctamente.",
   "msgRecordFailure": "No se pudo guardar la anotación, por favor intente de nuevo.",
   "msgRecordTitleFailure": "El titulo no debe estar vacío.",
   "msgRecordDeleteFailure": "Hubo un error al borrar la nota.",
+
+  "msgBookNotRender": "El Libro no ha cargado correctamente.",
+  "msgBookPageNotLoaded": "Las paginasdel libro no han cargado correctamente.",
+  "msgBookPageNotReder": "La pagina no ha cargado correctamente.",
+
+  "msgAuthorError": "El author no ha cargado.",
+  "msgBookError": "El libro no ha cargado. ",
+  "msgBooksError": "Los libros no han cargado.",
+  "msgCollectionError": "No ha sido posible cargar la colección",
+  "msgGenresError": "Los generos no han cargado.",
+  "msgGenreError": "El genero no ha cargado.",
+  "msgRecordsError": "No han cargado las anotaciones.",
 
   "collectNoItems": "No se encontraron libros . . .",
   

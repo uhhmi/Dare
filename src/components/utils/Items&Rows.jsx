@@ -89,7 +89,6 @@ export const CollectBook = ({ book, isCollected, onToggleCollect }) => {
       }
     } catch (err) {
       if (!axios.isCancel(err)) {
-        console.error("Collection toggle failed:", err);
         onToggleCollect(book.id);
       }
     } finally {
