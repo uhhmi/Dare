@@ -21,7 +21,7 @@ function List ({ items }) {
           
           : Object.entries(items)?.map(([key, value = []]) => (
               <li key={key}>
-                <h3 className="p-4 m-2 font-Ballet text-start text-5xl indent-5 underline decoration-1">{key}</h3>
+                <h3 className="p-4 m-2 font-Ballet font-light text-start text-5xl indent-5 underline decoration-1">{key}</h3>
                 <ul>
                   { value?.map(i => (
                       <li key={i.id}>

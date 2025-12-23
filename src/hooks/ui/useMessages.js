@@ -16,7 +16,7 @@ const useMessages = () => {
   }, [timers]);
 
   const showMessage = useCallback(({ type, message, duration = 3000 }) => {
-    const id = Date.now();
+    const id = crypto.randomUUID();
     setMessages((prev) => [...prev, { id, type, message, isVisible: true }]);
 
     // Step by step guide <below>

@@ -127,6 +127,42 @@ function Thanks () {
       </article>
 
       <article>
+        <h2>Education Bordered Flat Vectors,
+          <a 
+            href="https://dribbble.com/Madebyelvis?ref=svgrepo.com" 
+            target="_blank"
+            className="text-blue-400 hover:text-blue-600 visited:text-purple-500"
+          > Madebyelvis
+          </a>
+        </h2>
+        <ux.SunIcon className="m-auto md:float-right"/>
+      </article>
+
+      <article>
+        <h2>Planet Explorer Borderd Vectors,
+          <a 
+            href="https://www.instagram.com/xiyou0608/" 
+            target="_blank"
+            className="text-blue-400 hover:text-blue-600 visited:text-purple-500"
+          > Xiyou0608
+          </a>
+        </h2>
+        <ux.MoonIcon className="m-auto md:float-right"/>
+      </article>
+
+      <article>
+        <h2>Colored Object Line Icons,
+          <a 
+            href="https://tympanus.net/codrops/2015/12/23/freebie-colored-line-icons-svg-ai-png/?ref=svgrepo.com" 
+            target="_blank"
+            className="text-blue-400 hover:text-blue-600 visited:text-purple-500"
+          > Juan Sarmiento
+          </a>
+        </h2>
+        <ux.CloudsIcon className="m-auto md:float-right"/>
+      </article>
+
+      <article>
         <h2>Isometric 3d Interface Icons, 
           <a 
             href="https://www.svgrepo.com/collection/isometric-3d-interface-icons/"
@@ -164,39 +200,33 @@ function Thanks () {
       </article>
 
       <article>
-        <h2>Education Bordered Flat Vectors,
+        <h2>Electronic And Web Element Collection 
           <a 
-            href="https://dribbble.com/Madebyelvis?ref=svgrepo.com" 
+            href="https://www.svgrepo.com/collection/food-line-filled-vectors/"
             target="_blank"
             className="text-blue-400 hover:text-blue-600 visited:text-purple-500"
-          > Madebyelvis
+          > SVG Repo
           </a>
         </h2>
-        <ux.SunIcon className="m-auto md:float-right"/>
+        <div className="flex justify-center md:float-right">
+          <ui.SuccessIcon />
+          <ui.ErrorIcon />
+        </div> 
       </article>
 
       <article>
-        <h2>Planet Explorer Borderd Vectors,
+        <h2>Web 5
           <a 
-            href="https://www.instagram.com/xiyou0608/" 
+            href="https://www.svgrepo.com/collection/food-line-filled-vectors/"
             target="_blank"
             className="text-blue-400 hover:text-blue-600 visited:text-purple-500"
-          > Xiyou0608
+          > SVG Repo
           </a>
         </h2>
-        <ux.MoonIcon className="m-auto md:float-right"/>
-      </article>
-
-      <article>
-        <h2>Colored Object Line Icons,
-          <a 
-            href="https://tympanus.net/codrops/2015/12/23/freebie-colored-line-icons-svg-ai-png/?ref=svgrepo.com" 
-            target="_blank"
-            className="text-blue-400 hover:text-blue-600 visited:text-purple-500"
-          > Juan Sarmiento
-          </a>
-        </h2>
-        <ux.CloudsIcon className="m-auto md:float-right"/>
+        <div className="flex justify-center md:float-right">
+          <ui.InfoIcon />
+          <ui.WarningIcon />
+        </div> 
       </article>
 
       <article className="m-auto">

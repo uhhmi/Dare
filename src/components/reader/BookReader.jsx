@@ -212,7 +212,7 @@ function BookReader({ pdfUrl, slugID }) {
           }).promise;
         }
       } catch {
-        showMessages({ type: "warning", message: t("msgBookPageNotReder")});
+        showMessages({ type: "warning", message: t("msgBookPageNotRender")});
       } finally {
         if (isMounted) {
           clearTimeout(renderTimer);

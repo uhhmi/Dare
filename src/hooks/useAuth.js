@@ -22,6 +22,7 @@ function useAuth() {
       (err) => {
         if (err.response?.status === 403) {
           revokeAuth();
+          showMessage({ type: "warning", message: t("msgPermissionDenied")});
         }
         return Promise.reject(err);
       }

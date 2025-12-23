@@ -1,5 +1,7 @@
 import { memo } from "react";
 
+import { SuccessIcon, ErrorIcon, InfoIcon, WarningIcon } from "../utils/icons/UIcons.jsx";
+
 import PropTypes from "prop-types";
 
 const Message = ({ message, type = 'info', isVisible }) => {
@@ -12,28 +14,25 @@ const Message = ({ message, type = 'info', isVisible }) => {
   };
 
   const icon = {
-    success: '✅',
-    error: '❌',
-    info: 'ℹ️',
-    warning: '⚠️',
+    success: <SuccessIcon />,
+    error: <ErrorIcon />,
+    info: <InfoIcon />,
+    warning: <WarningIcon />,
   };
 
-  return (
-    <div
-      className={`fixed top-0 left-0 right-0 flex justify-center z-50 transition-all duration-500 ease-in-out ${
-        isVisible ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'
-      }`}
-    >
-      <div className={`flex items-center gap-2 m-4 p-4 font-semibold text-white rounded-md shadow-lg ${typeClasses[type]}`}>
-        <span>{icon[type]}</span>
-        <span>{message}</span>
-      </div>
-    </div>
-  );
+  return <div className={`flex justify-center gap-4 p-4 w-full 
+    font-Funnel text-white tracking-wider
+    rounded-md shadow-lg transition-all duration-500 ease-in-out
+    ${isVisible ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'}
+    ${typeClasses[type]}`}
+  >
+    {icon[type]}
+    <span>{message}</span>
+  </div>
 };
 
 const MessageContainer = memo(({ messages }) => {
-  return <>
+  return <div className="fixed left-0 right-0 z-50 flex flex-col items-center gap-2 mx-2 sm:mx-auto my-2 sm:max-w-2xl">
       {messages.map((msg) => (
           <Message
             key={msg.id}
@@ -42,7 +41,7 @@ const MessageContainer = memo(({ messages }) => {
             isVisible={msg.isVisible}
           />
       ))}
-    </>
+    </div>
 });
 
 export default MessageContainer;
