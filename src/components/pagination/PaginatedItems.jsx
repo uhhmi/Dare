@@ -50,7 +50,7 @@ const PaginatedItems = memo(({ items, source }) => {
     <div className={`item-container lg:h-[calc(100%-3rem)]`}>
       {items && items?.length ? (
         <ul
-          className="overflow-x-hidden flex lg:grid flex-wrap justify-around gap-4 p-2 overflow-y-auto
+          className="overflow-x-hidden flex lg:grid flex-wrap justify-around gap-2 md:gap-4 p-2 overflow-y-auto
           lg:max-h-[80vh] min-h-[200px]"
           style={{
             gridTemplateRows: "repeat(auto, 1fr)",

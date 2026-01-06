@@ -74,6 +74,30 @@
   "msgBookPageNotLoaded": "Las paginasdel libro no han cargado correctamente.",
   "msgBookPageNotRender": "La pagina no ha cargado correctamente.",
 
+  "msgBookNotFound": "No se pudo encontrar el libro solicitado.",
+  "msgBookLoadError": "No se pudo cargar el libro. Por favor, inténtalo nuevamente.",
+
+  "msgBooksNotFound": "No se encontraron libros.",
+  "msgBooksLoadError": "No se pudieron cargar los libros. Por favor, inténtalo más tarde.",
+
+  "msgAuthorNotFound": "No se pudo encontrar el autor solicitado.",
+  "msgAuthorLoadError": "No se pudo cargar la información del autor. Por favor, inténtalo nuevamente.",
+
+  "msgAuthorsNotFound": "No se encontraron autores.",
+  "msgAuthorsLoadError": "No se pudieron cargar los autores. Por favor, inténtalo más tarde.",
+
+  "msgGenreNotFound": "No se pudo encontrar el género solicitado.",
+  "msgGenreLoadError": "No se pudo cargar el género. Por favor, inténtalo nuevamente.",
+
+  "msgGenresNotFound": "No se encontraron géneros.",
+  "msgGenresLoadError": "No se pudieron cargar los géneros. Por favor, inténtalo más tarde.",
+
+  "msgCollectionNotFound": "No se pudo encontrar la colección solicitada.",
+  "msgCollectionLoadError": "No se pudo cargar la colección. Por favor, inténtalo nuevamente.",
+
+  "msgRecordsNotFound": "No se encontraron registros.",
+  "msgRecordsLoadError": "No se pudieron cargar los registros. Por favor, inténtalo más tarde.",
+
   "msgAuthorError": "El author no ha cargado.",
   "msgBookError": "El libro no ha cargado. ",
   "msgBooksError": "Los libros no han cargado.",

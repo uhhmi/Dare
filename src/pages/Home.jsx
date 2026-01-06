@@ -20,12 +20,12 @@ import PropTypes from "prop-types";
 
 const BooksByGenre = ({ books, genre, loading }) => {
   return <article className={`overflow-y-auto sm:overflow-y-auto scroll-smooth py-2
-    min-w-sm min-h-96 max-w-full sm:max-w-[80%] md:max-w-[512px] xl:max-w-[600px] sm:max-h-[900px]
+    max-w-full min-h-96 sm:max-w-[80%] md:max-w-[512px] xl:max-w-[600px] sm:max-h-[900px]
     rounded background--${genre === "Science Fiction" ? "scifi" : genre.toLowerCase()}`}
   >
     <h3 className="mx-auto my-2 px-4 py-2 size-fit bg-blando-100 font-Ballet text-center text-bland-shadow text-3xl rounded">{genre}</h3>
     <ul className={`relative overflow-x-auto scroll-smooth flex sm:flex-wrap sm:justify-evenly items-center
-      gap-2 m-2 p-2 min-h-80 bg-transparent ${ !Loading && books?.length > 0 ? "backdrop-blur-xs rounded shadow-md" : ""}`}>
+      gap-2 p-1 min-h-80 bg-transparent ${ !Loading && books?.length > 0 ? "backdrop-blur-xs rounded shadow-md" : ""}`}>
       { loading
           ? <Loading />
           : books.map(book => (

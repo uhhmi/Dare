@@ -283,7 +283,7 @@ export const CloudsIcon = (props) => (
 export const HomeBooks = (props) => (
   <svg
     xmlns="http://www.w3.org/2000/svg"
-    className="min-w-2xs max-w-sm min-h-72 max-h-96"
+    className="min-w-3xs max-w-sm min-h-72 max-h-96"
     viewBox="0 -17.23 306.525 306.525"
     {...props}
   >

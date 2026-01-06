@@ -21,7 +21,7 @@ const Message = ({ message, type = 'info', isVisible }) => {
   };
 
   return <div className={`flex justify-center gap-4 p-4 w-full 
-    font-Funnel text-white tracking-wider
+    font-Funnel text-center text-white tracking-wider
     rounded-md shadow-lg transition-all duration-500 ease-in-out
     ${isVisible ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0'}
     ${typeClasses[type]}`}

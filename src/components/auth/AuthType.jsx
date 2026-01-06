@@ -108,7 +108,7 @@ const FormFields = ({ type, inputs }) => {
           } 
         `}
       >
-        {type === "register" ? t("registerInput") : t("loginInput")}
+        {type === "register" ? t("register") : t("login")}
       </button>
     </fieldset>
   </form>

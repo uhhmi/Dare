@@ -63,7 +63,7 @@ function Nav ({ toggleAside }) {
                   <Link 
                     to="/authentication/management" 
                     onClick={clickRegister} 
-                    className="m-2 p-1 gap-2 leading-10 truncate rounded-md
+                    className="m-1 p-1 gap-2 leading-10 truncate rounded-md
                       shadow-inner shadow-emerald-500 hover:shadow-emerald-600
                       dark:shadow-green-500 dark:hover:shadow-green-400
       
@@ -74,7 +74,7 @@ function Nav ({ toggleAside }) {
                   <Link 
                     to="/authentication/management" 
                     onClick={clickLogin} 
-                    className="flex m-2 p-1 items-center gap-2 truncate rounded-md 
+                    className="flex m-1 p-1 items-center gap-2 truncate rounded-md 
                       shadow shadow-indigo-500 hover:shadow-indigo-600
                       dark:shadow-sky-500 dark:hover:shadow-sky-400 
                       transition-shadow duration-500"
