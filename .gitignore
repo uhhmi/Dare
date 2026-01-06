@@ -23,7 +23,12 @@ dist-ssr
 *.sln
 *.sw?
 
+# --- Enviroment Variables ---
 .env
 
 # Ignore test directory
 test
+public
+
+src/utils/i18n/locales/en/en.json
+src/utils/i18n/locales/es/es.json

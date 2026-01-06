@@ -66,7 +66,7 @@ const getItems = async ({ search, queryName = "search", simple = true } = {}) =>
     };
 
   } catch (err) {
-    throw new Error("Error getting items. " + err.message);
+    throw new Error(err);
   }
 };
 

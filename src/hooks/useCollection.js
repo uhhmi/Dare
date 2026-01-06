@@ -17,9 +17,24 @@ const useCollection = ({ collectionSearch, bookId }) => {
     let isMounted = true;
     getCollection()
       .then(data => {
+
         if (isMounted) setCollection(data || []);
-      })
-      .catch(() => showMessage({ type: "warning", message: t("msgCollectionError")}));
+
+      }).catch((error) => {
+        if (!error.response) {
+          showMessage({ type: "error", message: t("msgCollectionLoadError") });
+          return;
+        }
+
+        switch (error.response.status) {
+          case 404:
+            showMessage({ type: "warning", message: t("msgCollectionNotFound") });
+            break;
+
+          default:
+            showMessage({ type: "error", message: t("msgCollectionLoadError")});
+        }
+    });
 
     return () => isMounted = false;
   }, [])

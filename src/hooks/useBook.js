@@ -16,13 +16,25 @@ function useBook ({ book }) {
 
   useEffect(() => {
     const getBookData = async () => {
-      
       try {
         setLoading(true);
         const mapBook = await getBook({book})
         setData(mapBook);
-      } catch {
-        showMessage({ type: "warning", message: t("msgBookError")});
+      } catch (error) {
+        
+        if (!error.response) {
+          showMessage({ type: "error", message: t("msgBookLoadError") });
+          return;
+        }
+
+        switch (error.response.status) {
+          case 404:
+            showMessage({ type: "warning", message: t("msgBookNotFound") });
+            break;
+
+          default:
+            showMessage({ type: "error", message: t("msgBookLoadError") });
+        }
       } finally {
         setLoading(false);
       }

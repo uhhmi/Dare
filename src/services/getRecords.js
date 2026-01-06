@@ -23,7 +23,7 @@ const getRecords = () => {
       }));
     })
     .catch(err => {
-      throw new Error("Record Error", err);
+      throw new Error(err);
     });
 };
 

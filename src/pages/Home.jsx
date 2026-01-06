@@ -96,10 +96,11 @@ function Home () {
             case 401: error = t("ERR_401"); break;
             case 403: error = t("ERR_403"); break;
             case 404: error = t("ERR_404"); break;
+            case 429: error = t("ERR_429"); break;
             default: error = t("ERR_DEFAULT");
           }
         }
-        showMessage({ type: "error", message: error});
+        showMessage({ type: "warning", message: error});
       } finally {
         if (isMounted) setIsLoading(false);
       }

@@ -29,13 +29,14 @@ export function useRecords({ bookId = null } = {}) {
 
   useEffect(() => {
     let isMounted = true;
-    getRecords()
-      .then(data => {
-        if (isMounted) setRecords(data || []);
-      })
-      .catch(() => showMessage({ type: "warning", message: t("msgRecordsError")}));
 
-    return () => isMounted = false;
+    if (isMounted) {
+      getRecordsUser();
+    }
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   const getRecordsUser = useCallback( async () => {
@@ -43,8 +44,20 @@ export function useRecords({ bookId = null } = {}) {
       setLoading(true);
       const newRecords = await getRecords();
       setRecords(newRecords || []);
-    } catch {
-      showMessage({ type: "warning", message: t("msgRecordsError")})
+    } catch (error) {
+      if (!error.response) {
+        showMessage({ type: "error", message: t("msgRecordsLoadError") });
+        return;
+      }
+
+      switch (error.response.status) {
+        case 404:
+          showMessage({ type: "warning", message: t("msgRecordsNotFound") });
+          break;
+
+        default:
+          showMessage({ type: "error", message: t("msgRecordsLoadError")});
+      }
     } finally {
       setLoading(false)
     }

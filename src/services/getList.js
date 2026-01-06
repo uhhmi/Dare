@@ -30,7 +30,7 @@ async function getBooksByGenre () {
     }
   } catch (err) {
       if (err.code === "ERR_NETWORK") window.location.reload;
-      throw new Error("Home Error", err);
+      throw new Error(err);
   };
 };
 

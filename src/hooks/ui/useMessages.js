@@ -1,61 +1,85 @@
 import { useCallback, useContext } from 'react';
 import { MessageContext } from "../../context/MessageContext.jsx";
 
+const MAX_MESSAGES = 4;
+
 const useMessages = () => {
   
   const { messages, setMessages, timers } = useContext(MessageContext);
 
+  // HELPERS
+
+  const hideMessage = useCallback((id) => {
+    setMessages((prev) =>
+      prev.map((msg) =>
+        msg.id === id ? { ...msg, isVisible: false } : msg
+      )
+    );
+  }, [setMessages]);
+
+  const deleteMessage = useCallback((id) => {
+    setMessages((prev) => prev.filter((msg) => msg.id !== id));
+    delete timers.current[id];
+  }, [setMessages, timers]);
+
   const clearMessageTimers = useCallback((id) => {
-    
-    if (timers.current[id]) {
-      const { hideTimer, removeTimer } = timers.current[id];
-      clearTimeout(hideTimer);
-      clearTimeout(removeTimer);
-      delete timers.current[id];
-    }
+    const timersForId = timers.current[id];
+    if (!timersForId) return;
+
+    Object.values(timersForId).forEach(clearTimeout);
+    delete timers.current[id];
   }, [timers]);
+
+  // ORCHESTRATION
+
+  const scheduleMessageLifecycle = useCallback((id, duration) => {
+      clearMessageTimers(id);
+
+      const hideTimer = setTimeout(() => {
+        hideMessage(id);
+      }, duration);
+
+      const removeTimer = setTimeout(() => {
+        deleteMessage(id);
+      }, duration + 500);
+
+      timers.current[id] = { hideTimer, removeTimer };
+    },
+    [clearMessageTimers, hideMessage, deleteMessage, timers]
+  );
+
+  // METHODS
 
   const showMessage = useCallback(({ type, message, duration = 3000 }) => {
     const id = crypto.randomUUID();
-    setMessages((prev) => [...prev, { id, type, message, isVisible: true }]);
 
-    // Step by step guide <below>
-    
-    // Previous timer clean-up
-    clearMessageTimers(id);
+    setMessages((prev) => {
+      if (prev.length >= MAX_MESSAGES) {
+        const oldest = prev[0];
+        hideMessage(oldest.id);
+        scheduleMessageLifecycle(oldest.id, 0);
+      }
 
-    // New Timers
-    const hideTimer = setTimeout(() => {
-      setMessages((prev) => 
-        prev.map((msg) => msg.id === id ? { ...msg, isVisible: false } : msg)
-      );
-    }, duration);
+      return [...prev, { id, type, message, isVisible: true }];
+    });
 
-    const removeTimer = setTimeout(() => {
-      setMessages((prev) => prev.filter((msg) => msg.id !== id));
-      delete timers.current[id];
-    }, duration + 500);
+    scheduleMessageLifecycle(id, duration);
+    return id;
 
-    // new timers storage
-    timers.current[id] = { hideTimer, removeTimer };
-
-    return id; // For manual removal, not while this guide is still here
-  }, [clearMessageTimers, setMessages, timers])
+  },[hideMessage, scheduleMessageLifecycle, setMessages]);
 
   const removeMessage = useCallback((id) => {
     clearMessageTimers(id);
-    setMessages((prev) => 
-      prev.map((msg) => msg.id === id ? { ...msg, isVisible: false } : msg)
-    );
+    hideMessage(id);
 
-    // Remove after isVisible false
     const removeTimer = setTimeout(() => {
-      setMessages((prev) => prev.filter((msg) => msg.id !== id));
+      deleteMessage(id);
     }, 500);
 
-    // Store for clean-up
     timers.current[id] = { removeTimer };
-  }, [clearMessageTimers, setMessages, timers]);
+
+  },[clearMessageTimers, hideMessage, deleteMessage, timers]);
+
 
   return { messages, showMessage, removeMessage };
 };

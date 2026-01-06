@@ -1,7 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 
 import { useNavigate } from "react-router-dom";
-import { useContext, useEffect, useCallback } from "react";
+import { useContext, useCallback } from "react";
 import { t } from "i18next";
 
 import { AuthContext } from "../context/AuthContext.jsx"
@@ -15,21 +15,6 @@ function useAuth() {
   const { isAuthenticated, setIsAuthenticated } = useContext(AuthContext);
 
   const { showMessage } = useMessages();
-
-  useEffect(() => {
-    const responseInterceptor = axiosInstance.interceptors.response.use(
-      (res) => { return res; },
-      (err) => {
-        if (err.response?.status === 403) {
-          revokeAuth();
-          showMessage({ type: "warning", message: t("msgPermissionDenied")});
-        }
-        return Promise.reject(err);
-      }
-    );
-    return () => axiosInstance.interceptors.response.eject(responseInterceptor);
-
-  }, []);
 
   const login = useCallback(async ({ provider = null, data }) => {
     try {

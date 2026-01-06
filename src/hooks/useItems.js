@@ -47,9 +47,20 @@ function useItems(params = {}) {
         });
 
         setItems(authorItems);
-      } catch {
-        showMessage({ type: "warning", message: t("msgBooksError")});
-        setSource("idle");
+      } catch (error) {
+        if (!error.response) {
+          showMessage({ type: "error", message: t("msgBooksLoadError") });
+          return;
+        }
+
+        switch (error.response.status) {
+          case 404:
+            showMessage({ type: "warning", message: t("msgBooksNotFound") });
+            break;
+
+          default:
+            showMessage({ type: "error", message: t("msgBooksLoadError") });
+        }
       } finally {
         setLoading(false);
       }
@@ -86,8 +97,20 @@ function useItems(params = {}) {
         });
 
         setItems(genreItems);
-      } catch {
-        showMessage({ type: "warning", message: t("msgBooksError")});
+      } catch (error) {
+        if (!error.response) {
+          showMessage({ type: "error", message: t("msgBooksLoadError") });
+          return;
+        }
+
+        switch (error.response.status) {
+          case 404:
+            showMessage({ type: "warning", message: t("msgBooksNotFound") });
+            break;
+
+          default:
+            showMessage({ type: "error", message: t("msgBooksLoadError")});
+        }
       } finally {
         setLoading(false);
       }

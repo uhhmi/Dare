@@ -20,8 +20,8 @@ const getAuthor = ({ author }) => {
       }
     })
     .catch((err) => {
-      throw new Error(err.message)
+      throw new Error(err);
     });
 };
 
-export default getAuthor
+export default getAuthor;

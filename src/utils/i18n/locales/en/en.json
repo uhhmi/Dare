@@ -9,9 +9,9 @@
   "confirmPasswordInput": "Confirm your password.",
   "searchInput": "Search . . .",
   "loginSign": "Go to log in",
-  "loginInput": "Log in",
-  "registerSign": "Go to register",
-  "registerInput": "Register",
+  "login": "Log in",
+  "registerSign": "Go to sign up",
+  "register": "Sign up",
 
   "homeTitle": "Welcome to, <1>Dare</1>.",
   "homeSubTitle": "Dare is a small-scale project dedicated to storing and displaying digitized books and content, focused on literature and fiction.",
@@ -71,15 +71,31 @@
 
   "msgBookNotRender": "The book hasn't been able to load properly.",
   "msgBookPageNotLoaded": "The preview of the book pages hasn't loaded correctly.",
-  "msgBookPageNotReder": "The page book hasn't render correctly.",
+  "msgBookPageNotRender": "The page book hasn't render correctly.",
+  
+  "msgBookNotFound": "The requested book could not be found.",
+  "msgBookLoadError": "The book could not be loaded. Please try again.",
 
-  "msgAuthorError": "Author not loaded.",
-  "msgBookError": "Book not loaded.",
-  "msgBooksError": "Books not loaded",
-  "msgCollectionError": "Collection not loaded.",
-  "msgGenresError": "Genres not loaded.",
-  "msgGenreError": "Genre not loaded.",
-  "msgRecordsError": "Records not loaded",
+  "msgBooksNotFound": "No books were found.",
+  "msgBooksLoadError": "Books could not be loaded. Please try again later.",
+
+  "msgAuthorNotFound": "The requested author could not be found.",
+  "msgAuthorLoadError": "The author information could not be loaded. Please try again.",
+
+  "msgAuthorsNotFound": "No authors were found.",
+  "msgAuthorsLoadError": "Authors could not be loaded. Please try again later.",
+
+  "msgGenreNotFound": "The requested genre could not be found.",
+  "msgGenreLoadError": "The genre could not be loaded. Please try again.",
+
+  "msgGenresNotFound": "No genres were found.",
+  "msgGenresLoadError": "Genres could not be loaded. Please try again later.",
+
+  "msgCollectionNotFound": "The requested collection could not be found.",
+  "msgCollectionLoadError": "The collection could not be loaded. Please try again.",
+
+  "msgRecordsNotFound": "No records were found.",
+  "msgRecordsLoadError": "Records could not be loaded. Please try again later.",
 
   "collectNoItems": "No books were found . . .",
 
@@ -127,7 +143,8 @@
 
   "ERR_NETWORK": "Network connection error. Please check your internet connection and try again.",
   "ERR_401": "Unauthorized access. Please log in to continue.",
-  "ERR_403": "Access denied. You don’t have permission to perform this action.",
+  "ERR_403": "Denied. You don’t have permission to perform this action.",
   "ERR_404": "Resource not found. The page or item you’re looking for doesn’t exist.",
+  "ERR_429": "Slow down! You’re sending too many requests. Please try again in a minute.",
   "ERR_DEFAULT": "An unexpected error occurred. Please try again later."
 }

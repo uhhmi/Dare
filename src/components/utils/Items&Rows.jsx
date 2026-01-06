@@ -1,10 +1,13 @@
 import { Link } from "react-router-dom";
 import { useState, memo, useRef, useEffect } from "react";
+import { useTranslation } from "react-i18next";
 import axios from "axios";
 
 import { CollectIcon } from "./icons/UIcons.jsx";
 
-import axiosInstance from "../../services/axios/axios.js"
+import axiosInstance from "../../services/axios/axios.js";
+
+import useMessage from "../../hooks/ui/useMessages.js";
 
 import PropTypes from "prop-types";
 
@@ -66,6 +69,8 @@ export const RecordBook = ({ book, onSelect, selected, recording }) => {
 
 export const CollectBook = ({ book, isCollected, onToggleCollect }) => {
   const [ isLoading, setIsLoading ] = useState(false);
+  const { t } = useTranslation();
+  const { showMessage } = useMessage();
 
   const toggleCollect = async () => {
 
@@ -73,6 +78,7 @@ export const CollectBook = ({ book, isCollected, onToggleCollect }) => {
     setIsLoading(true);
 
     try {
+
       if (!isCollected) {
         const res = await axiosInstance.post(
           "book/collect/",
@@ -80,6 +86,7 @@ export const CollectBook = ({ book, isCollected, onToggleCollect }) => {
           { signal: controller.signal }
         );
         if (res.status === 201) onToggleCollect(book.id);
+
       } else {
         const res = await axiosInstance.delete(
           `book/collect/${book.id}/delete/`,
@@ -87,10 +94,21 @@ export const CollectBook = ({ book, isCollected, onToggleCollect }) => {
         );
         if (res.status === 204) onToggleCollect(book.id);
       }
+
     } catch (err) {
+
       if (!axios.isCancel(err)) {
-        onToggleCollect(book.id);
+        let error;
+        switch (err.status) {
+          case 401: error = t("ERR_401"); break;
+          case 403: error = t("ERR_403"); break;
+          case 404: error = t("ERR_404"); break;
+          case 429: error = t("ERR_429"); break;
+          default: error = t("ERR_DEFAULT");
+        }
+        showMessage({ type: "warning", message: error});
       }
+
     } finally {
       if (!controller.signal.aborted) {
         setIsLoading(false);
@@ -136,7 +154,7 @@ export const CollectBook = ({ book, isCollected, onToggleCollect }) => {
       className="self-end mt-auto md:absolute md:bottom-0 md:right-0 md:p-2
         md:hover:cursor-pointer md:hover:scale-105 transition-transform duration-300 ease-in-out"
     >
-      <CollectIcon isCollected={isCollected} isLoading={isLoading} />
+      <CollectIcon isCollected={isCollected} loading={isLoading}/>
     </button>
   </li>
 };

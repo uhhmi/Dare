@@ -69,7 +69,7 @@ function Nav ({ toggleAside }) {
       
                       transition-shadow duration-500"
                     >
-                    <i className="self-center pr-2 font-Tangerine font-bold text-2xl md:text-3xl dark:text-gray-300 tracking-wide">{t("registerSign")}</i>
+                    <i className="self-center pr-2 font-Tangerine font-bold text-2xl md:text-3xl dark:text-gray-300 tracking-wide">{t("register")}</i>
                   </Link>
                   <Link 
                     to="/authentication/management" 
@@ -79,7 +79,7 @@ function Nav ({ toggleAside }) {
                       dark:shadow-sky-500 dark:hover:shadow-sky-400 
                       transition-shadow duration-500"
                   >
-                    <i className="font-Tangerine font-bold text-2xl md:text-3xl dark:text-gray-300 tracking-wide">{t("loginSign")}</i> <LoginIcon />
+                    <i className="font-Tangerine font-bold text-2xl md:text-3xl dark:text-gray-300 tracking-wide">{t("login")}</i> <LoginIcon />
                   </Link>
                 </>
             } 

@@ -290,8 +290,7 @@ export const RecordIcon = (props) => (
   </svg>
 );
 
-export const CollectIcon = ({ isCollected = false, style = "" } = {}) => (
-  
+export const CollectIcon = ({ isCollected = false, loading, style = "" } = {}) => (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       className={`size-8 ${style}`}
@@ -310,7 +309,11 @@ export const CollectIcon = ({ isCollected = false, style = "" } = {}) => (
         d="M382.7 191.8H640c34.9 0 63.4-28.5 63.4-63.4S674.9 65 640 65H382.7c-34.9 0-63.4 28.5-63.4 63.4s28.6 63.4 63.4 63.4zm0-66.8H640c1.7 0 3.4 1.6 3.4 3.4 0 1.7-1.6 3.4-3.4 3.4H382.7c-1.7 0-3.4-1.6-3.4-3.4 0-1.7 1.7-3.4 3.4-3.4z"
       />
       <path
-        className={`origin-center transition-transform duration-300 ease-in-out ${ isCollected ? "fill-morpho-100 rotate-45" : "fill-emerald-500"}`}
+       className={`origin-center transition-transform ease-in-out
+          ${loading ? (isCollected ? "animate-spin-reverse" : "animate-spin") : ""}
+          ${isCollected ? "fill-morpho-100" : "fill-emerald-500"}
+          ${!loading && isCollected ? "rotate-45" : ""}
+        `}
         d="M724.1 499.2h-33c-16.6 0-30 13.4-30 30s13.4 30 30 30h33c16.6 0 30-13.4 30-30s-13.4-30-30-30zm-128.7 0h-53.3v-51c0-16.6-13.4-30-30-30s-30 13.4-30 30v51H319.3c-16.6 0-30 13.4-30 30s13.4 30 30 30h162.8v181.2c0 16.6 13.4 30 30 30s30-13.4 30-30V559.2h53.3c16.6 0 30-13.4 30-30s-13.4-30-30-30zm-83.3-114.9c16.6 0 30-13.4 30-30v-26.4c0-16.6-13.4-30-30-30s-30 13.4-30 30v26.4c0 16.6 13.4 30 30 30z"
       />
     </svg>

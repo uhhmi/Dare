@@ -20,9 +20,24 @@ function useGenre({ selectedGenres = [], genre = null, many = false } = {}) {
     let isMounted = true;
     getGenres()
       .then(data => {
+
         if (isMounted) setGenres(data);
-      })
-      .catch(() => showMessage({ type: "warning", message: t("msgGenresError")}));
+      
+      }).catch((error) => {
+        if (!error.response) {
+          showMessage({ type: "error", message: t("msgGenresLoadError") });
+          return;
+        }
+
+        switch (error.response.status) {
+          case 404:
+            showMessage({ type: "warning", message: t("msgGenresNotFound") });
+            break;
+
+          default:
+            showMessage({ type: "error", message: t("msgGenresLoadError") });
+        }
+      });
 
     return () => isMounted = false;
   }, []);
@@ -33,9 +48,24 @@ function useGenre({ selectedGenres = [], genre = null, many = false } = {}) {
     let isMounted = true;
     getGenre({ genre })
       .then(data => {
+
         if (isMounted) setSingleGenre(data);
-      })
-      .catch(() => showMessage({ type: "warning", message: t("msgGenreError")}));
+      
+      }).catch((error) => {
+        if (!error.response) {
+          showMessage({ type: "error", message: t("msgGenreLoadError") });
+          return;
+        }
+
+        switch (error.response.status) {
+          case 404:
+            showMessage({ type: "warning", message: t("msgGenreNotFound") });
+            break;
+
+          default:
+            showMessage({ type: "error", message: t("msgGenreLoadError") });
+        }
+      });
 
     return () => isMounted = false;
   }, [genre]);

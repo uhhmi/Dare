@@ -18,8 +18,7 @@ function Frame ({ children }) {
   const { isAuthenticated } = useAuth();
   const { messages } = useMessages();
 
-
-const toggleAside = useCallback(() => setAside(prevState => !prevState), []);
+  const toggleAside = useCallback(() => setAside(prevState => !prevState), []);
 
   useEffect(() => {
     window.scrollTo(0, 0);

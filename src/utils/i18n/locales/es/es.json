@@ -9,9 +9,9 @@
   "confirmPasswordInput": "Confirme su contraseña.",
   "searchInput": "Busqueda . . .",
   "loginSign": "Inicia sesión",
-  "loginInput": "Iniciar sesión",
+  "login": "Iniciar sesión",
   "registerSign": "Registrarse",
-  "registerInput": "Registrar",
+  "register": "Registrar",
 
   "homeTitle": "Bienvenido a, <1>Dare</1>.",
   "homeSubTitle": "Dare es un proyecto de pequeña escala dedicado al almacenamiento y accesibilidad a libros y contenido, centrado en ficcion y literatura.",
@@ -72,7 +72,7 @@
 
   "msgBookNotRender": "El Libro no ha cargado correctamente.",
   "msgBookPageNotLoaded": "Las paginasdel libro no han cargado correctamente.",
-  "msgBookPageNotReder": "La pagina no ha cargado correctamente.",
+  "msgBookPageNotRender": "La pagina no ha cargado correctamente.",
 
   "msgAuthorError": "El author no ha cargado.",
   "msgBookError": "El libro no ha cargado. ",
@@ -128,7 +128,8 @@
 
   "ERR_NETWORK": "Error de conexión. Verifica tu conexión a internet e inténtalo de nuevo.",
   "ERR_401": "Acceso no autorizado. Por favor, inicia sesión para continuar.",
-  "ERR_403": "Acceso denegado. No tienes permiso para realizar esta acción.",
+  "ERR_403": "Denegado. No tienes permiso para realizar esta acción.",
   "ERR_404": "Recurso no encontrado. La página o el elemento que buscas no existe.",
+  "ERR_429": "¡Hey! Estás yendo muy rápido. Inténtalo de nuevo en un minuto.",
   "ERR_DEFAULT": "Ocurrió un error inesperado. Inténtalo nuevamente más tarde."
 }

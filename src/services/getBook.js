@@ -30,7 +30,7 @@ async function getBook ({ book }) {
       genres: bookData.genres
     }
   } catch (err) {
-    throw new Error("Something went wrong with fetching", err.message);
+    throw new Error(err);
   }
 }
 
