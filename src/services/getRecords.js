@@ -6,7 +6,7 @@ const getRecords = () => {
       if (!Array.isArray(response.data)) {
         throw new Error("Expected an array of records");
       }
-      return response.data
+      return response.data;
     })
     .then(res => {
       return res.map(record => ({

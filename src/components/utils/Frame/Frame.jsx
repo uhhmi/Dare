@@ -1,4 +1,4 @@
-import { useLocation } from "react-router-dom";
+import { useLocation, Outlet } from "react-router-dom";
 import { useEffect, useState, useCallback } from "react";
 
 import Nav from "./Nav.jsx";
@@ -11,7 +11,7 @@ import useMessages from "../../../hooks/ui/useMessages.js";
 
 import PropTypes from "prop-types";
 
-function Frame ({ children }) {
+function Frame () {
   const { pathname } = useLocation();
   const [ asideState, setAside ] = useState(false);
   
@@ -28,7 +28,7 @@ function Frame ({ children }) {
     { messages?.length > 0 && <MessageContainer messages={messages} /> }
     <Nav toggleAside={toggleAside}/>
     { isAuthenticated && <Aside asideState={asideState}/> }
-    <main className="flex-1 my-5 py-5 canvas">{children}</main>
+    <main className="flex-1 my-5 py-5 canvas"><Outlet /></main>
     <Footer />
   </div>
 };

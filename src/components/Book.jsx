@@ -64,7 +64,7 @@ const BookComponent = ({ data, isAuthenticated }) => {
     <div className="lg:flex lg:items-center lg:size-full lg:row-start-1 lg:col-start-2">
       <div className="m-5 p-5 bg-bland dark:text-gray-300 rounded-md shadow-md base_border">
         <h1 className="my-2 py-2 font-Funnel text-center lg:text-start text-xl md:text-2xl lg:text-3xl text-bland-shadow">{data.book.title}</h1>
-        <p className="font-Montserrat lg:ml-5 text-sm ">
+        <p className="font-Montserrat lg:ml-5 ">
           {data.book.excerpt}
         </p>
       </div>

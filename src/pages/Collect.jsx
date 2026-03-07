@@ -10,9 +10,6 @@ import PaginatedItems from "../components/pagination/PaginatedItems.jsx";
 import useItems from "../hooks/useItems.js";
 import useGenre from "../hooks/useGenre.js";
 
-// import useCats from "../hooks/useCats.js";
-// import getCats from "../services/axios/getCats.js";
-
 function Collect () {
   const { t } = useTranslation();
  
@@ -79,7 +76,7 @@ function Collect () {
           
           <div className={`relative overflow-hidden m-2 p-2 ${ hideGenres ? "h-36" :"h-[420px] rounded shadow"} transition-[height] duration-500`}>
            
-            <div className={`absolute inset-0 h-full bg-gradient-to-t 
+            <div className={`absolute inset-0 h-full bg-gradient-to-t
               from-bland from-50% via-bland/80 via-60% to-transparent to-80%
               pointer-events-none ${hideGenres ? "opacity-100" : "opacity-0"} 
               transition-opacity duration-700`} 

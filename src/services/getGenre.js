@@ -35,7 +35,13 @@ export const getGenre = ({ genre }) => {
         name: data.name,
         slug: data.slug,
         picture: data.picture,
-        banner: data.banner
+        banner: data.banner,
+        banner_title: data.banner_title,
+        banner_author: data.banner_author,
+        banner_source: data.banner_source,
+        banner_license: data.banner_license,
+        banner_license_url: data.banner_license_url,
+        banner_extra_data: data.banner_extra_data
       }
     })
     .catch(err => {

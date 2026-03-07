@@ -26,7 +26,7 @@ export const SimpleBook = memo(({ book }) => {
       <div className="flex flex-col">
         <h3 className="font-Funnel text-xs md:text-base text-bland-shadow leading-5 line-clamp-2 ">{book.title}</h3>
         <div className="m-2 font-semibold text-xs md:text-sm text-bland-shadow/70">
-          <span className="block line-clamp-2">{book.author}</span>
+          <span className="block truncate">{book.author}</span>
           <em className="block truncate">{book.release}</em>
         </div>
       </div>
@@ -121,23 +121,20 @@ export const CollectBook = ({ book, isCollected, onToggleCollect }) => {
   return <li className="md:relative flex flex-col gap-1 p-1 w-40 max-h-[360px] 
     bg-blando-300 text-center md:text-left rounded base_border"
   >
-    <Link to={`/book/${book.slug}`} className="">
+    <Link to={`/book/${book.slug}`}>
       <img 
         src={book.cover} 
         alt={`Cover of ${book.title}`} 
         className="self-center w-full h-48 object-fit"
-        onError={(e) => {
-          e.currentTarget.src = '/default-book-cover.png';
-          e.currentTarget.alt = 'Default book cover';
-        }}
+        loading="lazy"
       />
 
-      <h3 className="p-1 font-Funnel text-bland-shadow leading-5 line-clamp-2 hover:scale-105 transition-transform duration-300 ease-in-out">
+      <h3 className="pt-1 font-Funnel text-bland-shadow leading-5 line-clamp-2 hover:scale-105 transition-transform duration-300 ease-in-out">
         {book.title}
       </h3>
     </Link>
     
-    <div className="p-1 font-Manjari font-semibold text-sm text-bland-shadow/70">
+    <div className="m-1 p-2 font-Manjari font-semibold text-sm text-bland-shadow/70">
       <Link 
         to={`/author/${book.author.slug}`} 
         className="line-clamp-2 underline underline-offset-2 hover:scale-105 transition-transform duration-300 ease-in-out"

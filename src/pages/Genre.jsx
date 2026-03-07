@@ -16,7 +16,7 @@ function Genre () {
   return <>
     { loading
         ? <Loading />
-        : items.length > 0
+        : genre !== null
           ? <GenreComponent 
               genre={genre} 
               data={items}

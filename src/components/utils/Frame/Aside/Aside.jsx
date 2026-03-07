@@ -39,7 +39,7 @@ function Aside ({ asideState }) {
             className={`md:hidden fixed top-12 mx-1 my-5 py-3 
               bg-blando-100 rounded-md 
               ${asideState && searchActive ? "translate-x-0" : "-translate-x-full"} 
-              transition-transform duration-500 ease-in-out base_border`}
+              transition-transform duration-500 ease-in-out shadow`}
           >
             <ArrowIcon direction="left"/>
           </button>
@@ -50,7 +50,7 @@ function Aside ({ asideState }) {
         onClick={() => setSearchActive(prevState =>  !prevState)} 
         className={`my-4 p-2 bg-blando-100 rounded-lg
           ${asideState && searchActive ? "-translate-x-full md:translate-x-0 " : "translate-x-0"}  
-          transition-transform duration-500 ease-in-out base_border`}
+          transition-transform duration-500 ease-in-out shadow`}
       >
         <span className="flex flex-col items-center p-2 
           bg-bland-shadow/15 hover:bg-bland-shadow/20 

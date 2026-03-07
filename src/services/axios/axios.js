@@ -1,9 +1,7 @@
 import axios from "axios";
 
-const baseURL =  "https://127.0.0.1:8000/";
-
 const axiosInstance = axios.create({
-  baseURL: baseURL,
+  baseURL: import.meta.env.VITE_BACKEND_URL,
   timeout: 5000,
   withCredentials: true,
   headers: {

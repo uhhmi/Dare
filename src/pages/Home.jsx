@@ -18,21 +18,23 @@ import useVisible from "../hooks/ui/useVisible.js";
 
 import PropTypes from "prop-types";
 
-const BooksByGenre = ({ books, genre, loading }) => {
-  return <article className={`overflow-y-auto sm:overflow-y-auto scroll-smooth py-2
-    max-w-full min-h-96 sm:max-w-[80%] md:max-w-[512px] xl:max-w-[600px] sm:max-h-[900px]
-    rounded background--${genre === "Science Fiction" ? "scifi" : genre.toLowerCase()}`}
+const BooksByGenre = ({ items, loading }) => {
+
+  return <article className="overflow-x-auto overflow-y-hidden scroll-smooth py-2 w-full h-[420px]"
+    style={{ 
+      backgroundImage: `url(${import.meta.env.VITE_BACKEND_URL}${items.genre_picture})`,
+
+    }}
   >
-    <h3 className="mx-auto my-2 px-4 py-2 size-fit bg-blando-100 font-Ballet text-center text-bland-shadow text-3xl rounded">{genre}</h3>
-    <ul className={`relative overflow-x-auto scroll-smooth flex sm:flex-wrap sm:justify-evenly items-center
-      gap-2 p-1 min-h-80 bg-transparent ${ !Loading && books?.length > 0 ? "backdrop-blur-xs rounded shadow-md" : ""}`}>
-      { loading
-          ? <Loading />
-          : books.map(book => (
-              <Link key={book.id} to={`/book/${book.slug}`}>
-                <SimpleBook book={book} />
-              </Link>
-          ))
+    <h3 className="mx-auto my-2 px-4 py-2 size-fit bg-blando-100 font-Ballet text-center text-bland-shadow text-3xl rounded shadow">{items.genre_name}</h3>
+    <ul className={`relative overflow-x-auto scroll-smooth flex items-center
+      gap-4 p-2 sm:p-4 min-h-80 bg-transparent ${ !loading && items.books?.length > 0 ? "backdrop-blur-xs rounded shadow-md" : ""}`}>
+      { 
+        items.books?.map(book => (
+          <Link key={book.id} to={`/book/${book.slug}`}>
+            <SimpleBook book={book} />
+          </Link>
+        ))
       }
     </ul>
   </article>
@@ -43,11 +45,7 @@ function Home () {
   const { showMessage } = useMessages();
 
   const [ isDevice, setIsDevice ] = useState(window.innerWidth < 1024);
-  const [ books, setBooks ] = useState({
-    sciFi: [],
-    fable: [],
-    uncategorized: []
-  });
+  const [ booksByGenre, setBooksByGenre ] = useState([]);
   const [ genres, setGenres ] = useState([]);
   const [ isLoading, setIsLoading ] = useState(false);
 
@@ -79,12 +77,12 @@ function Home () {
     const axiosItems = async () => {
       try {
         setIsLoading(true);
-        const books = await getBooksByGenre();
+        const newBooksAndGenre = await getBooksByGenre();
         const genres = await getGenres({ limit: 15 });
 
         if (!isMounted) return;
 
-        setBooks(books || { sciFi: [], fable: [], uncategorized: [] });
+        setBooksByGenre(newBooksAndGenre || []);
         setGenres(genres || []);
       } catch (err) {
         let error;
@@ -160,10 +158,12 @@ function Home () {
         </div>
     </article>
 
-    <section className="flex flex-wrap flex-col lg:flex-row items-center md:justify-center gap-10 lg:gap-1 xl:gap-4 my-10 py-4 wrap">
-      <BooksByGenre books={books.sciFi} genre="Science Fiction" loading={isLoading}/>
-      <BooksByGenre books={books.fable} genre="Fable" loading={isLoading}/>
-      <BooksByGenre books={books.uncategorized} genre="Uncategorized" loading={isLoading}/>
+    <section className="flex flex-col items-center gap-5 wrap">
+      {
+        booksByGenre?.map(i => (
+          <BooksByGenre key={i.genre_id} items={i} loading={isLoading}/>
+        ))
+      }
     </section>
 
     <article className="my-10 md:p-4 max-w-full lg:max-w-[940px] xl:max-w-[1140px] 2xl:max-w-[1510px] bg-bland rounded shadow-md wrap">
@@ -260,7 +260,5 @@ function Home () {
 export default Home;
 
 BooksByGenre.propTypes = {
-  books: PropTypes.array.isRequired,
-  title: PropTypes.string.isRequired,
-  loading: PropTypes.bool
+  items: PropTypes.object.isRequired
 };

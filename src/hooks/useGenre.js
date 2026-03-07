@@ -49,7 +49,7 @@ function useGenre({ selectedGenres = [], genre = null, many = false } = {}) {
     getGenre({ genre })
       .then(data => {
 
-        if (isMounted) setSingleGenre(data);
+        if (isMounted) setSingleGenre(data || null);
       
       }).catch((error) => {
         if (!error.response) {
