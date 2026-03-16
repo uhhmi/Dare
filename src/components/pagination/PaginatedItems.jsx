@@ -63,7 +63,7 @@ const PaginatedItems = memo(({ items, source }) => {
                 book={book}
                 isCollected={collectedIds.has(book.id)}
                 onToggleCollect={handleCollectIds}
-              /> 
+              />
             ))
           }
         </ul>

@@ -7,6 +7,7 @@ import { CollectIcon } from "./icons/UIcons.jsx";
 
 import axiosInstance from "../../services/axios/axios.js";
 
+import useAuth from "../../hooks/useAuth.js"
 import useMessage from "../../hooks/ui/useMessages.js";
 
 import PropTypes from "prop-types";
@@ -70,6 +71,8 @@ export const RecordBook = ({ book, onSelect, selected, recording }) => {
 export const CollectBook = ({ book, isCollected, onToggleCollect }) => {
   const [ isLoading, setIsLoading ] = useState(false);
   const { t } = useTranslation();
+
+  const { isAuthenticated } = useAuth();
   const { showMessage } = useMessage();
 
   const toggleCollect = async () => {
@@ -151,7 +154,12 @@ export const CollectBook = ({ book, isCollected, onToggleCollect }) => {
       className="self-end mt-auto md:absolute md:bottom-0 md:right-0 md:p-2
         md:hover:cursor-pointer md:hover:scale-105 transition-transform duration-300 ease-in-out"
     >
-      <CollectIcon isCollected={isCollected} loading={isLoading}/>
+      {
+        isAuthenticated 
+          ? <CollectIcon isCollected={isCollected} loading={isLoading}/>
+          : ""
+      }
+      
     </button>
   </li>
 };

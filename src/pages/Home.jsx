@@ -18,17 +18,49 @@ import useVisible from "../hooks/ui/useVisible.js";
 
 import PropTypes from "prop-types";
 
-const BooksByGenre = ({ items, loading }) => {
+const BooksByGenre = ({ items, loading, isDevice }) => {
+  const bookListRef = useRef(null);
 
-  return <article className="overflow-x-auto overflow-y-hidden scroll-smooth py-2 w-full h-[420px]"
+  const scrollBooks = (direction) => {
+    if (bookListRef.current) {
+      bookListRef.current.scrollBy({
+        left: direction === "left" ? -200 : 200,
+        behavior: "smooth"
+      });
+    }
+  };
+
+  return <article className="overflow-x-auto overflow-y-hidden scroll-smooth py-2 w-full h-[450px]"
     style={{ 
       backgroundImage: `url(${import.meta.env.VITE_BACKEND_URL}${items.genre_picture})`,
-
+      backgroundSize: "contain"
     }}
   >
     <h3 className="mx-auto my-2 px-4 py-2 size-fit bg-blando-100 font-Ballet text-center text-bland-shadow text-3xl rounded shadow">{items.genre_name}</h3>
-    <ul className={`relative overflow-x-auto scroll-smooth flex items-center
-      gap-4 p-2 sm:p-4 min-h-80 bg-transparent ${ !loading && items.books?.length > 0 ? "backdrop-blur-xs rounded shadow-md" : ""}`}>
+    { !isDevice &&
+      <div className="flex justify-end gap-2 p-2 m-2">
+        <span
+          className="p-2 bg-blando-300 rounded shadow shadow-bland-shadow/20 hover:shadow-md hover:cursor-pointer transition-shadow duration-300 ease-in-out"
+          onClick={() => scrollBooks("left")}
+        >
+          <ArrowIcon direction="left"/>
+        </span>
+        <span
+          className="p-2 bg-blando-300 rounded shadow shadow-bland-shadow/20 hover:shadow-md hover:cursor-pointer transition-shadow duration-300 ease-in-out"
+          onClick={() => scrollBooks("right")}
+        >
+          <ArrowIcon direction="right" />  
+        </span>  
+      </div>
+    }
+    <ul
+      ref={bookListRef}
+      className={`relative overflow-x-auto scroll-smooth flex items-center
+        gap-4 p-2 sm:p-4 min-h-80 bg-transparent 
+        ${ !loading && items.books?.length > 0 ? "backdrop-blur-xs rounded shadow-md" : ""}
+        ${ !isDevice && "scrollbar-hidden"}
+      `}
+    >
       { 
         items.books?.map(book => (
           <Link key={book.id} to={`/book/${book.slug}`}>
@@ -161,7 +193,7 @@ function Home () {
     <section className="flex flex-col items-center gap-5 wrap">
       {
         booksByGenre?.map(i => (
-          <BooksByGenre key={i.genre_id} items={i} loading={isLoading}/>
+          <BooksByGenre key={i.genre_id} items={i} loading={isLoading} isDevice={isDevice}/>
         ))
       }
     </section>
