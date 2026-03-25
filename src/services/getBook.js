@@ -4,7 +4,7 @@ async function getBook ({ book }) {
   if (!book) throw new Error("not slug passed")
 
   try {
-    const res = await axiosInstance.get(`book/${book}/`);
+    const res = await axiosInstance.get(`/book/${book}/`);
     const bookData = res?.data;
     return {
       book: {

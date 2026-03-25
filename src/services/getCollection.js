@@ -1,7 +1,7 @@
 import axiosInstance from "./axios/axios.js";
 
 const getCollection = () => {
-  return axiosInstance.get("book/collection/")
+  return axiosInstance.get("/book/collection/")
     .then(response => {
       if (!Array.isArray(response.data)) {
         throw new Error("Expected an array of items");

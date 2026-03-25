@@ -1,7 +1,7 @@
 import axiosInstance from "./axios/axios.js"
 
 const getAuthor = ({ author }) => {
-  return axiosInstance.get(`book/author/${author}/`)
+  return axiosInstance.get(`/book/author/${author}/`)
     .then(res => {
       if (res.status !== 200) {
         throw new Error("Request has not been successful");

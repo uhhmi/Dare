@@ -66,13 +66,13 @@ export function useRecords({ bookId = null } = {}) {
   const saveRecord = useCallback(({ id, title, subtitle, paragraph, pin, book_id }) => {
     const data = { title, subtitle, paragraph, pin, book_id };
     const action = id ? "patch" : "post";
-    const url = id ? `comments/${id}/` : `comments/`;
+    const url = id ? `/comments/${id}/` : `/comments/`;
 
     return axiosInstance[action](url, data);
   }, []);
 
   const deleteRecord = useCallback(({ id }) => {
-    return axiosInstance.delete(`comments/${id}/`);
+    return axiosInstance.delete(`/comments/${id}/`);
   }, []);
 
   const modalRecords = useMemo(() => {

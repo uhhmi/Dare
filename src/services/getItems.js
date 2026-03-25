@@ -14,7 +14,7 @@ const getItems = async ({ search, queryName = "search", simple = true } = {}) =>
   const params = buildParams(search, simple);
 
   try {
-    const res = await axiosInstance.get(`book/items/`, {
+    const res = await axiosInstance.get(`/book/items/`, {
       params,
       paramsSerializer: (params) => qs.stringify(params, { arrayFormat: "repeat" }),
     });

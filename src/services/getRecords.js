@@ -1,7 +1,7 @@
 import axiosInstance from "./axios/axios.js"
 
 const getRecords = () => {
-  return axiosInstance.get("comments/")
+  return axiosInstance.get("/comments/")
     .then(response => {
       if (!Array.isArray(response.data)) {
         throw new Error("Expected an array of records");

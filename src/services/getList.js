@@ -2,7 +2,7 @@ import axiosInstance from "./axios/axios";
 
 async function getBooksByGenre () {
   try {
-    const response = await axiosInstance.get("book/list/");
+    const response = await axiosInstance.get("/book/list/");
     const data = response?.data;
     return data?.map(i => ({
       genre_id: i.genre_id,

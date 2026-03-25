@@ -20,7 +20,7 @@ const BookComponent = ({ data, isAuthenticated }) => {
     setIsCollected(newStatus);
 
     if (!currentStatus) {
-      axiosInstance.post("book/collect/", {
+      axiosInstance.post("/book/collect/", {
         book_id: itemId,
       }).then(() => {
         setIsCollected(true);
@@ -28,7 +28,7 @@ const BookComponent = ({ data, isAuthenticated }) => {
         setIsCollected(currentStatus);
       });
     } else {
-      axiosInstance.delete(`book/collect/${itemId}/delete/`)
+      axiosInstance.delete(`/book/collect/${itemId}/delete/`)
         .then(() => {
           setIsCollected(false);
         }).catch(() => {

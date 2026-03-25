@@ -39,8 +39,8 @@ function useAuth() {
       }
 
       const endpoint = provider
-        ? "authentication/convert-token/"
-        : "authentication/token/";
+        ? "/authentication/convert-token/"
+        : "/authentication/token/";
 
       const res = await axiosInstance.post(endpoint, loginCredentials);
 
@@ -76,7 +76,7 @@ function useAuth() {
   }, []);
 
   const register = useCallback(({ data }) => {
-    axiosInstance.post("authentication/create/", {
+    axiosInstance.post("/authentication/create/", {
       email: data.register_email,
       password: data.register_password
     }).then(res => {
@@ -107,7 +107,7 @@ function useAuth() {
   
   const revokeAuth = useCallback(async () => {
     try {
-      const res = await axiosInstance.post("authentication/revoke/", {
+      const res = await axiosInstance.post("/authentication/revoke/", {
         token_type_hint: "refresh_token",
         client_id: import.meta.env.VITE_CLIENT_ID
       })

@@ -84,7 +84,7 @@ export const CollectBook = ({ book, isCollected, onToggleCollect }) => {
 
       if (!isCollected) {
         const res = await axiosInstance.post(
-          "book/collect/",
+          "/book/collect/",
           { book_id: book.id },
           { signal: controller.signal }
         );
@@ -92,7 +92,7 @@ export const CollectBook = ({ book, isCollected, onToggleCollect }) => {
 
       } else {
         const res = await axiosInstance.delete(
-          `book/collect/${book.id}/delete/`,
+          `/book/collect/${book.id}/delete/`,
           { signal: controller.signal }
         );
         if (res.status === 204) onToggleCollect(book.id);

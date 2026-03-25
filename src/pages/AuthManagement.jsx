@@ -1,6 +1,5 @@
 import AuthType from "../components/auth/AuthType.jsx";
 
-// import axiosInstance from "../services/axios.js"
 import MessageContainer from "../components/utils/Message.jsx";
 
 import useManagement from "../hooks/useManagement.js";
