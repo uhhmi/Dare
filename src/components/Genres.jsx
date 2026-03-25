@@ -49,7 +49,7 @@ export const GenreComponent = ({ genre, data, onChangeStatus, onChangeLanguage }
 export const GenresList = ({ genres }) => {
   return <ul className="flex flex-col sm:flex-row sm:flex-wrap sm:justify-evenly gap-15 my-10">
     { genres.map( (genre) => (
-        <GenreBanner key={genre.id} banner={genre.banner} name={genre.name} slug={genre.slug} />
+        <GenreBanner key={genre.id} banner={genre.banner} name={genre.name} description={genre.description} slug={genre.slug} />
     ))
     }
   </ul>

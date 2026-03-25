@@ -140,3 +140,7 @@ FormFields.propTypes = {
   type: PropTypes.string.isRequired,
   inputs: PropTypes.array.isRequired
 };
+
+Header.propTypes = {
+  type: PropTypes.string.isRequired
+};

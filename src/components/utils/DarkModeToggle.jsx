@@ -21,7 +21,6 @@ const DarkModeToggle = () => {
     <span className={`p-1`}><MoonIcon /></span>
     
   </button>
-
 };
 
 export default DarkModeToggle;

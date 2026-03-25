@@ -174,7 +174,7 @@ export const GenreItem = ({ picture, name, slug }) => {
   </Link>  
 };
 
-export const GenreBanner = ({ banner, name, slug }) => {
+export const GenreBanner = ({ banner, name, description, slug }) => {
   const bannerGroup = useRef(null);
   const [isTouched, setIsTouched] = useState(false);
 
@@ -223,7 +223,7 @@ export const GenreBanner = ({ banner, name, slug }) => {
         {name}
       </h2>
       <p className="font-Manjari text-sm text-bland-shadow/60">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Duis tristique enim odio, eget varius lacus venenatis in. Maecenas feugiat diam  
+        {description}  
       </p>
     </div>
   </Link>
@@ -325,6 +325,7 @@ GenreItem.propTypes = {
 GenreBanner.propTypes = {
   banner: PropTypes.string,
   name: PropTypes.string,
+  description: PropTypes.string,
   slug: PropTypes.string
 };
 

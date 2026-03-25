@@ -12,6 +12,7 @@ export const getGenres = ({ limit = 0 } = {}) => {
       return data.map(cat => ({
         id: cat.id,
         name: cat.name,
+        description: cat.description,
         slug: cat.slug,
         picture: cat.picture,
         banner: cat.banner
