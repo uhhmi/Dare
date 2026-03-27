@@ -22,6 +22,12 @@ import PropTypes from "prop-types";
 const BooksByGenre = ({ items, loading, isDevice }) => {
   const bookListRef = useRef(null);
 
+  const imageUrl = items.genre_picture
+    ? (items.genre_picture.startsWith("http")
+        ? items.genre_picture
+        : `${import.meta.env.VITE_BACKEND_URL}${items.genre_picture}`)
+    : null;
+
   const scrollBooks = (direction) => {
     if (bookListRef.current) {
       bookListRef.current.scrollBy({
@@ -32,9 +38,11 @@ const BooksByGenre = ({ items, loading, isDevice }) => {
   };
 
   return <article className="overflow-x-auto overflow-y-hidden scroll-smooth py-2 w-full h-[450px]"
-    style={{ 
-      backgroundImage: `url(${import.meta.env.VITE_BACKEND_URL}${items.genre_picture})`,
-      backgroundSize: "contain"
+    style={{
+      backgroundImage: imageUrl ? `url(${imageUrl})` : "none",
+      backgroundSize: "contain",
+      backgroundPosition: "center",
+      
     }}
   >
     <h3 className="mx-auto my-2 px-4 py-2 size-fit bg-blando-100 font-Ballet text-center text-bland-shadow text-3xl rounded shadow">{items.genre_name}</h3>
