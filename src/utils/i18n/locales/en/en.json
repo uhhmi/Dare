@@ -24,14 +24,27 @@
 
   "homeFeatures": "Sign up for free to access all tools and features.",
 
+  "homeRenderSleep1": "Good morning, good afternoon, and good evening. Just a quick note:" ,
+  "homeRenderSleep2": "This page is served through Render.",
+  "homeRenderSleep3": "If you notice a warning message or a delay",
+  "homeRenderSleep4": "it’s most likely because the server is waking up from sleep.",
+  "homeRenderSleep5": "Please be patient — it should be up and running in a few minutes.",
+  
   "featureCollectTitle": "Add your favorite books to your personal collection.",
   "featureCollectParagraph": "Collect your favorite books for easy access whenever you want. Search by your favorite genres and discover new books, or use the search bar to find a specific book.",
   "featureRecordTitle": "Access your book collection to make notes.",
   "featureRecordParagraph": "Track your reading progress and jot down your thoughts and reflections on the books you've read. Keep a record of the books you've read and those you want to read in the future.",
+  
+  "featureException": "Dare works perfectly even without these features — you can read books without creating an account.",
+
+  "aboutDare": "About Dare",
+  "privacy": "Privacy",
+  "contact": "Contact",
 
   "footerExcerpt1": "Dare is a project focused on the storage and consumption of books in digital format.",
   "footerExcerpt2": "Part of this project aims to test and explore the capabilities of React framework.",
   "footerExcerpt3": "There is no profit motive behind this project.",
+  
   "footerExcerpt4": "Although Dare has a registration system, its use is not mandatory or necessary.",
   "footerExcerpt5": "Your personal information is not required to access the site, only an email field which uses this format",
   "footerExcerpt6": "You can even use an email that is not registered with any conventional providers like Gmail, Yahoo, Outlook, etc...",

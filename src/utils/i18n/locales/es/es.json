@@ -23,10 +23,23 @@
   "homeGenres": "Navegue y encuentre libros nuevos de sus <1>generos</1> favoritos",
 
   "homeFeatures": "Regístrese gratis para desbloquear todas las herramientas y características.",
+  
+  "homeRenderSleep1": "Buenos días, buenas tardes y buenas noches. Un pequeño recordatorio:" ,
+  "homeRenderSleep2": "esta pagina es servida a traves de los servicios de Render",
+  "homeRenderSleep3": "si notas un <1>mensaje de advertencia o retraso</1>",
+  "homeRenderSleep4": "lo más probable es que el server este despertando de su siesta.",
+  "homeRenderSleep5": "Por favor ten paciencia en unos minutos estará listo y funcionando.",
+
   "featureCollectTitle": "Añada sus libros favoritos a su colección personal.",
   "featureCollectParagraph": "Colecciona tus libros favoritos para tener acceso fácil a ellos cuando lo desees. Busca por tus géneros favoritos y descubre nuevos libros, o usa la barra de búsqueda para encontrar un libro específico.",
   "featureRecordTitle": "Acceda a su colección de libros para hacer anotaciones.",
   "featureRecordParagraph": "Realice un seguimiento de su progreso de lectura y anote sus pensamientos y reflexiones sobre los libros que ha leído. Mantenga un registro de los libros que ha leído y los que desea leer en el futuro.",
+
+  "featureException": "Dare funciona perfectamente sin estas características; puedes leer libros sin necesidad de registrarte.",
+
+  "aboutDare": "Acerca de Dare",
+  "privacy": "Privacidad",
+  "contact": "Contacto",
 
   "footerExcerpt1": "Dare es un proyecto orientado al almacenamiento y consumo de libros de forma digital.",
   "footerExcerpt2": "Parte de este proyecto lleva detrás la intencion de probar y testear las capacidades de react framework",

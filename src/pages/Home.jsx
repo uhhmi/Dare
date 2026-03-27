@@ -6,7 +6,8 @@ import { useTranslation } from "react-i18next";
 import { AddIcon, ArrowIcon, CollectIcon, RecordIcon } from "../components/utils/icons/UIcons.jsx";
 import { SimpleBook, GenreItem } from "../components/utils/Items&Rows.jsx"
 import { SearchBar } from "../components/utils/Search.jsx";
-import { HomeBooks, NotFound } from "../components/utils/icons/UxIcons.jsx";
+import { HomeBooks, NotFound, WomanWakingUpIcon } from "../components/utils/icons/UxIcons.jsx";
+import { WarningIcon } from "../components/utils/icons/UIcons.jsx";
 import Loading from "../components/utils/Loading.jsx";
 
 import useMessages from "../hooks/ui/useMessages.js";
@@ -173,9 +174,28 @@ function Home () {
       </section>
     </div>
 
-    <article className="my-10 p-4 size-fit bg-bland font-Manjari text-center md:text-lg text-bland-shadow/80 md:base_border wrap">
+    <article className="flex flex-col md:flex-row items-center gap-5 my-10 p-5 size-fit bg-bland font-Manjari text-center md:text-lg text-bland-shadow/80 md:base_border wrap">
+      <WomanWakingUpIcon />  
+      <div>
+        <p>{t("homeRenderSleep1")}</p>
+        <p>{t("homeRenderSleep2")}</p>
+        <div className="flex justify-center gap-2 m-2 p-4 bg-amber-500 font-Funnel rounded-md shadow-lg">
+          <WarningIcon/>
+          <p>
+            <Trans i18nKey="homeRenderSleep3">
+              If you notice a <strong>warning message or a delay</strong>
+            </Trans>
+          </p>
+        </div>
         
-        <h3>{t("homeInspired")}<strong className="text-morpho-100">Internet Archive & Project Gutenberg</strong></h3>
+        <p>{t("homeRenderSleep4")}</p>
+        <p>{t("homeRenderSleep5")}</p>
+      </div>
+    </article>
+
+    <article className="my-10 p-5 size-fit bg-bland font-Manjari text-center md:text-lg text-bland-shadow/80 md:base_border wrap">
+        
+        <h3>{t("homeInspired")}<strong className="text-morpho-100"> Internet Archive & Project Gutenberg</strong></h3>
         <p>{t("homeDedicatory")}</p>
         <p>{t("homeRecomendation")}</p>
 
@@ -274,7 +294,9 @@ function Home () {
           </video>
         </div>
       </article>
-      <p className="p-2 m-2 bg-blando-100 font-Manjari font-bold text-sm text-center text-bland-shadow rounded shadow">Dare es completamente funcional sin estas caracteristicas así que puede leer sus libros incluso sin registrarse.</p>
+      <p className="p-2 m-2 bg-blando-100 font-Manjari font-bold text-sm text-center text-bland-shadow rounded shadow">
+        {t("featureException")}
+      </p>
     </section>
 
     <span className={`fixed bottom-5 right-5 z-20 p-1 size-12 
