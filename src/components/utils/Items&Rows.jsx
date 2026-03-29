@@ -23,6 +23,7 @@ export const SimpleBook = memo(({ book }) => {
         alt={`Book cover for ${book.title}`} 
         className="self-center size-36 object-fill"
         loading="lazy"
+        decoding="async"
       />
       <div className="flex flex-col">
         <h3 className="font-Funnel text-xs md:text-base text-bland-shadow leading-5 line-clamp-2 ">{book.title}</h3>
@@ -56,6 +57,7 @@ export const RecordBook = ({ book, onSelect, selected, recording }) => {
         alt={`Book cover for ${book.title}`} 
         className="self-center size-36 object-fill"
         loading="lazy"
+        decoding="async"
       />
       <div className="flex flex-col">
         <h3 className="font-Funnel text-xs md:text-base text-bland-shadow leading-5 line-clamp-2 ">{book.title}</h3>
@@ -130,6 +132,7 @@ export const CollectBook = ({ book, isCollected, onToggleCollect }) => {
         alt={`Cover of ${book.title}`} 
         className="self-center w-full h-48 object-fit"
         loading="lazy"
+        decoding="async"
       />
 
       <h3 className="pt-1 font-Funnel text-bland-shadow leading-5 line-clamp-2 hover:scale-105 transition-transform duration-300 ease-in-out">
@@ -169,7 +172,7 @@ export const GenreItem = ({ picture, name, slug }) => {
     to={`/genre/${slug}`} 
     className="relative shrink-0 p-2 size-fit hover:bg-bland-shadow/10 hover:scale-105 transition-all duration-300 ease-in-out rounded"
   >
-    <img src={picture} alt={`${name}`} className="size-40 rounded-md" />
+    <img src={picture} alt={`${name}`} className="size-40 rounded-md" loading="lazy" decoding="async" />
     <h4 className="absolute bottom-2 p-2 w-[92%] bg-blando-300 font-bold font-Manjari text-center text-bland-shadow/80 shadow-lg rounded rounded-tl-3xl">{name}</h4>
   </Link>  
 };
@@ -208,11 +211,13 @@ export const GenreBanner = ({ banner, name, description, slug }) => {
     ref={bannerGroup}
   >
     <img 
-      src={banner || "/images/Terra.jpg"} 
+      src={banner}
       alt={`Banner for ${name}`} 
       className={`w-full h-60 rounded transition-transform duration-300 ease-in-out ${
         isTouched ? 'grayscale-0' : "grayscale-[30%] hover:grayscale-0"
       }`}
+      loading="lazy"
+      decoding="async"
     />
     <div className={`absolute m-1 p-2 bg-blando-300 w-[95%] rounded shadow-md 
       -translate-y-20 transition-transform duration-300 ease-in-out group-hover:scale-105 ${

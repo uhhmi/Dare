@@ -1,10 +1,11 @@
 import { useLocation, Outlet } from "react-router-dom";
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, lazy } from "react";
 
 import Nav from "./Nav.jsx";
-import Aside from "./Aside/Aside.jsx";
 import Footer from "./Footer.jsx";
 import MessageContainer from "../Message.jsx";
+
+const Aside = lazy(() => import("./Aside/Aside.jsx"));
 
 import useAuth from "../../../hooks/useAuth.js";
 import useMessages from "../../../hooks/ui/useMessages.js";

@@ -6,11 +6,13 @@ import { useTranslation } from "react-i18next";
 import { AddIcon, ArrowIcon, CollectIcon, RecordIcon } from "../components/utils/icons/UIcons.jsx";
 import { SimpleBook, GenreItem } from "../components/utils/Items&Rows.jsx"
 import { SearchBar } from "../components/utils/Search.jsx";
-import { HomeBooks, NotFound, WomanWakingUpIcon } from "../components/utils/icons/UxIcons.jsx";
+import { HomeBooks, WomanWakingUpIcon } from "../components/utils/icons/UxIcons.jsx";
+import { OrigamiHeartIcon } from "../components/utils/icons/UxPins.jsx";
 import { WarningIcon } from "../components/utils/icons/UIcons.jsx";
 import Loading from "../components/utils/Loading.jsx";
 
 import useMessages from "../hooks/ui/useMessages.js";
+import useLazyLoad from "../hooks/ui/useLazyLoad.js";
 
 import { getGenres } from "../services/getGenre.js";
 import getBooksByGenre from "../services/getList.js";
@@ -20,7 +22,29 @@ import useVisible from "../hooks/ui/useVisible.js";
 import PropTypes from "prop-types";
 
 const BooksByGenre = ({ items, loading, isDevice }) => {
+
+  const [ isVisible, setIsVisible ] = useState(false);
+
+  const ref = useRef(null);
   const bookListRef = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1,
+        rootMargin: "150px"
+      }
+    );
+
+    if (ref.current) observer.observe(ref.current);
+
+    return () => observer.disconnect();
+  }, []);
 
   const imageUrl = items.genre_picture
     ? (items.genre_picture.startsWith("http")
@@ -37,16 +61,20 @@ const BooksByGenre = ({ items, loading, isDevice }) => {
     }
   };
 
-  return <article className="overflow-x-auto overflow-y-hidden scroll-smooth py-2 w-full h-[450px]"
+  return <article 
+    ref={ref}
+    className="overflow-x-auto overflow-y-hidden scroll-smooth py-2 w-full h-[470px]"
     style={{
-      backgroundImage: imageUrl ? `url(${imageUrl})` : "none",
+      backgroundColor: "#FBF8EF",
+      backgroundImage: isVisible && imageUrl ? `url(${imageUrl})` : "none",
       backgroundSize: "contain",
       backgroundPosition: "center",
       
     }}
   >
     <h3 className="mx-auto my-2 px-4 py-2 size-fit bg-blando-100 font-Ballet text-center text-bland-shadow text-3xl rounded shadow">{items.genre_name}</h3>
-    { !isDevice &&
+    
+    <div className={isDevice ? "flex flex-col-reverse" : ""}>
       <div className="flex justify-end gap-2 p-2 m-2">
         <span
           className="p-2 bg-blando-300 rounded shadow shadow-bland-shadow/20 hover:shadow-md hover:cursor-pointer transition-shadow duration-300 ease-in-out"
@@ -61,23 +89,25 @@ const BooksByGenre = ({ items, loading, isDevice }) => {
           <ArrowIcon direction="right" />  
         </span>  
       </div>
-    }
-    <ul
-      ref={bookListRef}
-      className={`relative overflow-x-auto scroll-smooth flex items-center
-        gap-4 p-2 sm:p-4 min-h-80 bg-transparent 
-        ${ !loading && items.books?.length > 0 ? "backdrop-blur-xs rounded shadow-md" : ""}
-        ${ !isDevice && "scrollbar-hidden"}
-      `}
-    >
-      { 
-        items.books?.map(book => (
-          <Link key={book.id} to={`/book/${book.slug}`}>
-            <SimpleBook book={book} />
-          </Link>
-        ))
-      }
-    </ul>
+      
+      <ul
+        ref={bookListRef}
+        className={`relative overflow-x-auto flex items-center
+          scrollbar-hidden scroll-smooth 
+          gap-4 p-2 sm:p-4 min-h-80 bg-transparent 
+          ${ !loading && items.books?.length > 0 ? "backdrop-blur-xs rounded shadow-md" : ""}
+        `}
+      >
+        { 
+          items.books?.map(book => (
+            <Link key={book.id} to={`/book/${book.slug}`}>
+              <SimpleBook book={book} />
+            </Link>
+          ))
+        }
+      </ul>
+    </div>
+    
   </article>
 };
 
@@ -89,6 +119,9 @@ function Home () {
   const [ booksByGenre, setBooksByGenre ] = useState([]);
   const [ genres, setGenres ] = useState([]);
   const [ isLoading, setIsLoading ] = useState(false);
+
+  const { ref: collectRef, isVisible: collectVisible } = useLazyLoad();
+  const { ref: recordRef, isVisible: recordVisible } = useLazyLoad();
 
   const visible = useVisible();
 
@@ -232,25 +265,25 @@ function Home () {
           Browse and find new books from your favorite <strong>genres</strong>
         </Trans>
       </h3>
-      { !isDevice &&
-        <div className="flex justify-end gap-2 p-2 m-2">
-          <span
-            className="p-2 bg-blando-300 rounded shadow shadow-bland-shadow/20 hover:shadow-md hover:cursor-pointer transition-shadow duration-300 ease-in-out"
-            onClick={() => scrollGenres("left")}
-          >
-            <ArrowIcon direction="left"/>
-          </span>
-          <span
-            className="p-2 bg-blando-300 rounded shadow shadow-bland-shadow/20 hover:shadow-md hover:cursor-pointer transition-shadow duration-300 ease-in-out"
-            onClick={() => scrollGenres("right")}
-          >
-            <ArrowIcon direction="right" />  
-          </span>  
-        </div>
-      }
+     
+      <div className="flex justify-end gap-2 p-2 m-2">
+        <span
+          className="p-2 bg-blando-300 rounded shadow shadow-bland-shadow/20 hover:shadow-md hover:cursor-pointer transition-shadow duration-300 ease-in-out"
+          onClick={() => scrollGenres("left")}
+        >
+          <ArrowIcon direction="left"/>
+        </span>
+        <span
+          className="p-2 bg-blando-300 rounded shadow shadow-bland-shadow/20 hover:shadow-md hover:cursor-pointer transition-shadow duration-300 ease-in-out"
+          onClick={() => scrollGenres("right")}
+        >
+          <ArrowIcon direction="right" />  
+        </span>  
+      </div>
+      
       <ul
         ref={genreListRef}
-        className={`relative flex flex-nowrap overflow-x-auto gap-2 p-2 min-h-40 ${ !isDevice && "scrollbar-hidden"}`}
+        className={`relative flex flex-nowrap overflow-x-auto gap-2 p-2 min-h-40 scrollbar-hidden`}
       >
         { isLoading
             ? <Loading />
@@ -284,8 +317,18 @@ function Home () {
             </h4>
             <p className="m-2 text-center lg:text-lg">{t("featureCollectParagraph")}</p>
           </div>
-          <video autoPlay muted loop playsInline className="p-2 bg-blando-100 rounded shadow">
-            <source src={getVideoSrc("Collect")}/>
+          <video
+            ref={collectRef} 
+            muted 
+            loop 
+            playsInline
+            preload="none"
+            autoPlay={collectVisible}
+            className="p-2 bg-blando-100 rounded shadow"
+          >
+            { collectVisible && (
+              <source src={getVideoSrc("Collect")} />
+            )}
           </video>
         </div>
 
@@ -297,8 +340,18 @@ function Home () {
             </h4>
             <p className="m-2 text-center lg:text-lg">{t("featureRecordParagraph")}</p>
           </div>
-          <video autoPlay muted loop playsInline className="p-2 bg-blando-100 rounded shadow">
-            <source src={getVideoSrc("Record")}/>
+          <video
+            ref={recordRef} 
+            muted 
+            loop 
+            playsInline
+            preload="none"
+            autoPlay={recordVisible}
+            className="p-2 bg-blando-100 rounded shadow"
+          >
+            { recordVisible && (
+              <source src={getVideoSrc("Record")} />
+            )}
           </video>
         </div>
       </article>
@@ -307,14 +360,15 @@ function Home () {
       </p>
     </section>
 
-    <span className={`fixed bottom-5 right-5 z-20 p-1 size-12 
+    <Link
+      to="/thanks"
+      className={`fixed bottom-5 right-5 z-20 flex size-12 
       bg-radial from-emerald-500 via-emerald-400 to-emerald-300 rounded-full shadow
       hover:scale-105 ${visible ? "translate-y-0" : "translate-y-20"}
-      transition-transform duration-300 ease-in-out`}>
-      <Link to="/thanks">
-        <NotFound home/>
-      </Link>
-    </span>
+      transition-transform duration-300 ease-in-out`}
+    >
+      <OrigamiHeartIcon />
+    </Link>
 </>
   
 };
