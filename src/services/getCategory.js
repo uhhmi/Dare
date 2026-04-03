@@ -1,33 +1,10 @@
 import axiosInstance from "./axios/axios.js"
 
-export const getGenres = ({ limit = 0 } = {}) => {
-  return axiosInstance.get(`/book/genres/${limit}/`)
-    .then(response => {
-      if (!Array.isArray(response.data)) {
-        throw new Error("Expected an array of genres");
-      }
-      return response.data;
-    })
-    .then(data => {
-      return data.map(cat => ({
-        id: cat.id,
-        name: cat.name,
-        description: cat.description,
-        slug: cat.slug,
-        picture: cat.picture,
-        banner: cat.banner
-      }));
-    })
-    .catch(err => {
-      return Promise.reject(err);
-    });
-};
-
-export const getGenre = ({ genre }) => {
-  return axiosInstance.get(`/book/genre/${genre}`)
+const getCategory = ({ category }) => {
+  return axiosInstance.get(`/book/category/${category}`)
     .then(response => {
       if (!response.data || typeof response.data !== 'object') {
-        throw new Error("Expected a single genre object");
+        throw new Error("Expected a single category object");
       }
       return response.data;
     }).then(data => {
@@ -35,6 +12,7 @@ export const getGenre = ({ genre }) => {
         id: data.id,
         name: data.name,
         slug: data.slug,
+        is_active: data.is_active,
         picture: data.picture,
         picture_title: data.picture_title,
         picture_author: data.picture_author,
@@ -49,9 +27,13 @@ export const getGenre = ({ genre }) => {
         banner_license: data.banner_license,
         banner_license_url: data.banner_license_url,
         banner_extra_data: data.banner_extra_data
+        // parent and related_genres will later be included for a better ui
+        // when implementing remember themes and formats do not have those.
       }
     })
     .catch(err => {
       return Promise.reject(err);
     });
 };
+
+export default getCategory;

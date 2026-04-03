@@ -7,7 +7,7 @@ async function getBooksByGenre () {
     return data?.map(i => ({
       genre_id: i.genre_id,
       genre_name: i.genre_name,
-      genre_picture: i.genre_picture,
+      genre_banner: i.genre_banner,
       books: i.books
     }))
   } catch (err) {

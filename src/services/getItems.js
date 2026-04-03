@@ -1,43 +1,14 @@
 import axiosInstance from "./axios/axios.js";
-import qs from "qs";
 
-const paramBuilders = {
-  search: (search, simple) => ({ search, simple }),
-  genre: (search, simple) => ({ genre: Array.isArray(search) ? search : [search], simple }),
-  author: (search, simple) => ({ author: search, simple }),
-};
-
-const getItems = async ({ search, queryName = "search", simple = true } = {}) => {
+const getItems = async ({ search }) => {
   if (!search) return { books: [], authors: [], genres: [] };
 
-  const buildParams = paramBuilders[queryName] || paramBuilders.search;
-  const params = buildParams(search, simple);
-
   try {
-    const res = await axiosInstance.get(`/book/items/`, {
-      params,
-      paramsSerializer: (params) => qs.stringify(params, { arrayFormat: "repeat" }),
+    const res = await axiosInstance.get(`/book/items`, {
+      params: { search }
     });
 
     const items = res.data;
-
-    if (simple) {
-      return {
-        books: (items.books ?? []).map(book => ({
-          id: book.id,
-          title: book.title,
-          cover: book.cover,
-          release: book.release,
-          slug: book.slug,
-          language: book.language.language,
-          genres: book.genres,
-          author: book.author,
-          is_collected: book.is_collected,
-        })),
-        authors: [],
-        genres: [],
-      };
-    }
 
     return {
       books: (items.books ?? []).map(book => ({
@@ -46,11 +17,15 @@ const getItems = async ({ search, queryName = "search", simple = true } = {}) =>
         cover: book.cover,
         release: book.release,
         slug: book.slug,
-        author: book.author,
+        author: {
+          id: book.author.id,
+          name: book.author.name,
+          slug: book.author.slug
+        },
       })),
       authors: (items.authors ?? []).map(author => ({
         id: author.id,
-        name: author.author,
+        name: author.name,
         slug: author.slug,
         picture: author.picture,
         birth_date: author.birth_date,
@@ -61,12 +36,14 @@ const getItems = async ({ search, queryName = "search", simple = true } = {}) =>
         name: genre.name,
         slug: genre.slug,
         picture: genre.picture,
+        // could have access to banner or description 
+        // but for this request purpose are not neccesary
         is_active: genre.is_active,
       })),
     };
 
   } catch (err) {
-    throw new Error(err);
+    throw err.response?.data || err;
   }
 };
 

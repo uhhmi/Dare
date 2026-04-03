@@ -19,15 +19,23 @@ async function getBook ({ book }) {
         is_collected: bookData.is_collected
       },
       author : {
-        author: bookData.author.author,
+        name: bookData.author.name,
         slug: bookData.author.slug
       },
       language : {
         language: bookData.language.language,
         slug: bookData.language.slug
       },
-      main_genre: bookData.main_genre,
-      genres: bookData.genres
+      format: {
+        name: bookData.format.name,
+        slug: bookData.format.slug
+      },
+      main_genre: {
+        name: bookData.main_genre.name,
+        slug: bookData.main_genre.slug
+      },
+      genres: bookData.genres,
+      themes: bookData.themes
     }
   } catch (err) {
     throw new Error(err);

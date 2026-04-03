@@ -127,7 +127,10 @@
   "born": "Nacimiento",
   "died": "Fallecimiento",
   "nationality": "Nacionalidad",
-  "genres": "Genres",
+  "genres": "Generos",
+  "themes": "Temas",
+  "format": "Formato",
+  "formats": "Formatos",
 
   "search": "Buscar",
   

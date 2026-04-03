@@ -14,7 +14,7 @@ const getCollection = () => {
         title: data.book.title,
         cover: data.book.cover,
         release: data.book.release,
-        author: data.book.author.author
+        author: data.book.author.name
       }));
     })
     .catch(err => {

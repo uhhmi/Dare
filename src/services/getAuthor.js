@@ -9,14 +9,16 @@ const getAuthor = ({ author }) => {
       return res?.data;
     })
     .then(data => {
+      console.log(data)
       return {
-        author: data.author,
+        name: data.name,
         context: data.context,
         picture: data.picture,
         born: data.birth_date,
         died: data.death_date,
         nationality: data.nationality,
-        genres: data.notable_genres
+        genres: data.notable_genres,
+        themes: data.notable_themes
       }
     })
     .catch((err) => {
