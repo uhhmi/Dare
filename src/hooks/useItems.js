@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import useMessages from "./ui/useMessages.js";
 
 import getItems from "../services/getItems.js";
+import getItemsDetail from "../services/getItemsDetail.js";
 import debounce from "../utils/debounce";
 
 const useStableArray = (array) => {
@@ -24,13 +25,16 @@ function useItems(params = {}) {
   const selectedGenres = useStableArray(incomingGenres);
   const author = useStableValue(incomingAuthor);
 
-  const [ items, setItems] = useState({ books: [], authors: [], genres: [] });
-  const [ loading, setLoading] = useState(false);
+  const [ items, setItems ] = useState({ books: [], authors: [], genres: [] });
+  const [ loading, setLoading ] = useState(false);
   const [ source, setSource ] = useState("idle");
   const [ sortStatus, setFilterStatus ] = useState("Newest");
   const [ language, setLanguage ] = useState("all");
 
   const previousSearch = useRef("");
+
+
+// Items Search
 
   useEffect(() => {
 
@@ -41,7 +45,7 @@ function useItems(params = {}) {
         setLoading(true);
         setSource("author");
 
-        const authorItems = await getItems({
+        const authorItems = await getItemsDetail({
           search: author, 
           queryName: "author" 
         });
@@ -80,7 +84,7 @@ function useItems(params = {}) {
 
     if (selectedGenres.length === 0) {
       if (source === "genre") {
-        setItems([]);
+        setItems({ books: [], authors: [], genres: [] });
         setSource("idle");
         return;
       }
@@ -91,7 +95,7 @@ function useItems(params = {}) {
         setLoading(true);
         setSource("genre");
 
-        const genreItems = await getItems({ 
+        const genreItems = await getItemsDetail({ 
           search: selectedGenres, 
           queryName: "genre" 
         });
@@ -119,15 +123,28 @@ function useItems(params = {}) {
     fetchByGenre();
   }, [selectedGenres]);
 
-  const searchItems = useCallback(async ({ search, simple }) => {
-    if (search === previousSearch.current) return;
+  const searchItems = useCallback(async ({ search, mode = "flat" }) => {
+    const normalizedSearch = search.trim().toLowerCase();
+
+    if (!normalizedSearch || normalizedSearch === previousSearch.current) return;
+
+    previousSearch.current = normalizedSearch;
 
     try {
       setLoading(true);
       setSource("search");
-      previousSearch.current = search;
-      const newItems = await getItems({ search, simple });
+      previousSearch.current = normalizedSearch;
+
+      let newItems;
+
+      if (mode === "flat") {
+        newItems = await getItems({ search }); // ItemsView
+      } else {
+        newItems = await getItemsDetail({ search }); // ItemsDetailView
+      }
+
       setItems(newItems);
+
     } catch {
       setSource("idle");
     } finally {
@@ -137,15 +154,21 @@ function useItems(params = {}) {
 
   const searchDebouncedItems = useMemo(() => debounce(searchItems, 300), [searchItems]);
 
+  useEffect(() => {
+    return () => {
+      searchDebouncedItems.cancel?.();
+    };
+  }, [searchDebouncedItems]);
+
+  // Items Filter
+
   const filterByCategory = useCallback(
     (items) => {
       if (source === "genre") return items;
 
       return selectedGenres && selectedGenres.length > 0
-        ? items.filter(item =>
-            item.genres.some(g =>
-              selectedGenres.includes(g.slug)
-            )
+        ? items.filter(book =>
+            selectedGenres.includes(book.main_genre?.slug)
           )
         : items;
     },
@@ -156,7 +179,7 @@ function useItems(params = {}) {
     (items) => {
       return language === "all"
         ? items
-        : items.filter(item => item.language === language);
+        : items.filter(book => book.language === language);
     },
     [language]
   );
@@ -183,7 +206,7 @@ function useItems(params = {}) {
 
   const filteredItems = useMemo(() => {
 
-    const books = items.books ?? [];
+    const books = Array.isArray(items.books) ? items.books : [];
 
     let filtered = [...books];
     filtered = filterByCategory(filtered);
