@@ -48,6 +48,6 @@ export default MessageContainer;
 
 Message.propTypes = {
   message: PropTypes.string.isRequired,
-  info: PropTypes.string.isRequired,
+  type: PropTypes.string.isRequired,
   isVisible: PropTypes.bool
 };

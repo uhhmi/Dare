@@ -294,7 +294,7 @@ export const ModalRecording = ({ initialRecord, cancelRecording, saveRecord, del
 
 ModalRecord.propTypes = {
   record: PropTypes.object.isRequired,
-  handle: PropTypes.func
+  onUpdate: PropTypes.func
 };
 
 ModalRecording.propTypes = {

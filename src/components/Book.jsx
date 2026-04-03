@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
-import { DataRow, GenreDataRow } from "./utils/Items&Rows.jsx";
+import { DataRow, CategoryDataRow } from "./utils/Rows.jsx";
 import { PdfIcon, BookIcon, CollectIcon } from "../components/utils/icons/UIcons.jsx";
 
 import axiosInstance from "../services/axios/axios.js";
@@ -74,11 +74,13 @@ const BookComponent = ({ data, isAuthenticated }) => {
       <table className="lg:row-start-2 lg:col-start-2 w-full min-w-xs max-w-full bg-bland dark:text-gray-300 rounded base_border">
         <tbody>  
           <DataRow headData={t("title")} data={data.book.title} />
-          <DataRow headData={t("author")} data={data.author.author} slug={data.author.slug} />
+          <DataRow headData={t("author")} data={data.author.name} slug={data.author.slug} type="author" />
           <DataRow headData={t("release")} data={data.book.release} />
           <DataRow headData={t("edition")} data={data.book.edition} />
           <DataRow headData={t("language")} data={data.language.language} />
-          <GenreDataRow headData={t("genres")} main_genre={data.main_genre} data={data.genres} />
+          <DataRow headData={t("format")} data={data.format.name} slug={data.format.slug} type="category" /> 
+          <CategoryDataRow headData={t("genres")} main_category={data.main_genre} data={data.genres} />
+          <CategoryDataRow headData={t("themes")} data={data.themes} />
         </tbody>
       </table>
     </div>

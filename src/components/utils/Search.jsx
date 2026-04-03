@@ -17,7 +17,7 @@ function List ({ items }) {
 
       { isEmpty 
       
-          ? <li className="m-2 text-neutral-500">No results found</li>
+          ? <li className="m-2 text-neutral-500">No results found traduction pending</li>
           
           : Object.entries(items)?.map(([key, value = []]) => (
               <li key={key}>
@@ -26,11 +26,11 @@ function List ({ items }) {
                   { value?.map(i => (
                       <li key={i.id}>
                         <Link to={`/${key.slice(0, -1)}/${i.slug}`} className="flex gap-2 m-2 p-2 rounded-md hover:bg-bland-shadow/10">
-                          <img src={i.picture || i.cover} alt={`Image for ${i.title || i.name || "Image"}`} className="h-16 w-14"/>
+                          <img src={i.picture || i.cover} alt={`Image for ${i.title || i.name || "Image"}`} className="size-14 rounded"/>
                           <div className="flex flex-col items-start">
                             <h4>{i.title || i.name}</h4>
                             { key === "authors" && <em>{`${i.birth_date} - ${i.death_date}`}</em>}
-                            { key === "books" && <em className="text-neutral-500">{i.author.author}</em>}
+                            { key === "books" && <em className="text-neutral-500">{i.author.name}</em>}
                           </div>
                         </Link>
                       </li>
@@ -43,7 +43,7 @@ function List ({ items }) {
   </ul>
 };
 
-export const SimpleSearch = ({ withSubmit = false, onChange, onSubmit, disabled } = {}) => {
+export const Search = ({ onSubmit, withSubmit = false, onChange, disabled } = {}) => {
   const { t } = useTranslation();
 
   return <form onSubmit={onSubmit} className="flex flex-row-reverse items-center">
@@ -101,12 +101,12 @@ export const SearchBar = ({ className, isOpen = true} = {}) => {
   const handleChange = (e) => {
     const data = e.target.value;
     updateSearch(data)
-    searchDebouncedItems({ search: data, simple: false })
+    searchDebouncedItems({ search: data, mode: "flat" })
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    searchItems({ search: search, simple: false });
+    searchItems({ search: search, mode: "flat" });
   };
 
   return<form 
@@ -135,14 +135,16 @@ export const SearchBar = ({ className, isOpen = true} = {}) => {
   </form>
 };
 
-SimpleSearch.propTypes = {
+Search.propTypes = {
+  onSubmit: PropTypes.func,
   withSubmit: PropTypes.bool,
   onChange: PropTypes.func,
-  onSubmit: PropTypes.func
+  disabled: PropTypes.bool
 };
 
 SearchBar.propTypes = {
   className: PropTypes.string,
+  isOpen: PropTypes.bool
 };
 
 List.propTypes = {

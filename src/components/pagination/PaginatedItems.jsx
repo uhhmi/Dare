@@ -2,7 +2,7 @@ import { useState, useEffect, memo } from "react";
 import { useTranslation } from "react-i18next";
 
 import { ArrowIcon, BookIcon } from "../utils/icons/UIcons.jsx";
-import { CollectBook } from "../utils/Items&Rows.jsx";
+import { CollectBook } from "../utils/Items/BookItems.jsx";
 
 import useDevice from "../../hooks/ui/useDevice.js";
 
@@ -78,6 +78,7 @@ const PaginatedItems = memo(({ items, source }) => {
     </div>
 
     {/* Pagination */}
+    
     {items && items.length > 0 && (
       <div className="relative bottom-0 flex justify-center items-center gap-2 p-4 font-Manjari font-semibold text-bland-shadow">
 
