@@ -2,6 +2,6 @@
 # Aside from the services, no other file should contain the axiosInstance, these are the exceptions:
   
   1. Book.jsx - from components/Book.jsx
-  2. CollectBook.jsx - from components/utils/Items&Rows.jsx
+  2. CollectBook.jsx - from components/utils/items/BookItems.jsx
   3. useAuth.js  - from hooks/useAuth.js
   4. useRecords.js - from hooks/useRecords.js

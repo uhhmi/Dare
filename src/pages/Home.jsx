@@ -4,7 +4,8 @@ import { Trans } from "react-i18next/TransWithoutContext";
 import { useTranslation } from "react-i18next";
 
 import { AddIcon, ArrowIcon, CollectIcon, RecordIcon } from "../components/utils/icons/UIcons.jsx";
-import { SimpleBook, GenreItem } from "../components/utils/Items&Rows.jsx"
+import { SimpleBook } from "../components/utils/Items/BookItems.jsx";
+import { GenreItem } from "../components/utils/Items/CategoryItems.jsx"
 import { SearchBar } from "../components/utils/Search.jsx";
 import { HomeBooks, WomanWakingUpIcon } from "../components/utils/icons/UxIcons.jsx";
 import { OrigamiHeartIcon } from "../components/utils/icons/UxPins.jsx";
@@ -14,7 +15,7 @@ import Loading from "../components/utils/Loading.jsx";
 import useMessages from "../hooks/ui/useMessages.js";
 import useLazyLoad from "../hooks/ui/useLazyLoad.js";
 
-import { getGenres } from "../services/getGenre.js";
+import getCategories from "../services/getCategories.js";
 import getBooksByGenre from "../services/getList.js";
 
 import useVisible from "../hooks/ui/useVisible.js";
@@ -46,10 +47,10 @@ const BooksByGenre = ({ items, loading, isDevice }) => {
     return () => observer.disconnect();
   }, []);
 
-  const imageUrl = items.genre_picture
-    ? (items.genre_picture.startsWith("http")
-        ? items.genre_picture
-        : `${import.meta.env.VITE_BACKEND_URL}${items.genre_picture}`)
+  const imageUrl = items.genre_banner
+    ? (items.genre_banner.startsWith("http")
+        ? items.genre_banner
+        : `${import.meta.env.VITE_BACKEND_URL}${items.genre_banner}`)
     : null;
 
   const scrollBooks = (direction) => {
@@ -152,12 +153,13 @@ function Home () {
       try {
         setIsLoading(true);
         const newBooksAndGenre = await getBooksByGenre();
-        const genres = await getGenres({ limit: 15 });
+        const categories = await getCategories({ limit: 10 });
 
         if (!isMounted) return;
 
         setBooksByGenre(newBooksAndGenre || []);
-        setGenres(genres || []);
+        setGenres(categories.genres || []);
+
       } catch (err) {
         let error;
         const status = err.response?.status;
@@ -294,7 +296,7 @@ function Home () {
 
         { !isLoading && genres?.length > 0 
             && <Link 
-                to="/genres" 
+                to="/categories" 
                 className="self-center flex place-items-center px-16 h-36 bg-bland-shadow/10 hover:bg-bland-shadow/20
                   rounded shadow-md hover:shadow-lg transition-all duration-300 ease-in-out"
               >
@@ -376,5 +378,7 @@ function Home () {
 export default Home;
 
 BooksByGenre.propTypes = {
-  items: PropTypes.object.isRequired
+  items: PropTypes.object.isRequired,
+  loading: PropTypes.bool,
+  isDevice: PropTypes.bool
 };

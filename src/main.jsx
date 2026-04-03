@@ -10,8 +10,8 @@ import { ManagementProvider } from './context/ManagementContext.jsx';
 const Home = lazy(() => import('./pages/Home.jsx'));
 const Book = lazy(() => import('./pages/Book.jsx'));
 const Author = lazy(() => import('./pages/Author.jsx'));
-const Genre = lazy(() => import('./pages/Genre.jsx'));
-const Genres = lazy(() => import('./pages/Genres.jsx'));
+const Category = lazy(() => import('./pages/Category.jsx'));
+const Categories = lazy(() => import('./pages/Categories.jsx'));
 const Collect = lazy(() => import('./pages/Collect.jsx'));
 const Records = lazy(() => import('./pages/Records.jsx'));
 const Reader = lazy(() => import('./pages/Reader.jsx'));
@@ -34,8 +34,8 @@ const router = createBrowserRouter([
       { path: "/", element: <Home /> },
       { path: "/book/:slug", element: <Book /> },
       { path: "/author/:slug", element: <Author /> },
-      { path: "/genre/:slug", element: <Genre /> },
-      { path: "/genres", element: <Genres /> },
+      { path: "/category/:slug", element: <Category /> },
+      { path: "/categories", element: <Categories /> },
       { 
         path: "/collect", 
         element: (

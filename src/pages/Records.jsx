@@ -3,10 +3,10 @@ import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 import { AddIcon, ArrowIcon, RecordIcon } from "../components/utils/icons/UIcons.jsx";
-import { SimpleSearch } from "../components/utils/Search.jsx";
+import { Search } from "../components/utils/Search.jsx";
 import { PaginatedModalRecords } from "../components/pagination/PaginatedRecords.jsx";
 import { ModalRecording } from "../components/Records.jsx";
-import { RecordBook } from "../components/utils/Items&Rows.jsx";
+import { RecordBook } from "../components/utils/Items/BookItems.jsx";
 import Loading from "../components/utils/Loading.jsx";
 
 import { useRecords } from "../hooks/useRecords.js";
@@ -165,10 +165,10 @@ function Records () {
       <section
         ref={modalRef}
         onMouseLeave={() => setIsDragging(false)}
-        className="overflow-auto m-5 min-w-2xs max-w-5xl min-h-[560px] max-h-[850px] bg-bland rounded-md dark:text-gray-300"
+        className="overflow-auto m-5 min-w-2xs max-w-5xl min-h-[640px] max-h-[850px] bg-bland rounded-md dark:text-gray-300"
       >
-        <div className="mx-auto max-w-sm">
-          <SimpleSearch onChange={(e) => setCollectionSearch(e.target.value)}/>  
+        <div className="m-2 p-2 max-w-sm">
+          <Search onChange={(e) => setCollectionSearch(e.target.value)}/>  
         </div>
 
         <div className={`w-full h-[89%] ${selectedBook ? "flex flex-col md:flex-row" : null}`}>
@@ -233,7 +233,7 @@ function Records () {
 
           {/* Selected Item Section (remains unchanged)  flex flex-col md:flex-row flex-wrap justify-center items-center md:justify-evenly gap-2 */}
           { selectedBook && <div
-              className={`overflow-auto flex-1 flex flex-col justify-between min-w-4/5 md:min-w-lg lg:min-w-xl m-2 p-2
+              className={`overflow-auto flex-1 flex flex-col justify-between min-w-4/5 md:min-w-lg lg:min-w-xl m-4 p-2
                 ${!recording && "border border-dashed border-morpho-100"}`}
             >
               {

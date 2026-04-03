@@ -1,24 +1,24 @@
 import { useParams } from "react-router-dom";
 
-import { GenreComponent } from "../components/Genres.jsx";
+import { CategoryComponent } from "../components/Categories.jsx";
 
 import Genre404 from "../components/utils/404/Genre404.jsx";
 import Loading from "../components/utils/Loading.jsx";
 
 import useItems from "../hooks/useItems.js";
-import useGenre from "../hooks/useGenre.js";
+import useCategory from "../hooks/Categories/useCategory.js";
 
-function Genre () {
+function Category () {
   const { slug } = useParams();
-  const { genre } = useGenre({ genre: slug });
+  const { category } = useCategory({ slug: slug });
   const { items, setFilterStatus, setLanguage, loading } = useItems({ selectedGenres: slug });
 
   return <>
     { loading
         ? <Loading />
-        : genre !== null
-          ? <GenreComponent 
-              genre={genre} 
+        : category !== null
+          ? <CategoryComponent 
+              category={category} 
               data={items}
               onChangeStatus={(e) => setFilterStatus(e.target.value)}  
               onChangeLanguage={(e) => setLanguage(e.target.value)} 
@@ -28,4 +28,4 @@ function Genre () {
   </>
 };
 
-export default Genre;
+export default Category;
