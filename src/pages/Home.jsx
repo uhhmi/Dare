@@ -3,7 +3,7 @@ import { useEffect, useState, useRef } from "react";
 import { Trans } from "react-i18next/TransWithoutContext";
 import { useTranslation } from "react-i18next";
 
-import { AddIcon, ArrowIcon, CollectIcon, RecordIcon } from "../components/utils/icons/UIcons.jsx";
+import { AddIcon, ArrowIcon, CollectIcon, RecordIcon, CogwheelIcon } from "../components/utils/icons/UIcons.jsx";
 import { SimpleBook } from "../components/utils/Items/BookItems.jsx";
 import { GenreItem } from "../components/utils/Items/CategoryItems.jsx"
 import { SearchBar } from "../components/utils/Search.jsx";
@@ -21,6 +21,7 @@ import getBooksByGenre from "../services/getList.js";
 import useVisible from "../hooks/ui/useVisible.js";
 
 import PropTypes from "prop-types";
+import axiosInstance from "../services/axios/axios.js";
 
 const BooksByGenre = ({ items, loading, isDevice }) => {
 
@@ -112,6 +113,45 @@ const BooksByGenre = ({ items, loading, isDevice }) => {
   </article>
 };
 
+const getStatusConfig = (online) => {
+  switch (online) {
+    case "checking":
+      return {
+        style: "bg-amber-300",
+        spin: "animate-spin-cog-slow",
+        label: "CHECKING"
+      };
+
+    case "waking":
+      return {
+        style: "bg-orange-400",
+        spin: "animate-spin-cog-slow",
+        label: "WAKING..."
+      };
+
+    case "offline":
+      return {
+        style: "bg-rose-500",
+        spin: "",
+        label: "OFFLINE"
+      };
+
+    case "online":
+      return {
+        style: "bg-emerald-300",
+        spin: "animate-spin-cog",
+        label: "ONLINE"
+      };
+
+    default:
+      return {
+        style: "",
+        spin: "",
+        label: "UNKNOWN"
+      };
+  }
+};
+
 function Home () {
   const { t } = useTranslation();
   const { showMessage } = useMessages();
@@ -120,6 +160,10 @@ function Home () {
   const [ booksByGenre, setBooksByGenre ] = useState([]);
   const [ genres, setGenres ] = useState([]);
   const [ isLoading, setIsLoading ] = useState(false);
+  const [ online, setOnline ] = useState("checking");
+  // checking / offline / online
+
+  const { style: onlineStyle, spin: cogSpin, label: status } = getStatusConfig(online);
 
   const { ref: collectRef, isVisible: collectVisible } = useLazyLoad();
   const { ref: recordRef, isVisible: recordVisible } = useLazyLoad();
@@ -127,6 +171,8 @@ function Home () {
   const visible = useVisible();
 
   const genreListRef = useRef(null);
+  const timeoutRef = useRef(null);
+  const wakingTimeoutRef = useRef(null);
 
   const scrollGenres = (direction) => {
     if (genreListRef.current) {
@@ -138,19 +184,73 @@ function Home () {
   };
 
   useEffect(() => {
+    const controller = new AbortController();
+
+    const checkServer = async (retries = 3) => {
+      if (controller.signal.aborted) return;
+
+      try {
+        await axiosInstance.get("/health/", {
+          signal: controller.signal
+        });
+
+        if (!controller.signal.aborted) {
+          setOnline("online");
+        }
+
+      } catch {
+        if (controller.signal.aborted) return;
+
+        if (retries > 0) {
+          if (timeoutRef.current) {
+            clearTimeout(timeoutRef.current);
+          }
+
+          timeoutRef.current = setTimeout(() => {
+            checkServer(retries - 1);
+          }, 2000);
+
+        } else {
+          setOnline("offline");
+        }
+      }
+    };
+
+    wakingTimeoutRef.current = setTimeout(() => {
+      setOnline(prev => (prev === "checking" ? "waking" : prev));
+    }, 3000);
+
+    checkServer();
+
+    return () => {
+      controller.abort();
+
+      if (timeoutRef.current) {
+        clearTimeout(timeoutRef.current);
+      }
+
+      if (wakingTimeoutRef.current) {
+        clearTimeout(wakingTimeoutRef.current);
+      }
+    };
+  }, []);
+  
+
+  useEffect(() => {
     const handleResize = () => {
       setIsDevice(window.innerWidth < 768);
     };
 
     window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, [])
+      return () => window.removeEventListener("resize", handleResize);
+    }, [])
 
   useEffect(() => {
     let isMounted = true;
 
     const axiosItems = async () => {
       try {
+
         setIsLoading(true);
         const newBooksAndGenre = await getBooksByGenre();
         const categories = await getCategories({ limit: 10 });
@@ -232,7 +332,18 @@ function Home () {
         </div>
         
         <p>{t("homeRenderSleep4")}</p>
-        <p>{t("homeRenderSleep5")}</p>
+        <p className="font-semibold underline">{t("homeRenderSleep5")}</p>
+        
+        <a href="https://dare-server.onrender.com">
+          <div 
+            className={`relative mx-auto my-5 p-4 size-fit shadow rounded ${onlineStyle} transition-colors duration-500`}>
+            <div className={`absolute -top-5 -left-5 ${cogSpin}`}>
+              <CogwheelIcon />
+            </div>
+            
+            <p className="p-2 ">DARE IS <span className="online">{status}</span>.</p>
+          </div>
+        </a> 
       </div>
     </article>
 
