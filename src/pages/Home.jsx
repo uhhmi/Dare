@@ -122,10 +122,17 @@ const getStatusConfig = (online) => {
         label: "CHECKING"
       };
 
-    case "waking":
+    case "warming":
       return {
         style: "bg-orange-400",
         spin: "animate-spin-cog-slow",
+        label: "WARMING ..."
+      }
+
+    case "waking":
+      return {
+        style: "bg-sky-400",
+        spin: "animate-spin-cog-medium",
         label: "WAKING..."
       };
 
@@ -145,7 +152,7 @@ const getStatusConfig = (online) => {
 
     default:
       return {
-        style: "",
+        style: "bg-gray-300",
         spin: "",
         label: "UNKNOWN"
       };
@@ -173,6 +180,7 @@ function Home () {
   const genreListRef = useRef(null);
   const timeoutRef = useRef(null);
   const wakingTimeoutRef = useRef(null);
+  const longWaitTimeOutRef = useRef(null);
 
   const scrollGenres = (direction) => {
     if (genreListRef.current) {
@@ -183,10 +191,48 @@ function Home () {
     }
   };
 
+  const booksAndGenres = async () => {
+    try {
+      setIsLoading(true);
+
+      const [newBooksAndGenre, categories] = await Promise.all([
+        getBooksByGenre(),
+        getCategories({ limit: 10 })
+      ]);
+
+      setBooksByGenre(newBooksAndGenre || []);
+      setGenres(categories?.genres || []);
+
+    } catch (err) {
+      let error;
+
+      if (err.code === "ERR_NETWORK")
+        error = t("ERR_NETWORK");
+      else {
+        const status = err.response?.status;
+        
+        switch (status) {
+          case 401: error = t("ERR_401"); break;
+          case 403: error = t("ERR_403"); break;
+          case 404: error = t("ERR_404"); break;
+          case 429: error = t("ERR_429"); break;
+          default: error = t("ERR_DEFAULT");
+        }
+      }
+
+      showMessage({ type: "warning", message: error });
+
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   useEffect(() => {
     const controller = new AbortController();
 
-    const checkServer = async (retries = 3) => {
+    const delays = [0, 30000, 60000];
+
+    const checkServer = async (attemp = 0) => {
       if (controller.signal.aborted) return;
 
       try {
@@ -195,20 +241,22 @@ function Home () {
         });
 
         if (!controller.signal.aborted) {
-          setOnline("online");
+          setOnline(prev => {
+            if (prev !== "online") {
+              booksAndGenres();
+              return "online";
+            }
+            return prev;
+          });
         }
 
       } catch {
         if (controller.signal.aborted) return;
 
-        if (retries > 0) {
-          if (timeoutRef.current) {
-            clearTimeout(timeoutRef.current);
-          }
-
+        if (attemp < delays.length - 1) {
           timeoutRef.current = setTimeout(() => {
-            checkServer(retries - 1);
-          }, 2000);
+            checkServer(attemp + 1);
+          }, delays[attemp + 1]);
 
         } else {
           setOnline("offline");
@@ -217,21 +265,20 @@ function Home () {
     };
 
     wakingTimeoutRef.current = setTimeout(() => {
-      setOnline(prev => (prev === "checking" ? "waking" : prev));
-    }, 3000);
+      setOnline(prev => (prev === "checking" ? "warming" : prev));
+    }, 8000);
+
+    longWaitTimeOutRef.current = setTimeout(() => {
+      setOnline(prev => (prev === "warming" ? "waking" : prev));
+    }, 40000);
 
     checkServer();
 
     return () => {
       controller.abort();
-
-      if (timeoutRef.current) {
-        clearTimeout(timeoutRef.current);
-      }
-
-      if (wakingTimeoutRef.current) {
-        clearTimeout(wakingTimeoutRef.current);
-      }
+      clearTimeout(timeoutRef.current);
+      clearTimeout(wakingTimeoutRef.current);
+      clearTimeout(longWaitTimeOutRef.current);
     };
   }, []);
   
@@ -244,47 +291,6 @@ function Home () {
     window.addEventListener("resize", handleResize);
       return () => window.removeEventListener("resize", handleResize);
     }, [])
-
-  useEffect(() => {
-    let isMounted = true;
-
-    const axiosItems = async () => {
-      try {
-
-        setIsLoading(true);
-        const newBooksAndGenre = await getBooksByGenre();
-        const categories = await getCategories({ limit: 10 });
-
-        if (!isMounted) return;
-
-        setBooksByGenre(newBooksAndGenre || []);
-        setGenres(categories.genres || []);
-
-      } catch (err) {
-        let error;
-        const status = err.response?.status;
-        if (err.message === "Network Error" && err.code === "ERR_NETWORK")
-          error = t("ERR_NETWORK");
-        else {
-          switch (status) {
-            case 401: error = t("ERR_401"); break;
-            case 403: error = t("ERR_403"); break;
-            case 404: error = t("ERR_404"); break;
-            case 429: error = t("ERR_429"); break;
-            default: error = t("ERR_DEFAULT");
-          }
-        }
-        showMessage({ type: "warning", message: error});
-      } finally {
-        if (isMounted) setIsLoading(false);
-      }
-    };
-
-    axiosItems();
-
-    return () => { isMounted = false; };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   const darkMode = localStorage.getItem("darkMode") === "true";
 

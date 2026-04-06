@@ -218,6 +218,10 @@
     animation: spin 6s linear infinite;
   }
 
+  .animate-spin-cog-medium{
+    animation: spin 8s linear infinite;
+  }
+
   .animate-spin-cog-slow{
     animation: spin 12s linear infinite;
   }
