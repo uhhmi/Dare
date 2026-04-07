@@ -1,5 +1,6 @@
+/* eslint-disable react-hooks/exhaustive-deps */
 import { Link } from "react-router-dom";
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState, useRef, useCallback } from "react";
 import { Trans } from "react-i18next/TransWithoutContext";
 import { useTranslation } from "react-i18next";
 
@@ -19,9 +20,9 @@ import getCategories from "../services/getCategories.js";
 import getBooksByGenre from "../services/getList.js";
 
 import useVisible from "../hooks/ui/useVisible.js";
+import useOnline from "../hooks/useOnline.js";
 
 import PropTypes from "prop-types";
-import axiosInstance from "../services/axios/axios.js";
 
 const BooksByGenre = ({ items, loading, isDevice }) => {
 
@@ -167,10 +168,11 @@ function Home () {
   const [ booksByGenre, setBooksByGenre ] = useState([]);
   const [ genres, setGenres ] = useState([]);
   const [ isLoading, setIsLoading ] = useState(false);
-  const [ online, setOnline ] = useState("checking");
-  // checking / offline / online
 
-  const { style: onlineStyle, spin: cogSpin, label: status } = getStatusConfig(online);
+  const { isOnline } = useOnline();
+  // checking / warming / waking / offline / online
+
+  const { style: onlineStyle, spin: cogSpin, label: status } = getStatusConfig(isOnline);
 
   const { ref: collectRef, isVisible: collectVisible } = useLazyLoad();
   const { ref: recordRef, isVisible: recordVisible } = useLazyLoad();
@@ -178,10 +180,7 @@ function Home () {
   const visible = useVisible();
 
   const genreListRef = useRef(null);
-  const timeoutRef = useRef(null);
-  const wakingTimeoutRef = useRef(null);
-  const longWaitTimeOutRef = useRef(null);
-
+  
   const scrollGenres = (direction) => {
     if (genreListRef.current) {
       genreListRef.current.scrollBy({
@@ -191,7 +190,7 @@ function Home () {
     }
   };
 
-  const booksAndGenres = async () => {
+  const booksAndGenres = useCallback(async () => {
     try {
       setIsLoading(true);
 
@@ -225,63 +224,11 @@ function Home () {
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [])
 
   useEffect(() => {
-    const controller = new AbortController();
-
-    const delays = [0, 30000, 60000];
-
-    const checkServer = async (attemp = 0) => {
-      if (controller.signal.aborted) return;
-
-      try {
-        await axiosInstance.get("/health/", {
-          signal: controller.signal
-        });
-
-        if (!controller.signal.aborted) {
-          setOnline(prev => {
-            if (prev !== "online") {
-              booksAndGenres();
-              return "online";
-            }
-            return prev;
-          });
-        }
-
-      } catch {
-        if (controller.signal.aborted) return;
-
-        if (attemp < delays.length - 1) {
-          timeoutRef.current = setTimeout(() => {
-            checkServer(attemp + 1);
-          }, delays[attemp + 1]);
-
-        } else {
-          setOnline("offline");
-        }
-      }
-    };
-
-    wakingTimeoutRef.current = setTimeout(() => {
-      setOnline(prev => (prev === "checking" ? "warming" : prev));
-    }, 8000);
-
-    longWaitTimeOutRef.current = setTimeout(() => {
-      setOnline(prev => (prev === "warming" ? "waking" : prev));
-    }, 40000);
-
-    checkServer();
-
-    return () => {
-      controller.abort();
-      clearTimeout(timeoutRef.current);
-      clearTimeout(wakingTimeoutRef.current);
-      clearTimeout(longWaitTimeOutRef.current);
-    };
-  }, []);
-  
+    if ( isOnline === "online") booksAndGenres();
+  }, [isOnline, booksAndGenres])
 
   useEffect(() => {
     const handleResize = () => {
@@ -315,7 +262,7 @@ function Home () {
               this page was created by uhmi , <a href="#footer" className="text-blue-400 hover:text-blue-600 visited:text-purple-500">see more.</a>
             </Trans>
           </p>
-          <SearchBar className="top-14 -right-0 md:left-0"/>
+          <SearchBar className="top-14 -right-0 md:left-0" isOnline={isOnline}/>
         </div>
         <div className="m-auto md:m-0">
           <HomeBooks/>

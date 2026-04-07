@@ -67,7 +67,7 @@ export const Search = ({ onSubmit, withSubmit = false, onChange, disabled } = {}
   </form>
 };
 
-export const SearchBar = ({ className, isOpen = true} = {}) => {
+export const SearchBar = ({ className, isOpen = true, isOnline = true} = {}) => {
   const { t } = useTranslation(); 
 
   const [ isSearchOn, setSearchOn ] = useState(false);
@@ -106,6 +106,8 @@ export const SearchBar = ({ className, isOpen = true} = {}) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    if (!isOnline) return;
+    if (!search?.trim()) return;
     searchItems({ search: search, mode: "flat" });
   };
 
@@ -114,12 +116,12 @@ export const SearchBar = ({ className, isOpen = true} = {}) => {
     onSubmit={handleSubmit} 
     className="relative m-2 p-2 flex items-center"
   >
-    <button disabled={!isOpen} type="submit" className="p-2 hover:cursor-pointer">
+    <button disabled={!isOpen || !isOnline} type="submit" className="p-2 hover:cursor-pointer">
       <SearchIcon/>
     </button>
     <input
       id="search"
-      disabled={!isOpen}
+      disabled={!isOpen || !isOnline}
       type="text"
       name="search_bar"
       placeholder={t("searchInput")} 
@@ -144,7 +146,8 @@ Search.propTypes = {
 
 SearchBar.propTypes = {
   className: PropTypes.string,
-  isOpen: PropTypes.bool
+  isOpen: PropTypes.bool,
+  isOnline: PropTypes.bool
 };
 
 List.propTypes = {
