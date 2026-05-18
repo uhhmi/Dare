@@ -9,6 +9,7 @@ import { ManagementProvider } from './context/ManagementContext.jsx';
 
 const Home = lazy(() => import('./pages/Home.jsx'));
 const Book = lazy(() => import('./pages/Book.jsx'));
+// const Poem = lazy(() => import('./pages/Poem.jsx'));
 const Author = lazy(() => import('./pages/Author.jsx'));
 const Category = lazy(() => import('./pages/Category.jsx'));
 const Categories = lazy(() => import('./pages/Categories.jsx'));
@@ -33,6 +34,7 @@ const router = createBrowserRouter([
     children: [
       { path: "/", element: <Home /> },
       { path: "/book/:slug", element: <Book /> },
+      // { path: "/poem/:slug", element: <Poem /> },
       { path: "/author/:slug", element: <Author /> },
       { path: "/category/:slug", element: <Category /> },
       { path: "/categories", element: <Categories /> },

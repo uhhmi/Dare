@@ -124,7 +124,7 @@ export const CollectBook = ({ book, isCollected, onToggleCollect }) => {
     return () => controller.abort();
   };
 
-  return <li className="md:relative flex flex-col gap-1 p-1 w-40 max-h-[360px] 
+  return <li className="md:relative flex flex-col gap-1 p-2 w-44 max-h-[360px] 
     bg-blando-300 text-center md:text-left rounded base_border"
   >
     <Link to={`/book/${book.slug}`}>

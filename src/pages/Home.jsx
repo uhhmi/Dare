@@ -289,7 +289,7 @@ function Home () {
         
         <a href="https://dare-server.onrender.com">
           <div 
-            className={`relative mx-auto my-5 p-4 size-fit shadow rounded ${onlineStyle} transition-colors duration-500`}>
+            className={`relative z-0 mx-auto my-5 p-4 size-fit shadow rounded ${onlineStyle} transition-colors duration-500`}>
             <div className={`absolute -top-5 -left-5 ${cogSpin}`}>
               <CogwheelIcon />
             </div>

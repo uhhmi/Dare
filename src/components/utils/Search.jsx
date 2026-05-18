@@ -9,15 +9,17 @@ import useItems from "../../hooks/useItems.js";
 import PropTypes from "prop-types";
 
 function List ({ items }) {
+  const { t } = useTranslation();
   const isEmpty = !items || Object.values(items).every(arr => arr.length === 0);
+  console.log(items)
   
   return <ul 
-    className="overflow-auto min-w-[90vw] md:min-w-lg max-h-[450px] m-2 p-2 
-      font-Funnel bg-blando-300 rounded-lg asd-bordering">
+    className="overflow-auto min-w-[90vw] md:min-w-lg max-h-[450px] m-2 p-2
+      font-Funnel bg-blando-300 rounded-lg">
 
-      { isEmpty 
+      { isEmpty
       
-          ? <li className="m-2 text-neutral-500">No results found traduction pending</li>
+          ? <li className="m-2 text-neutral-500">{t("searchNoResults")}</li>
           
           : Object.entries(items)?.map(([key, value = []]) => (
               <li key={key}>
@@ -101,6 +103,8 @@ export const SearchBar = ({ className, isOpen = true, isOnline = true} = {}) => 
   const handleChange = (e) => {
     const data = e.target.value;
     updateSearch(data)
+    if (!isOnline) return;
+    if (!search?.trim()) return;
     searchDebouncedItems({ search: data, mode: "flat" })
   };
 
@@ -114,7 +118,7 @@ export const SearchBar = ({ className, isOpen = true, isOnline = true} = {}) => 
   return<form 
     method="GET" 
     onSubmit={handleSubmit} 
-    className="relative m-2 p-2 flex items-center"
+    className="relative z-50 m-2 p-2 flex items-center"
   >
     <button disabled={!isOpen || !isOnline} type="submit" className="p-2 hover:cursor-pointer">
       <SearchIcon/>
