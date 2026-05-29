@@ -75,7 +75,7 @@ const BooksByGenre = ({ items, loading, isDevice }) => {
       
     }}
   >
-    <h3 className="mx-auto my-2 px-4 py-2 size-fit bg-blando-100 font-Ballet text-center text-bland-shadow text-3xl rounded shadow">{items.genre_name}</h3>
+    <h3 className="mx-auto my-2 px-4 py-2 size-fit bg-blando-100 font-Tangerine font-bold text-center text-bland-shadow text-4xl rounded shadow">{items.genre_name}</h3>
     
     <div className={isDevice ? "flex flex-col-reverse" : ""}>
       <div className="flex justify-end gap-2 p-2 m-2">

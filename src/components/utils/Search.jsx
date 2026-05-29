@@ -11,7 +11,6 @@ import PropTypes from "prop-types";
 function List ({ items }) {
   const { t } = useTranslation();
   const isEmpty = !items || Object.values(items).every(arr => arr.length === 0);
-  console.log(items)
   
   return <ul 
     className="overflow-auto min-w-[90vw] md:min-w-lg max-h-[450px] m-2 p-2
@@ -23,7 +22,7 @@ function List ({ items }) {
           
           : Object.entries(items)?.map(([key, value = []]) => (
               <li key={key}>
-                <h3 className="p-4 m-2 font-Ballet font-light text-start text-5xl indent-5 underline decoration-1">{key}</h3>
+                <h3 className="p-4 m-2 font-Tangerine font-bold text-start text-5xl indent-5 underline decoration-1">{key}</h3>
                 <ul>
                   { value?.map(i => (
                       <li key={i.id}>
@@ -129,7 +128,7 @@ export const SearchBar = ({ className, isOpen = true, isOnline = true} = {}) => 
       type="text"
       name="search_bar"
       placeholder={t("searchInput")} 
-      className="outline-none w-full p-2 ml-2 text-bland-shadow indent-2
+      className="outline-none w-full p-2 ml-2 font-Funnel text-lg text-bland-shadow indent-2
       rounded-lg base_border"
       onChange={handleChange}
       onFocus={handleFocus}
