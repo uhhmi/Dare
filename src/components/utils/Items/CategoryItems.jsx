@@ -20,11 +20,11 @@ export const Genre = ({ genre, categoryId, handler, selectedGenres, disabled }) 
       disabled={disabled}
       type="checkbox"
       hidden
-      value={genre.slug}
+      value={genre.slug} // Value is used for testing purposes, not for logic !!
       checked={selectedGenres.includes(genre.slug)}
       id={`${categoryId}-${genre.id}-${genre.name}`}
       className="peer"
-      onChange={handler}
+      onChange={() => handler(genre.slug)}
     /> 
     <label
     htmlFor={`${categoryId}-${genre.id}-${genre.name}`}

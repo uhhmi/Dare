@@ -5,12 +5,19 @@ import { CategoryBanner } from "./utils/Items/CategoryItems.jsx";
 import { FilterLanguage, FilterStatus } from "./utils/Inputs.jsx";
 import PaginatedItems from "./pagination/PaginatedItems.jsx";
 
+import useCategoryBooks from "../hooks/books/useCategoryBooks.js";
+import useFilters from "../hooks/books/useFilters.js";
+
 import PropTypes from "prop-types";
 
-export const CategoryComponent = ({ category, data, onChangeStatus, onChangeLanguage }) => {
+export const CategoryComponent = ({ category }) => {
+
+  const { books } = useCategoryBooks({ category: category.slug });
+  const { filteredBooks, toggleStatus, toggleLanguage } = useFilters({ books });
+
   const filtersId = useId();
 
-  if (!category || !data) return null;
+  if (!category || !filteredBooks) return null;
   return <section className="flex flex-col gap-4 bg-bland">
     <img src={category.banner} alt={`${category.name} reference picture`} className="lg:mx-auto lg:w-3/4 lg:h-[520px]"/>
     <h2 className="p-2 font-Tangerine text-center text-4xl rounded">{category.banner_title}</h2>
@@ -38,10 +45,10 @@ export const CategoryComponent = ({ category, data, onChangeStatus, onChangeLang
     <h1 className="bg-blando-300 font-Tangerine text-bland-shadow text-center text-5xl rounded">{category.name}</h1>
     <div className="flex flex-col bg-bland wrap">
       <div className="self-center sm:self-end m-2 p-2 font-Manjari font-semibold text-sm md:text-base [&_div]:flex [&_div]:gap-10 ">
-        <FilterStatus filtersId={filtersId} onChange={onChangeStatus} />
-        <FilterLanguage filtersId={filtersId} onChange={onChangeLanguage} />
+        <FilterStatus filtersId={filtersId} toggle={toggleStatus} />
+        <FilterLanguage filtersId={filtersId} toggle={toggleLanguage} />
       </div>
-      <PaginatedItems items={data} source="categories"/>
+      <PaginatedItems items={filteredBooks} source="categories"/>
     </div>
     
   </section>

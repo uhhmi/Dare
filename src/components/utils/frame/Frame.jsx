@@ -5,7 +5,7 @@ import Nav from "./Nav.jsx";
 import Footer from "./Footer.jsx";
 import MessageContainer from "../Message.jsx";
 
-const Aside = lazy(() => import("./Aside/Aside.jsx"));
+const Aside = lazy(() => import("./aside/Aside.jsx"));
 
 import useAuth from "../../../hooks/useAuth.js";
 import useMessages from "../../../hooks/ui/useMessages.js";

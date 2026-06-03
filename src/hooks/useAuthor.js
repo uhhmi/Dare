@@ -7,11 +7,11 @@ import useMessages from "./ui/useMessages.js";
 import getAuthor from "../services/getAuthor.js";
 
 function useAuthor ({ author }) {
-  const { t } = useTranslation();
 
   const [ data, setData ] = useState(null);
   const [ loading, setLoading ] = useState(false);
 
+  const { t } = useTranslation();
   const { showMessage } = useMessages();
 
   useEffect(() => {

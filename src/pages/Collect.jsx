@@ -7,8 +7,9 @@ import { Genre } from "../components/utils/Items/CategoryItems.jsx";
 import { ArrowIcon } from "../components/utils/icons/UIcons.jsx";
 import PaginatedItems from "../components/pagination/PaginatedItems.jsx";
 
-import useItems from "../hooks/useItems.js";
+import useBooks from "../hooks/books/useBooks.js";
 import useCategories from "../hooks/Categories/useCategories.js";
+import useFilters from "../hooks/books/useFilters.js";
 
 function Collect () {
   const { t } = useTranslation();
@@ -16,10 +17,10 @@ function Collect () {
   const [ isDesktop, setIsDesktop ] = useState(window.innerWidth >= 1024);
   const [ hideGenres, setHideGenres ] = useState(false);
 
-  const [ selectedGenres, setSelectedGenres ] = useState([]);
+  const { books, searchBooks } = useBooks();
+  const { filteredBooks, selectedGenres, toggleStatus, toggleLanguage, toggleGenre } = useFilters({ books });
 
   const { genres, setGenreSearch } = useCategories({ selectedGenres });
-  const { items, searchItems, setFilterStatus, setLanguage } = useItems({ selectedGenres });
 
   const [ search , updateSearch ] = useState("");
 
@@ -40,28 +41,10 @@ function Collect () {
     return () => window.removeEventListener("resize", handleResize);
   }, [hideGenres]);
 
-  const handleSelectedGenres = (e) => {
-    const data = e.target.value;
-    if (selectedGenres.includes(data)) {
-      setSelectedGenres(prevState => {
-        return prevState.filter( i => i !== data);
-      });   
-    }
-    else if (selectedGenres.length === 3) {
-      setSelectedGenres(prevState => {
-        return [data, ...prevState.slice(0, 2)];
-      });
-    }
-    else 
-    setSelectedGenres(prevState => {
-      return [data, ...prevState];
-    });
-  };
-
   const handleSearch = useCallback((e) => {
     e.preventDefault();
-    searchItems({ search, mode: "detail" });
-  }, [search, searchItems]);
+    searchBooks({ search });
+  }, [search, searchBooks]);
 
   return <div className="lg:h-[90vh] bg-bland shadow"> 
       <div className="flex flex-col lg:flex-row lg:justify-between lg:items-center gap-2 p-2 md:h-full wrap">
@@ -69,8 +52,8 @@ function Collect () {
           <div className="p-2 m-2 font-Monserrat rounded base_border">
             <Search withSubmit={true} onChange={(e) => updateSearch(e.target.value)} onSubmit={handleSearch} />
             <div className="font-Manjari font-semibold text-sm md:text-base">
-              <FilterStatus filtersId={filtersId} onChange={(e) => setFilterStatus(e.target.value)} />
-              <FilterLanguage filtersId={filtersId} onChange={(e) => setLanguage(e.target.value)} />
+              <FilterStatus filtersId={filtersId} toggle={toggleStatus} />
+              <FilterLanguage filtersId={filtersId} toggle={toggleLanguage} />
             </div>
           </div>
           
@@ -106,14 +89,14 @@ function Collect () {
                   disabled={hideGenres} 
                   genre={g} 
                   genresId={genresId} 
-                  handler={handleSelectedGenres} 
+                  handler={toggleGenre} 
                   selectedGenres={selectedGenres} />
               ))}
             </ul> 
           </div>
         </section>
         
-        <PaginatedItems items={items} source="collect" />
+        <PaginatedItems items={filteredBooks} source="collect" />
       </div> 
   </div>
 };

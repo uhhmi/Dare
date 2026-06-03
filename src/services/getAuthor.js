@@ -9,9 +9,11 @@ const getAuthor = ({ author }) => {
       return res?.data;
     })
     .then(data => {
-      console.log(data)
+
       return {
+        id: data.id,
         name: data.name,
+        slug: data.slug,
         context: data.context,
         picture: data.picture,
         born: data.birth_date,

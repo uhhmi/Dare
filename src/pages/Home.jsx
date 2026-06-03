@@ -7,7 +7,7 @@ import { useTranslation } from "react-i18next";
 import { AddIcon, ArrowIcon, CollectIcon, RecordIcon, CogwheelIcon } from "../components/utils/icons/UIcons.jsx";
 import { SimpleBook } from "../components/utils/Items/BookItems.jsx";
 import { GenreItem } from "../components/utils/Items/CategoryItems.jsx"
-import { SearchBar } from "../components/utils/Search.jsx";
+import { SearchBar } from "../components/utils/search/Search.jsx";
 import { HomeBooks, WomanWakingUpIcon } from "../components/utils/icons/UxIcons.jsx";
 import { OrigamiHeartIcon } from "../components/utils/icons/UxPins.jsx";
 import { WarningIcon } from "../components/utils/icons/UIcons.jsx";

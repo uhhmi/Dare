@@ -52,14 +52,14 @@ export const AuthInput = memo(({ type, id, onChange, errors }) => {
     </div>
 });
 
-export const FilterStatus = ({ filtersId, onChange }) => {
+export const FilterStatus = ({ filtersId, toggle }) => {
   const { t } = useTranslation();
 
   return <div className="m-2 p-2 text-bland-shadow">
     <label htmlFor={`${filtersId}-order`}>{t("order")}</label>
     <select 
       id={`${filtersId}-order`}
-      onChange={onChange}
+      onChange={(e) => toggle(e.target.value)}
       className="outline-none float-right p-1.5 bg-blando-300 text-bland-shadow rounded base_border">
       <option value="Newest">{t("newest")}</option>
       <option value="Oldest">{t("oldest")}</option>
@@ -69,14 +69,14 @@ export const FilterStatus = ({ filtersId, onChange }) => {
   </div>
 };
 
-export const FilterLanguage = ({ filtersId, onChange }) => {
+export const FilterLanguage = ({ filtersId, toggle }) => {
   const { t } = useTranslation();
 
   return <div className="m-2 p-2 text-bland-shadow">
     <label htmlFor={`${filtersId}-language`}>{t("language")}</label>
     <select 
       id={`${filtersId}-language`}
-      onChange={onChange}
+      onChange={(e) => toggle(e.target.value)}
       className="outline-none float-right p-1.5 bg-blando-300 text-bland-shadow rounded base_border">
       <option value="all">{t("all")}</option>
       <option value="español">{t("spanish")}</option>

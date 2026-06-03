@@ -6,17 +6,21 @@ import { FilterLanguage, FilterStatus } from "./utils/Inputs.jsx";
 import Loading from "./utils/Loading.jsx";
 import PaginatedItems from "./pagination/PaginatedItems.jsx";
 
-import useItems from "../hooks/useItems.js";
+import useAuthorBooks from "../hooks/books/useAuthorBooks.js";
+import useFilters from "../hooks/books/useFilters.js";
 
 import PropTypes from "prop-types";
 
 const AuthorComponent = ({ data }) => {
-  const { items, setFilterStatus, setLanguage, loading } = useItems({ author: data?.name });
-  const filtersId = useId();
+
+  const [isDesktop, setIsDesktop] = useState(window.innerWidth >= 1024);
 
   const { t } = useTranslation();
-  // Responsive state
-  const [isDesktop, setIsDesktop] = useState(window.innerWidth >= 1024);
+
+  const { books, loading } = useAuthorBooks({ slug: data.slug });
+  const { filteredBooks, toggleStatus, toggleLanguage } = useFilters({ books: books });
+
+  const filtersId = useId();
 
   useEffect(() => {
     const handleResize = () => setIsDesktop(window.innerWidth >= 1024);
@@ -26,8 +30,8 @@ const AuthorComponent = ({ data }) => {
 
   const filterSection = (
     <div className="self-center sm:self-end m-2 p-2 bg-bland font-Manjari font-semibold text-sm md:text-base [&_div]:flex [&_div]:gap-10 ">
-      <FilterStatus filtersId={filtersId} handler={(e) => setFilterStatus(e.target.value)} />
-      <FilterLanguage filtersId={filtersId} handler={(e) => setLanguage(e.target.value)} />
+      <FilterStatus filtersId={filtersId} toggle={toggleStatus} />
+      <FilterLanguage filtersId={filtersId} toggle={toggleLanguage} />
     </div>
   );
 
@@ -77,7 +81,7 @@ const AuthorComponent = ({ data }) => {
       {
         loading 
           ? <Loading /> 
-          : <PaginatedItems items={items} source="author"/>     
+          : <PaginatedItems items={filteredBooks} source="author"/>     
       }
     </section>
   </article>

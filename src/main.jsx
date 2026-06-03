@@ -22,7 +22,7 @@ const AuthManagement = lazy(() => import('./pages/AuthManagement.jsx'));
 import Page404 from './components/utils/404/Page404.jsx';
 import ProtectedRoute from './components/auth/ProtectedRoute.jsx';
 import AuthRedirect from './components/auth/AuthRedirect.jsx';
-import Frame from './components/utils/Frame/Frame.jsx';
+import Frame from './components/utils/frame/Frame.jsx';
 import Loading from './components/utils/Loading.jsx';
 
 import './utils/i18n/i18n.js';

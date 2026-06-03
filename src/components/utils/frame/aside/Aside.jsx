@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { CollectIcon, RecordIcon, SearchIcon, ArrowIcon } from "../../icons/UIcons.jsx";
-import { SearchBar } from "../../Search.jsx";
+import { SearchBar } from "../../search/Search.jsx";
 import AsideIcon from "./AsideIcons.jsx";
 
 import PropTypes from "prop-types";

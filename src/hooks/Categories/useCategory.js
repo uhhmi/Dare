@@ -8,18 +8,22 @@ import useMessages from "../ui/useMessages.js";
 function useCategory({ slug = null } = {}) {
 
   const [ category, setCategory ] = useState({});
+  const [ loading, setLoading ] = useState(false);
 
   const { t } = useTranslation();
   const { showMessage } = useMessages()
 
   useEffect(() => {
       let isMounted = true;
+    
       getCategory({ category: slug })
         .then(data => {
-  
+
+          setLoading(true);
           if (isMounted) setCategory(data || {});
         
         }).catch((error) => {
+          
           if (!error.response) {
             showMessage({ type: "error", message: t("msgGenreLoadError") });
             return;
@@ -33,12 +37,15 @@ function useCategory({ slug = null } = {}) {
             default:
               showMessage({ type: "error", message: t("msgGenreLoadError") });
           }
+        })
+        .finally(() => {
+          if (isMounted) setLoading(false);
         });
   
       return () => isMounted = false;
     }, [slug]);
 
-    return { category }
+    return { category, loading }
 }
 
 export default useCategory;
