@@ -4,7 +4,7 @@ const getSearch = async ({ search }) => {
   if (!search) return [];
 
   try {
-    const res = await axiosInstance.get(`/book/items`, {
+    const res = await axiosInstance.get(`/book/search/`, {
       params: { search }
     });
 

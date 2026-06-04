@@ -4,8 +4,8 @@ const getBooks = async ({ search }) => {
   if (!search) return [];
 
   try {
-    const res = await axiosInstance.get(`/book/items/`, { // to change
-      params: { search }
+    const res = await axiosInstance.get(`/book/items/`, { // Not yet implemented in backend, using search endpoint for now
+      params: { search }                                  // Waiting to build a only book search endpoint in backend.
     });
 
     const books = res.data;

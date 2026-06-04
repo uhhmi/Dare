@@ -60,46 +60,45 @@ export const CategoriesList = ({ genres, themes, formats }) => {
   return <ul className="flex flex-col">
     <li className="flex flex-col sm:flex-row sm:flex-wrap sm:justify-evenly gap-10 sm:gap-5 xs:mx-2 sm:mx-5 my-10">
       <div className="self-center size-fit bg-blando-300">
-        <h1 className="p-5 m-2 font-Ballet text-5xl border-2 border-dashed border-bland-shadow shadow">{t("formats")}</h1>
+        <h1 className="p-5 m-2 font-Ballet text-5xl text-bland-shadow border-2 border-dashed border-bland-shadow shadow">{t("formats")}</h1>
       </div>
-      
-      { formats?.map((f) => (
-        <CategoryBanner 
-          key={f.id} 
-          banner={f.banner} 
-          name={f.name} 
-          description={f.description} 
-          slug={f.slug}
+        { formats?.map((f) => (
+          <CategoryBanner 
+            key={f.id} 
+            banner={f.banner} 
+            name={f.name} 
+            description={f.description} 
+            slug={f.slug}
+            />
+        ))}
+    </li>
+    <li className="flex flex-col sm:flex-row sm:flex-wrap sm:justify-evenly gap-10 sm:gap-5 xs:mx-2 sm:mx-10 my-10">
+      <div className="self-center size-fit bg-blando-300">
+        <h1 className="p-5 m-2 font-Ballet text-5xl text-bland-shadow border-2 border-dashed border-bland-shadow shadow">{t("genres")}</h1>
+      </div>
+        { genres?.map((g) => (
+          <CategoryBanner 
+            key={g.id} 
+            banner={g.banner} 
+            name={g.name} 
+            description={g.description} 
+            slug={g.slug}
           />
-      ))}
+        ))}
     </li>
     <li className="flex flex-col sm:flex-row sm:flex-wrap sm:justify-evenly gap-10 sm:gap-5 xs:mx-2 sm:mx-10 my-10">
       <div className="self-center size-fit bg-blando-300">
-        <h1 className="p-5 m-2 font-Ballet text-5xl border-2 border-dashed border-bland-shadow shadow">{t("genres")}</h1>
+        <h1 className="p-5 m-2 font-Ballet text-5xl text-bland-shadow border-2 border-dashed border-bland-shadow shadow">{t("themes")}</h1>
       </div>
-            { genres?.map((g) => (
-        <CategoryBanner 
-          key={g.id} 
-          banner={g.banner} 
-          name={g.name} 
-          description={g.description} 
-          slug={g.slug}
-        />
-      ))}
-    </li>
-    <li className="flex flex-col sm:flex-row sm:flex-wrap sm:justify-evenly gap-10 sm:gap-5 xs:mx-2 sm:mx-10 my-10">
-      <div className="self-center size-fit bg-blando-300">
-        <h1 className="p-5 m-2 font-Ballet text-5xl border-2 border-dashed border-bland-shadow shadow">{t("themes")}</h1>
-      </div>
-            { themes.map((t) => (
-        <CategoryBanner 
-          key={t.id} 
-          banner={t.banner} 
-          name={t.name} 
-          description={t.description} 
-          slug={t.slug}
-        />
-      ))}
+        { themes.map((t) => (
+          <CategoryBanner 
+            key={t.id} 
+            banner={t.banner} 
+            name={t.name} 
+            description={t.description} 
+            slug={t.slug}
+          />
+        ))}
     </li>
   </ul>
 };
