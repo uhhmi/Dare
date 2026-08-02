@@ -57,18 +57,18 @@ const router = createBrowserRouter([
       { path: "/thanks", element: <Thanks /> }
     ]
   },
-  {
-    path: "/authentication/management",
-    element: (
-      <AuthRedirect>
-        <ManagementProvider>
-          <Suspense fallback={<Loading />}>
-            <AuthManagement />
-          </Suspense>
-        </ManagementProvider>
-      </AuthRedirect> 
-    )
-  },
+  // {
+  //   path: "/authentication/management",
+  //   element: (
+  //     <AuthRedirect>
+  //       <ManagementProvider>
+  //         <Suspense fallback={<Loading />}>
+  //           <AuthManagement />
+  //         </Suspense>
+  //       </ManagementProvider>
+  //     </AuthRedirect> 
+  //   )
+  // },
   {
     path: "/reader/:slug",
     element: <Reader />
