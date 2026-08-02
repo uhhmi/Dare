@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import { DataRow, CategoryDataRow } from "./utils/Rows.jsx";
 import { FilterLanguage, FilterStatus } from "./utils/Inputs.jsx";
 import Loading from "./utils/Loading.jsx";
-import PaginatedItems from "./pagination/PaginatedItems.jsx";
+import PaginatedBooks from "./pagination/PaginatedBooks.jsx";
 
 import useAuthorBooks from "../hooks/books/useAuthorBooks.js";
 import useFilters from "../hooks/books/useFilters.js";
@@ -13,7 +13,7 @@ import PropTypes from "prop-types";
 
 const AuthorComponent = ({ data }) => {
 
-  const [isDesktop, setIsDesktop] = useState(window.innerWidth >= 1024);
+  const [ isDesktop, setIsDesktop ] = useState(window.innerWidth >= 1024);
 
   const { t } = useTranslation();
 
@@ -29,7 +29,7 @@ const AuthorComponent = ({ data }) => {
   }, []);
 
   const filterSection = (
-    <div className="self-center sm:self-end m-2 p-2 bg-bland font-Manjari font-semibold text-sm md:text-base [&_div]:flex [&_div]:gap-10 ">
+    <div className="place-self-end m-2 p-2 w-fit bg-bland font-Manjari font-semibold">
       <FilterStatus filtersId={filtersId} toggle={toggleStatus} />
       <FilterLanguage filtersId={filtersId} toggle={toggleLanguage} />
     </div>
@@ -81,7 +81,7 @@ const AuthorComponent = ({ data }) => {
       {
         loading 
           ? <Loading /> 
-          : <PaginatedItems items={filteredBooks} source="author"/>     
+          : <PaginatedBooks books={filteredBooks} source="author"/>     
       }
     </section>
   </article>

@@ -21,6 +21,7 @@ const getSearch = async ({ search }) => {
             title: item.title,
             cover: item.cover,
             release: item.release,
+            release_date: item.release_date,
             slug: item.slug,
             author: item.author.name,
           };

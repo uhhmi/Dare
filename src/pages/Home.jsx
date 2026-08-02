@@ -300,12 +300,7 @@ function Home () {
       </div>
     </article>
 
-    <article className="my-10 p-5 size-fit bg-bland font-Manjari text-center md:text-lg text-bland-shadow/80 md:base_border wrap">
-        
-        <h3>{t("homeInspired")}<strong className="text-morpho-100"> Internet Archive & Project Gutenberg</strong></h3>
-        <p>{t("homeDedicatory")}</p>
-        <p>{t("homeRecomendation")}</p>
-
+    <article className="my-10 p-4 size-fit bg-bland font-Manjari md:text-lg text-bland-shadow/80 md:base_border wrap">
         <div className="flex justify-center gap-2 m-2 p-2">
           <a href="https://archive.org/">
             <img src="/images/IA.png" alt="" className="rounded"/>
@@ -315,6 +310,10 @@ function Home () {
             <img src="/images/PG.png" alt="" className="h-full md:h-fit rounded" />
           </a>
         </div>
+
+        <h3 className="p-2 text-center">{t("homeInspired")}<strong className="text-morpho-100"> Internet Archive & Project Gutenberg</strong></h3>
+        <p>{t("homeDedicatory")}</p>
+        <p>{t("homeRecomendation")}</p>
     </article>
 
     <section className="flex flex-col items-center gap-5 wrap">

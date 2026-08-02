@@ -28,7 +28,8 @@ function List ({ items }) {
                     title={item.title}
                     author={item.author}
                     cover={item.cover}
-                    slug={item.slug} 
+                    slug={item.slug}
+                    release_date={item.release_date}
                   />
                 );
               case "author":

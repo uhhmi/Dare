@@ -55,12 +55,12 @@ export const AuthInput = memo(({ type, id, onChange, errors }) => {
 export const FilterStatus = ({ filtersId, toggle }) => {
   const { t } = useTranslation();
 
-  return <div className="m-2 p-2 text-bland-shadow">
+  return <div className="flex justify-between m-2 p-2 text-bland-shadow">
     <label htmlFor={`${filtersId}-order`}>{t("order")}</label>
     <select 
       id={`${filtersId}-order`}
       onChange={(e) => toggle(e.target.value)}
-      className="outline-none float-right p-1.5 bg-blando-300 text-bland-shadow rounded base_border">
+      className="outline-none float-right ml-5 p-1.5 bg-blando-300 text-bland-shadow rounded base_border">
       <option value="Newest">{t("newest")}</option>
       <option value="Oldest">{t("oldest")}</option>
       <option value="A-Z">A - Z</option>
@@ -72,12 +72,12 @@ export const FilterStatus = ({ filtersId, toggle }) => {
 export const FilterLanguage = ({ filtersId, toggle }) => {
   const { t } = useTranslation();
 
-  return <div className="m-2 p-2 text-bland-shadow">
+  return <div className="flex justify-between m-2 p-2 text-bland-shadow">
     <label htmlFor={`${filtersId}-language`}>{t("language")}</label>
     <select 
       id={`${filtersId}-language`}
       onChange={(e) => toggle(e.target.value)}
-      className="outline-none float-right p-1.5 bg-blando-300 text-bland-shadow rounded base_border">
+      className="outline-none float-right ml-5 p-1.5 bg-blando-300 text-bland-shadow rounded base_border">
       <option value="all">{t("all")}</option>
       <option value="español">{t("spanish")}</option>
       <option value="english">{t("english")}</option>
@@ -94,10 +94,10 @@ AuthInput.propTypes = {
 
 FilterStatus.propTypes = {
   filtersId: PropTypes.string.isRequired,
-  onChange: PropTypes.func.isRequired
+  toggle: PropTypes.func.isRequired
 };
 
 FilterLanguage.propTypes = {
   filtersId: PropTypes.string.isRequired,
-  onChange: PropTypes.func.isRequired
+  toggle: PropTypes.func.isRequired
 };

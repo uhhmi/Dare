@@ -8,33 +8,33 @@ import useDevice from "../../hooks/ui/useDevice.js";
 
 import PropTypes from "prop-types";
 
-const PaginatedItems = memo(({ items, source }) => {
+const PaginatedBooks = memo(({ books, source }) => {
 
   const { t } = useTranslation();
 
-  const { itemsPerPage, columns } = useDevice();
+  const { booksPerPage, columns } = useDevice();
 
-  const refinedItemsPerPage = source === "author" ? Math.ceil(itemsPerPage / 2) : itemsPerPage;
+  const refinedBooksPerPage = source === "author" ? Math.ceil(booksPerPage / 2) : booksPerPage;
 
-  const totalPages = Math.ceil(items.length / refinedItemsPerPage);
+  const totalPages = Math.ceil(books.length / refinedBooksPerPage);
   
   const [ collectedIds, setCollectedIds ] = useState(new Set());
   const [ currentPage, setCurrentPage ] = useState(1);
 
-  const startIndex = (currentPage - 1) * refinedItemsPerPage;
-  const endIndex = startIndex + refinedItemsPerPage;
-  const currentItems = items.slice(startIndex, endIndex);
+  const startIndex = (currentPage - 1) * refinedBooksPerPage;
+  const endIndex = startIndex + refinedBooksPerPage;
+  const currentBooks = books.slice(startIndex, endIndex);
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [itemsPerPage]);
+  }, [booksPerPage]);
 
   useEffect(() => {
     const initiallyCollected = new Set(
-      items.filter(item => item.is_collected).map(item => item.id)
+      books.filter(item => item.is_collected).map(item => item.id)
     )
     setCollectedIds(initiallyCollected)
-  }, [items])
+  }, [books])
 
   const handleCollectIds = (itemId) => {
     setCollectedIds( prev => {
@@ -48,7 +48,7 @@ const PaginatedItems = memo(({ items, source }) => {
 
   return <div className="overflow-hidden lg:flex-2 xl:flex-3">
     <div className={`item-container lg:h-[calc(100%-3rem)]`}>
-      {items && items?.length ? (
+      {books && books?.length ? (
         <ul
           className="overflow-x-hidden flex lg:grid flex-wrap justify-around gap-2 md:gap-4 p-2 overflow-y-auto
           lg:max-h-[80vh] min-h-[200px]"
@@ -57,7 +57,7 @@ const PaginatedItems = memo(({ items, source }) => {
             gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`
           }}
         >
-          { currentItems.map((book) => (
+          { currentBooks.map((book) => (
               <CollectBook
                 key={book.id}
                 book={book}
@@ -79,7 +79,7 @@ const PaginatedItems = memo(({ items, source }) => {
 
     {/* Pagination */}
     
-    {items && items.length > 0 && (
+    {books && books.length > 0 && (
       <div className="relative bottom-0 flex justify-center items-center gap-2 p-4 font-Manjari font-semibold text-bland-shadow">
 
         <button
@@ -148,9 +148,9 @@ const PaginatedItems = memo(({ items, source }) => {
   </div>
 });
 
-export default PaginatedItems;
+export default PaginatedBooks;
 
-PaginatedItems.propTypes = {
-  items: PropTypes.array.isRequired,
+PaginatedBooks.propTypes = {
+  books: PropTypes.array.isRequired,
   source: PropTypes.string.isRequired
 };

@@ -2,15 +2,6 @@ import { Link } from "react-router-dom";
 
 import PropTypes from "prop-types";
 
-// export const Author = ({ author }) => {
-//   return <li className="max-w-60 h-fit m-2 rounded-md shadow shadow-neutral-500">
-//     <Link to={`/author/${author.slug}`} className="flex p-2 gap-5 rounded-md hover:bg-bland-shadow/15">
-//       <img src={author.picture} alt={`author picture ${author.author}`} className="h-12 w-10"/>
-//       <h3 className="size-full mx-2 font-Funnel">{author.author}</h3>
-//     </Link>
-//   </li>
-// };
-
 export const DataRow = ({ headData, data, slug, type }) => {
   const path = slug ? `/${type}/${slug}` : null;
   
@@ -59,10 +50,6 @@ export const CategoryDataRow = ({ headData, main_category, data }) => {
     </td>
   </tr>
 };
-
-// Author.propTypes = {
-//   author: PropTypes.object,
-// };
 
 DataRow.propTypes = {
   headData: PropTypes.string,

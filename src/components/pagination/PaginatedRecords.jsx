@@ -121,6 +121,6 @@ export const PaginatedModalRecords = ({ records, onRecord, onUpdate }) => {
 
 PaginatedModalRecords.propTypes = {
   records: PropTypes.array.isRequired,
-  toggleOpen: PropTypes.func.isRequired,
-  handle: PropTypes.func.isRequired
+  onRecord: PropTypes.func.isRequired,
+  onUpdate: PropTypes.func.isRequired
 };

@@ -5,7 +5,7 @@ import { FilterLanguage, FilterStatus } from "../components/utils/Inputs.jsx";
 import { Search } from "../components/utils/Search.jsx";
 import { Genre } from "../components/utils/Items/CategoryItems.jsx";
 import { ArrowIcon } from "../components/utils/icons/UIcons.jsx";
-import PaginatedItems from "../components/pagination/PaginatedItems.jsx";
+import PaginatedBooks from "../components/pagination/PaginatedBooks.jsx";
 
 import useBooks from "../hooks/books/useBooks.js";
 import useCategories from "../hooks/Categories/useCategories.js";
@@ -96,7 +96,7 @@ function Collect () {
           </div>
         </section>
         
-        <PaginatedItems items={filteredBooks} source="collect" />
+        <PaginatedBooks books={filteredBooks} source="collect" />
       </div> 
   </div>
 };

@@ -6,7 +6,6 @@ import { GoogleIcon } from "../utils/icons/UxIcons.jsx";
 import useAuth from "../../hooks/useAuth.js";
 import useMessages from "../../hooks/ui/useMessages.js";
 
-
 function SocialLogins () {
 
   const { t } = useTranslation();

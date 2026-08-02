@@ -103,7 +103,7 @@ GenreItem.propTypes = {
 
 Genre.propTypes = {
   genre: PropTypes.object.isRequired,
-  genreId: PropTypes.string.isRequired,
+  categoryId: PropTypes.string.isRequired,
   handler: PropTypes.func.isRequired,
   selectedGenres: PropTypes.array,
   disabled: PropTypes.bool

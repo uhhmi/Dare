@@ -3,7 +3,7 @@ import { useId } from "react";
 import { useTranslation } from "react-i18next";
 import { CategoryBanner } from "./utils/Items/CategoryItems.jsx";
 import { FilterLanguage, FilterStatus } from "./utils/Inputs.jsx";
-import PaginatedItems from "./pagination/PaginatedItems.jsx";
+import PaginatedBooks from "./pagination/PaginatedBooks.jsx";
 
 import useCategoryBooks from "../hooks/books/useCategoryBooks.js";
 import useFilters from "../hooks/books/useFilters.js";
@@ -48,7 +48,7 @@ export const CategoryComponent = ({ category }) => {
         <FilterStatus filtersId={filtersId} toggle={toggleStatus} />
         <FilterLanguage filtersId={filtersId} toggle={toggleLanguage} />
       </div>
-      <PaginatedItems items={filteredBooks} source="categories"/>
+      <PaginatedBooks books={filteredBooks} source="categories"/>
     </div>
     
   </section>

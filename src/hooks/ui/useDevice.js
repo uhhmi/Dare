@@ -4,23 +4,23 @@
 import { useState, useEffect } from 'react';
 
 const useDevice = () => {
-  const [ itemsPerPage, setItemsPerPage ] = useState(8);
+  const [ booksPerPage, setBooksPerPage ] = useState(8);
   const [ recordsPerPage, setRecordsPerPage ] = useState(7);
-  const columns = Math.ceil(itemsPerPage / 2);
+  const columns = Math.ceil(booksPerPage / 2);
 
   useEffect(() => {
     const handleResize = () => {
       const width = window.innerWidth;
       if (width >= 1800) { // 2k / 4k
-        setItemsPerPage(16);
+        setBooksPerPage(16);
       } else if (width >= 1536) { // 2xl
-        setItemsPerPage(12);
+        setBooksPerPage(12);
       } else if (width >= 1280) { // xl
-        setItemsPerPage(10);
+        setBooksPerPage(10);
       } else if (width >= 1024) { // lg
-        setItemsPerPage(8);
+        setBooksPerPage(8);
       } else { // md
-        setItemsPerPage(20);
+        setBooksPerPage(20);
       } 
     };
 
@@ -50,7 +50,7 @@ const useDevice = () => {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  return { itemsPerPage, recordsPerPage, columns };
+  return { booksPerPage, recordsPerPage, columns };
 };
 
 export default useDevice;

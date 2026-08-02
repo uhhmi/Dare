@@ -35,7 +35,3 @@ function Frame () {
 };
 
 export default Frame;
-
-Frame.propTypes = {
-  children: PropTypes.node
-};

@@ -129,7 +129,7 @@ export const CollectBook = ({ book, isCollected, onToggleCollect }) => {
   >
     <Link to={`/book/${book.slug}`}>
       <img 
-        src={book.cover} 
+        src={book.cover}
         alt={`Cover of ${book.title}`} 
         className="self-center w-full h-48 object-fit"
         loading="lazy"
