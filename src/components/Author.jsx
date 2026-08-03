@@ -36,7 +36,7 @@ const AuthorComponent = ({ data }) => {
   );
 
   return <article 
-    className="md:p-5 wrap" 
+    className="md:py-5 md:px-2 wrap" 
     style={{ 
       "display": "grid",
       "gridTemplateColumns": "repeat(2, minmax(fit-content, 1fr))",

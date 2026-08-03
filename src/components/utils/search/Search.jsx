@@ -8,10 +8,11 @@ import useSearch from "../../../hooks/useSearch.js";
 
 import PropTypes from "prop-types";
 
-
 function List ({ items }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+
   const isEmpty = !items || items.length === 0;
+  const isSpanish = i18n.language.startsWith("es");
   
   return <ul 
     className="overflow-auto min-w-[90vw] md:min-w-lg max-h-[450px] m-2 p-2
@@ -20,11 +21,14 @@ function List ({ items }) {
       { isEmpty
           ? <li className="m-2 text-neutral-500">{t("searchNoResults")}</li>
           : items.map((item) => {
+
+            const key = `${item.type}-${item.id}`
+
             switch (item.type) {
               case "book":
                 return (
                   <BookCard 
-                    key={item.id}
+                    key={key}
                     title={item.title}
                     author={item.author}
                     cover={item.cover}
@@ -35,7 +39,7 @@ function List ({ items }) {
               case "author":
                 return (
                   <AuthorCard 
-                    key={item.id} 
+                    key={key} 
                     name={item.name}
                     nationality={item.nationality}
                     birth_date={item.birth_date}
@@ -47,8 +51,8 @@ function List ({ items }) {
               case "genre":
                 return (
                   <CategoryCard 
-                    key={item.id} 
-                    name={item.name}
+                    key={key} 
+                    name={isSpanish ? item.name_es : item.name}
                     description={item.description}
                     picture={item.picture}
                     slug={item.slug} 

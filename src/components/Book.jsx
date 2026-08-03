@@ -78,7 +78,8 @@ const BookComponent = ({ data, isAuthenticated }) => {
           <DataRow headData={t("release")} data={data.book.release} />
           <DataRow headData={t("edition")} data={data.book.edition} />
           <DataRow headData={t("language")} data={data.language.language} />
-          <DataRow headData={t("format")} data={data.format.name} slug={data.format.slug} type="category" /> 
+
+          <CategoryDataRow headData={t("format")} main_category={data.format} />
           <CategoryDataRow headData={t("genres")} main_category={data.main_genre} data={data.genres} />
           <CategoryDataRow headData={t("themes")} data={data.themes} />
         </tbody>

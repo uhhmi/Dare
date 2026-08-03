@@ -28,10 +28,12 @@ async function getBook ({ book }) {
       },
       format: {
         name: bookData.format.name,
+        name_es: bookData.format.name_es,
         slug: bookData.format.slug
       },
       main_genre: {
         name: bookData.main_genre.name,
+        name_es: bookData.main_genre.name_es,
         slug: bookData.main_genre.slug
       },
       genres: bookData.genres,

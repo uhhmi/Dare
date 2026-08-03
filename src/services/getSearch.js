@@ -47,6 +47,7 @@ const getSearch = async ({ search }) => {
             rank: item.rank,
             searchRank: item.search_rank,
             name: item.name,
+            name_es: item.name_es,
             slug: item.slug,
             is_active: item.is_active,
             picture: item.picture,
