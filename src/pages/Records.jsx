@@ -3,7 +3,7 @@ import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 import { AddIcon, ArrowIcon, RecordIcon } from "../components/utils/icons/UIcons.jsx";
-import { Search } from "../components/utils/Search.jsx";
+import { Search } from "../components/utils/search/Search.jsx";
 import { PaginatedModalRecords } from "../components/pagination/PaginatedRecords.jsx";
 import { ModalRecording } from "../components/Records.jsx";
 import { RecordBook } from "../components/utils/Items/BookItems.jsx";
