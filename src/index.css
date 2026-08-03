@@ -181,19 +181,6 @@
   .aside-element:hover {
     background: #00000020;
   }
-
-  .background--scifi {
-    background: local url("images/scifi.png") center/cover;
-  }
-
-  .background--fable {
-    background: local url("images/romanticoscuro.jpg") center/cover;
-  }
-
-  .background--uncategorized {
-    background: local url("images/griegoclasico.jpg") center/cover;
-  }
-
 }
 
 @layer utilities {

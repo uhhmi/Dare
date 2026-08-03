@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useId } from "react";
 import { useTranslation } from "react-i18next";
 
 import { FilterLanguage, FilterStatus } from "../components/utils/Inputs.jsx";
-import { Search } from "../components/utils/Search.jsx";
+import { Search } from "../components/utils/search/Search.jsx";
 import { Genre } from "../components/utils/Items/CategoryItems.jsx";
 import { ArrowIcon } from "../components/utils/icons/UIcons.jsx";
 import PaginatedBooks from "../components/pagination/PaginatedBooks.jsx";
